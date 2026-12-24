@@ -102,11 +102,14 @@ function bb_seo_meta(): array {
 		$desc = 'Espace client Buche & bois : suivi de vos commandes, téléchargement de vos factures PDF et gestion de vos adresses.';
 	}
 
-	return array(
-		'title'       => $titre,
-		'description' => bb_seo_texte( $desc ),
-		'url'         => $url,
-		'type'        => $type,
+	return apply_filters(
+		'bb_seo_meta',
+		array(
+			'title'       => $titre,
+			'description' => bb_seo_texte( $desc ),
+			'url'         => $url,
+			'type'        => $type,
+		)
 	);
 }
 

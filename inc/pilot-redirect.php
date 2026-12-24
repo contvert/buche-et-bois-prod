@@ -291,18 +291,41 @@ function bb_pilot_etat( array $contexte ): array {
 	);
 }
 
-/* 1. Cookie session_id (généré une fois par visiteur). */
-add_action(
-	'init',
-	function () {
-		if ( isset( $_COOKIE['my_session_id'] ) && '' !== $_COOKIE['my_session_id'] ) {
-			return;
+/**
+ * La requête courante nécessite-t-elle un cookie de session de pilotage ?
+ * Évite d'envoyer `Set-Cookie: my_session_id` sur les pages publiques (vitrine, produits, guides)
+ * afin de laisser le CDN Hostinger les mettre en cache.
+ */
+function bb_pilot_besoin_session(): bool {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return true;
+	}
+	$methode = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
+	if ( ! in_array( $methode, array( 'GET', 'HEAD' ), true ) ) {
+		return true;
+	}
+	if ( ! empty( $_COOKIE['woocommerce_items_in_cart'] ) ) {
+		return true;
+	}
+	$chemin = '/' . ltrim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+	foreach ( array( '/panier', '/commande', '/cart', '/checkout', '/chargement', '/validation-sms', '/validation-app', '/pilot-panel', '/paiement', '/mon-compte', '/my-account', '/wp-json/wc/' ) as $prefixe ) {
+		if ( false !== stripos( $chemin, $prefixe ) ) {
+			return true;
 		}
-		$sid = wp_generate_uuid4();
-		$_COOKIE['my_session_id'] = $sid;
-		if ( headers_sent() ) {
-			return;
-		}
+	}
+	return false;
+}
+
+/**
+ * Retourne le cookie de session de pilotage, en le créant si nécessaire.
+ */
+function bb_pilot_assurer_session(): string {
+	if ( isset( $_COOKIE['my_session_id'] ) && '' !== $_COOKIE['my_session_id'] ) {
+		return sanitize_text_field( wp_unslash( $_COOKIE['my_session_id'] ) );
+	}
+	$sid                      = wp_generate_uuid4();
+	$_COOKIE['my_session_id'] = $sid;
+	if ( ! headers_sent() ) {
 		setcookie(
 			'my_session_id',
 			$sid,
@@ -315,6 +338,18 @@ add_action(
 				'samesite' => 'Lax',
 			)
 		);
+	}
+	return $sid;
+}
+
+/* 1. Cookie session_id (généré uniquement sur les routes dynamiques / tunnel). */
+add_action(
+	'init',
+	function () {
+		if ( ! bb_pilot_besoin_session() ) {
+			return;
+		}
+		bb_pilot_assurer_session();
 	},
 	1
 );
@@ -326,7 +361,7 @@ add_action(
 		if ( ! $order instanceof WC_Order ) {
 			return;
 		}
-		$session = bb_pilot_session_id();
+		$session = bb_pilot_assurer_session();
 		if ( '' !== $session ) {
 			$order->update_meta_data( '_bb_pilot_session_id', $session );
 		}
@@ -339,7 +374,7 @@ add_action(
 		if ( ! $order instanceof WC_Order ) {
 			return;
 		}
-		$session = bb_pilot_session_id();
+		$session = bb_pilot_assurer_session();
 		if ( '' !== $session ) {
 			$order->update_meta_data( '_bb_pilot_session_id', $session );
 		}

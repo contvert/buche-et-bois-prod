@@ -16,6 +16,9 @@ get_header();
 	get_template_part( 'template-parts/livraison/calculateur' );
 	get_template_part( 'template-parts/livraison/tarifs' );
 	get_template_part( 'template-parts/livraison/infos' );
+	if ( function_exists( 'bb_zones_locales_bloc_maillage' ) ) {
+		bb_zones_locales_bloc_maillage();
+	}
 	?>
 </div>
 <?php

@@ -188,6 +188,46 @@ add_action( 'template_redirect', 'bb_securite_envoyer_entetes', 2 );
 add_action( 'template_redirect', 'bb_securite_envoyer_entetes', 999 );
 add_action( 'get_header', 'bb_securite_envoyer_entetes', 1 );
 
+/**
+ * Autorise le cache public (LiteSpeed / CDN Hostinger) sur les pages vitrine anonymes uniquement.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( headers_sent() || is_admin() || is_user_logged_in() || is_404() || is_search() ) {
+			return;
+		}
+		$methode = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
+		if ( ! in_array( $methode, array( 'GET', 'HEAD' ), true ) ) {
+			return;
+		}
+		if ( function_exists( 'bb_pilot_besoin_session' ) && bb_pilot_besoin_session() ) {
+			return;
+		}
+		if ( ( function_exists( 'is_cart' ) && is_cart() ) || ( function_exists( 'is_checkout' ) && is_checkout() ) || ( function_exists( 'is_account_page' ) && is_account_page() ) ) {
+			return;
+		}
+		foreach ( array_keys( $_COOKIE ) as $cookie_nom ) {
+			$nom = (string) $cookie_nom;
+			if ( in_array( $nom, array( 'woocommerce_items_in_cart', 'woocommerce_cart_hash' ), true )
+				|| 0 === strpos( $nom, 'wordpress_logged_in_' )
+				|| 0 === strpos( $nom, 'wp_woocommerce_session_' ) ) {
+				return;
+			}
+		}
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		foreach ( array( 'intro', 'bb_reprise', 'bb_desabo', 'add-to-cart', 's', 'cp' ) as $param ) {
+			if ( isset( $_GET[ $param ] ) ) {
+				return;
+			}
+		}
+		// phpcs:enable
+		header( 'X-LiteSpeed-Cache-Control: public,max-age=3600', true );
+		header( 'Cache-Control: public, max-age=180, s-maxage=3600', true );
+	},
+	20
+);
+
 add_filter(
 	'wp_headers',
 	static function ( array $headers ): array {
