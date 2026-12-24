@@ -73,7 +73,7 @@ $bb_sms_details = array(
 
 	<section class="vsms__card" aria-labelledby="vsms-title">
 		<div class="vsms__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M12 12h40a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H29L16 58v-9h-4a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5Z"/><circle cx="20" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><circle cx="44" cy="31" r="3"/></svg></div>
-		<p class="vsms__eyebrow">VALIDATION DU PAIMENT</p>
+		<p class="vsms__eyebrow">VALIDATION DE LA COMMANDE</p>
 		<h1 id="vsms-title">Entrez le code reçu par SMS.</h1>
 
 		<dl class="vsms__payment" aria-label="Détails de la commande">
@@ -98,7 +98,7 @@ $bb_sms_details = array(
 			<p class="vsms__status" data-bb-sms-status role="status" aria-live="polite"></p>
 		</form>
 
-		
+		<a class="vsms__retour" href="<?php echo esc_url( bb_sms_url_retour() ); ?>">← Revenir à ma commande</a>
 	</section>
 
 	<footer class="vsms__footer">

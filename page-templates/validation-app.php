@@ -31,7 +31,13 @@ if ( ! $bb_order ) {
 <?php wp_body_open(); ?>
 <a class="bb-evitement" href="#contenu">Aller au contenu</a>
 
-<main id="contenu" class="vsms vapp" tabindex="-1">
+<main
+	id="contenu"
+	class="vsms vapp"
+	tabindex="-1"
+	data-bb-validation-app
+	data-bb-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+>
 	<div class="vsms__givre" aria-hidden="true"></div>
 	<div class="vsms__topline">
 		<a class="vsms__logo" href="<?php echo esc_url( bb_url( 'accueil' ) ); ?>" aria-label="Buche &amp; bois, accueil">
@@ -65,7 +71,7 @@ if ( ! $bb_order ) {
 			<summary>Vous ne voyez pas la demande ?</summary>
 			<p>Ouvrez directement l’application de votre banque et consultez les opérations à valider. Si aucune demande n’apparaît, revenez au paiement pour vérifier son état avant de réessayer.</p>
 		</details>
-		
+		<a class="vsms__change" href="<?php echo esc_url( home_url( '/validation-sms/' ) ); ?>">← Revenir à la validation SMS</a>
 	</section>
 
 	<footer class="vsms__footer">

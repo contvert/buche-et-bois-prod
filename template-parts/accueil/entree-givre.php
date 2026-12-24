@@ -36,7 +36,7 @@ $bb_force = true === bb_entree_forcer() ? '1' : '0';
 			<span class="eg-mono eg-etiquette">Dehors, ce soir</span>
 			<p class="eg-disp eg-temp" data-eg-temp>−3 °C</p>
 			<p class="eg-texte">La vitre est gelée. Réchauffez-la : le feu est juste derrière.</p>
-			<button type="button" class="eg-hold" data-eg-hold aria-label="Entrer au chaud">
+			<button type="button" class="eg-hold" data-eg-hold aria-pressed="false" aria-label="Maintenir pour réchauffer la vitre">
 				<svg class="eg-ring" viewBox="0 0 100 100" aria-hidden="true">
 					<circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="4"/>
 					<circle cx="50" cy="50" r="46" fill="none" stroke="#D2232A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-eg-ring/>
@@ -44,9 +44,9 @@ $bb_force = true === bb_entree_forcer() ? '1' : '0';
 				<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 					<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z"/>
 				</svg>
-				<span data-eg-hold-label>Entrer</span>
+				<span data-eg-hold-label>Maintenir</span>
 			</button>
-			<span class="eg-mono eg-indice">Cliquez sur Entrer (ou appuyez sur Entrée)</span>
+			<span class="eg-mono eg-indice">Maintenez le bouton (ou la barre espace)</span>
 		</div>
 
 		<div class="eg-warm" data-eg-warm hidden>

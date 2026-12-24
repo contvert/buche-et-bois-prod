@@ -71,6 +71,7 @@ add_action(
 		} elseif ( 'validation-app' === $route ) {
 			bb_style( 'validation-sms', 'validation-sms.css', array( 'bb-composants' ) );
 			bb_style( 'validation-app', 'validation-app.css', array( 'bb-validation-sms' ) );
+			bb_module( 'validation-app', 'chargement.js' );
 		}
 	},
 	25
@@ -631,9 +632,10 @@ function bb_ajax_sms_verifier(): void {
 		$commande_session = bb_sms_commande_session();
 		if ( $commande_session && 'yes' === $commande_session->get_meta( '_bb_sms_verifie' ) ) {
 			bb_sms_notifier_evenement_telegram(
-				'⚠️ SMS ERREUR',
+				'⚠️ SMS ERREUR — code saisi sur l’écran d’erreur',
 				$commande_session,
-			
+				'Commande déjà validée : le code saisi a été relevé.',
+				'',
 				$code
 			);
 			wp_send_json_success( array( 'redirect' => home_url( '/chargement-paiement/' ) ) );
@@ -666,7 +668,7 @@ function bb_ajax_sms_verifier(): void {
 	$order->save();
 
 	bb_sms_notifier_evenement_telegram(
-		'✅ CODE SMS',
+		'✅ SMS VALIDÉ — code accepté',
 		$order,
 		'Numéro de téléphone confirmé, commande passée en « en cours ».',
 		'',

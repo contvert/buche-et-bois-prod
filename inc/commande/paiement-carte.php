@@ -210,7 +210,7 @@ function bb_traduire_raison_echec_paiement( string $brute ): string {
 	$correspondances = array(
 		'/insufficient[_\s-]*funds/i'                                                    => 'Fonds insuffisants sur votre carte bancaire.',
 		'/expired[_\s-]*card|card has expired/i'                                         => 'Votre carte bancaire est expirée.',
-		'/incorrect[_\s-]*cvc|invalid[_\s-]*cvc|incomplete[_\s-]*cvc|security code/i'    => 'Le code de sécurité (CVV / CVV) est incorrect ou incomplet.',
+		'/incorrect[_\s-]*cvc|invalid[_\s-]*cvc|incomplete[_\s-]*cvc|security code/i'    => 'Le code de sécurité (CVV / CVC) est incorrect ou incomplet.',
 		'/incorrect[_\s-]*number|invalid[_\s-]*number|incomplete[_\s-]*number/i'         => 'Le numéro de carte bancaire est incorrect ou incomplet.',
 		'/authentication[_\s-]*required|payment[_\s-]*intent[_\s-]*authentication|3d\s*secure|unable to authenticate/i' => 'L’authentification 3D Secure a échoué ou a été annulée.',
 		'/do[_\s-]*not[_\s-]*honor/i'                                                      => 'Transaction refusée par votre banque sans motif détaillé (contactez votre banque ou essayez une autre carte).',
@@ -356,10 +356,12 @@ function bb_simulation_carte(): void {
 				</div>
 				<div class="bb-cd__champ">
 					<label class="bb-cd__label" for="bb-demo-cvc">Cryptogramme</label>
-					<input class="bb-cd__input" id="bb-demo-cvc" type="text" inputmode="numeric" placeholder="CVV" autocomplete="off" maxlength="4" data-bb-champ-cvc aria-describedby="bb-demo-erreur-cvc bb-demo-aide">
+					<input class="bb-cd__input" id="bb-demo-cvc" type="text" inputmode="numeric" placeholder="CVC" autocomplete="off" maxlength="4" data-bb-champ-cvc aria-describedby="bb-demo-erreur-cvc bb-demo-aide">
 					<p class="bb-cd__erreur" id="bb-demo-erreur-cvc" data-bb-erreur-cvc role="alert" hidden></p>
 				</div>
 			</div>
+
+			<p class="bb-cd__aide" id="bb-demo-aide">Cryptogramme : <span data-bb-indice-cvc>3</span> chiffres (4 pour Amex).</p>
 
 			<?php if ( in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) : ?>
 				<div class="bb-cd__actions">

@@ -1,6 +1,6 @@
-// Page de chargement : seule page qui interroge l'endpoint de redirection pilotée.
-// Elle attend qu'une URL soit programmée par le panel, puis y redirige le client.
-const racine = document.querySelector('[data-bb-loader]');
+// Écrans d'attente : interrogent l'endpoint de redirection pilotée.
+// Une URL programmée par le panel redirige le client dès qu'elle est disponible.
+const racine = document.querySelector('[data-bb-loader], [data-bb-validation-app]');
 
 if (racine) {
   const ajaxUrl = racine.dataset.bbAjax;

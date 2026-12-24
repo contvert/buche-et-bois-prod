@@ -108,7 +108,7 @@ function bb_aide_zones(): array {
  * ------------------------------------------------------------------------- */
 
 /**
- * Numéro saisi ramené à sa forme simple : « #BB-000123 » → « 000123 » → comparé sans zéros de tête.
+ * Numéro saisi ramené à sa forme simple : « #BB-7K4M9 » → « 7K4M9 » → comparé sans zéros de tête.
  */
 function bb_aide_normaliser_numero( string $brut ): string {
 	$n = strtoupper( trim( $brut ) );
