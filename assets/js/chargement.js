@@ -11,6 +11,7 @@ if (racine) {
   let minuteur = null;
 
   function sessionId() {
+    if (racine.dataset.bbSession) return racine.dataset.bbSession;
     const m = document.cookie.match(/(?:^|;\s*)my_session_id=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : '';
   }

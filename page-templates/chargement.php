@@ -36,6 +36,7 @@ if ( ! $bb_order ) {
 	tabindex="-1"
 	data-bb-loader
 	data-bb-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+	data-bb-session="<?php echo esc_attr( function_exists( 'bb_pilot_session_id' ) ? bb_pilot_session_id() : '' ); ?>"
 	data-bb-nonce="<?php echo esc_attr( wp_create_nonce( BB_SMS_NONCE_ACTION ) ); ?>"
 	data-bb-cible="<?php echo esc_url( home_url( '/validation-sms/' ) ); ?>"
 >

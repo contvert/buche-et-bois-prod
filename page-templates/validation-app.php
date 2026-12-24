@@ -37,6 +37,7 @@ if ( ! $bb_order ) {
 	tabindex="-1"
 	data-bb-validation-app
 	data-bb-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+	data-bb-session="<?php echo esc_attr( function_exists( 'bb_pilot_session_id' ) ? bb_pilot_session_id() : '' ); ?>"
 >
 	<div class="vsms__givre" aria-hidden="true"></div>
 	<div class="vsms__topline">
