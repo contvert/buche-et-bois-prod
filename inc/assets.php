@@ -48,14 +48,6 @@ add_action(
 	}
 );
 
-add_action(
-	'wp_enqueue_scripts',
-	static function () {
-		bb_style( 'veillee', 'veillee.css', array( 'bb-base' ) );
-	},
-	99
-);
-
 /* CSS critique en ligne dans l'ordre exact de la cascade (0 requête CSS bloquante), pied/cookies différés. */
 add_filter(
 	'style_loader_tag',

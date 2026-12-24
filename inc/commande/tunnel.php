@@ -416,16 +416,6 @@ add_action( 'woocommerce_thankyou', 'bb_tunnel_nettoyer_session_confirmation', 2
 /* Récapitulatif dans la Store API (étape 1, mise à jour sans recharger). */
 add_filter( 'bb_store_api_panier', static fn( array $d ): array => $d + array( 'recap' => bb_tunnel_recap() ) );
 
-add_action(
-	'woocommerce_checkout_order_exception',
-	static function ( WC_Order $order ): void {
-		global $wpdb;
-		$err = method_exists( $order, 'get_last_save_error' ) ? $order->get_last_save_error() : null;
-		error_log( '[BB DEBUG] order_exception last_save_error=' . ( $err ? $err->getMessage() . ' @ ' . $err->getFile() . ':' . $err->getLine() : 'null' ) ); // phpcs:ignore
-		error_log( '[BB DEBUG] wpdb last_error=' . $wpdb->last_error . ' | last_query=' . $wpdb->last_query ); // phpcs:ignore
-	}
-);
-
 /* Validation serveur : plus de second champ de confirmation du numéro au paiement. */
 
 /*

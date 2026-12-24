@@ -137,24 +137,3 @@ function bb_client_cp(): string {
 	}
 	return '';
 }
-
-/* Amorce immédiate de la veillée avant le rendu pour éviter tout clignotement jour → soir. */
-add_action(
-	'wp_head',
-	static function () {
-		$active  = (bool) bb_reglage( 'veillee_active' );
-		$systeme = (bool) bb_reglage( 'veillee_systeme' );
-		$js      = sprintf(
-			'(function(){try{var p=new URLSearchParams(location.search).get("theme"),v=false;'
-			. 'if(p==="veillee")v=true;else if(p==="jour")v=false;'
-			. 'else{var h=new Date().getHours();if(%s&&(h>=19||h<7))v=true;'
-			. 'else if(%s&&matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)v=true;}'
-			. 'if(v)document.documentElement.dataset.theme="veillee";'
-			. '}catch(e){}})();',
-			$active ? 'true' : 'false',
-			$systeme ? 'true' : 'false'
-		);
-		wp_print_inline_script_tag( $js );
-	},
-	1
-);

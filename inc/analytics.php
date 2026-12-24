@@ -155,10 +155,6 @@ add_action(
 		if ( is_admin() || ( function_exists( 'bb_est_robot' ) && bb_est_robot() ) ) {
 			return;
 		}
-		$cfg = bb_analytics_config();
-		if ( empty( $cfg['actif'] ) ) {
-			return;
-		}
 		bb_module( 'analytics', 'analytics.js', array( 'bb-cookies' ) );
 	}
 );
@@ -170,9 +166,6 @@ add_action(
 			return;
 		}
 		$cfg = bb_analytics_config();
-		if ( empty( $cfg['actif'] ) ) {
-			return;
-		}
 		$ctx = bb_analytics_contexte_page();
 		printf(
 			'<script type="application/json" id="bb-analytics-cfg">%s</script>' . "\n",

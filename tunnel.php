@@ -46,7 +46,7 @@ $bb_etape = bb_tunnel_etape();
 
 <header class="tu-entete">
 	<div class="tu-entete__in">
-		<a href="<?php echo esc_url( bb_url( 'accueil' ) ); ?>" aria-label="Retour à l'accueil Buche &amp; bois"><?php echo bb_logo_html( 'jour', array( 'classe' => 'tu-logo bb-logo-jour' ) ) . bb_logo_html( 'clair', array( 'classe' => 'tu-logo bb-logo-soir', 'alt' => '', 'aria_hidden' => true, 'lazy' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+		<a href="<?php echo esc_url( bb_url( 'accueil' ) ); ?>" aria-label="Retour à l'accueil Buche &amp; bois"><?php echo bb_logo_html( 'jour', array( 'classe' => 'tu-logo bb-logo-jour' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<div class="tu-entete__droite">
 			<span class="tu-securise"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="10" width="16" height="11"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Paiement sécurisé</span>
 			<a href="tel:<?php echo esc_attr( bb_contact( 'telephone' ) ); ?>" class="tu-aide">Besoin d'aide ? <?php echo esc_html( bb_contact( 'telephone_affiche' ) ); ?></a>

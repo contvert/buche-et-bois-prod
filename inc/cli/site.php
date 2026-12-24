@@ -100,8 +100,10 @@ class BB_CLI_Site {
 		update_option( 'woocommerce_weight_unit', 'kg' );
 		update_option( 'woocommerce_dimension_unit', 'cm' );
 		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'woocommerce_enable_signup_and_login_from_checkout', 'yes' );
 		update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
 		update_option( 'woocommerce_registration_generate_username', 'yes' );
+		update_option( 'woocommerce_registration_generate_password', 'yes' );
 		foreach ( array( 'orders' => 'commandes', 'view-order' => 'commande', 'edit-address' => 'adresses', 'edit-account' => 'informations', 'lost-password' => 'mot-de-passe-oublie', 'customer-logout' => 'deconnexion' ) as $endpoint => $slug ) {
 			$option = 'customer-logout' === $endpoint ? 'woocommerce_logout_endpoint' : 'woocommerce_myaccount_' . str_replace( '-', '_', $endpoint ) . '_endpoint';
 			update_option( $option, $slug );

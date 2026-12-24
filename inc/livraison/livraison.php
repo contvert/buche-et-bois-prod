@@ -168,7 +168,6 @@ if ( 'local' === wp_get_environment_type() ) {
 add_action(
 	'woocommerce_after_checkout_validation',
 	static function ( array $donnees, WP_Error $erreurs ) {
-		error_log( '[BB DEBUG] donnees : ' . print_r( $donnees, true ) ); // phpcs:ignore -- DEBUG temporaire, à retirer.
 		$pays = (string) ( $donnees['ship_to_different_address'] ? ( $donnees['shipping_country'] ?? '' ) : ( $donnees['billing_country'] ?? '' ) );
 		$cp   = (string) ( $donnees['ship_to_different_address'] ? ( $donnees['shipping_postcode'] ?? '' ) : ( $donnees['billing_postcode'] ?? '' ) );
 		if ( in_array( bb_livraison()->motif_refus( $cp, 'BE' === $pays ), array( 'corse', 'outre-mer' ), true ) ) {

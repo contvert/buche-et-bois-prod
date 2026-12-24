@@ -21,8 +21,6 @@ function bb_reglages_defaut(): array {
 		'noel_actif'      => true,
 		'noel_fin'        => '2026-12-20T23:59',
 		'noel_masquer'    => true,
-		'veillee_active'  => true,
-		'veillee_systeme' => false,
 		'entree_active'   => true,
 		'seuil_stock'          => 5,
 		'nouveau_jours'        => 30,
@@ -75,8 +73,6 @@ function bb_reglages_nettoyer( $brut ): array {
 	$sortie = bb_reglages_defaut();
 	$sortie['noel_actif']      = ! empty( $brut['noel_actif'] );
 	$sortie['noel_masquer']    = ! empty( $brut['noel_masquer'] );
-	$sortie['veillee_active']  = ! empty( $brut['veillee_active'] );
-	$sortie['veillee_systeme'] = ! empty( $brut['veillee_systeme'] );
 	$sortie['entree_active']   = ! empty( $brut['entree_active'] );
 	$sortie['seuil_stock']     = max( 0, min( 999, (int) ( $brut['seuil_stock'] ?? $sortie['seuil_stock'] ) ) );
 	$sortie['nouveau_jours']   = max( 0, min( 365, (int) ( $brut['nouveau_jours'] ?? $sortie['nouveau_jours'] ) ) );
@@ -142,17 +138,9 @@ add_action(
 			printf( '<label><input type="checkbox" name="%s[noel_masquer]" value="1"%s> Retirer automatiquement la diapositive une fois l’offre terminée</label>', esc_attr( BB_OPTION_REGLAGES ), checked( bb_reglage( 'noel_masquer' ), true, false ) );
 		}, 'bb_reglages', 'bb_noel' );
 
-		add_settings_section( 'bb_identite', 'Identité : veillée et marques forestières', static function () {
-			echo '<p>Ambiance soir (« la veillée ») et seuils d’affichage automatique des marques forestières sur les fiches et cartes produits.</p>';
+		add_settings_section( 'bb_identite', 'Identité et marques forestières', static function () {
+			echo '<p>Écran d’entrée et seuils d’affichage automatique des marques forestières sur les fiches et cartes produits.</p>';
 		}, 'bb_reglages' );
-
-		add_settings_field( 'veillee_active', 'La veillée (19 h – 7 h)', static function () {
-			printf( '<label><input type="checkbox" name="%s[veillee_active]" value="1"%s> Activer le thème soir entre 19 h et 7 h (heure locale du visiteur)</label>', esc_attr( BB_OPTION_REGLAGES ), checked( bb_reglage( 'veillee_active' ), true, false ) );
-		}, 'bb_reglages', 'bb_identite' );
-
-		add_settings_field( 'veillee_systeme', 'Préférence système', static function () {
-			printf( '<label><input type="checkbox" name="%s[veillee_systeme]" value="1"%s> Activer aussi la veillée si l’appareil demande un thème sombre (prefers-color-scheme)</label>', esc_attr( BB_OPTION_REGLAGES ), checked( bb_reglage( 'veillee_systeme' ), true, false ) );
-		}, 'bb_reglages', 'bb_identite' );
 
 		add_settings_field( 'entree_active', 'Vitre givrée à l’entrée', static function () {
 			printf( '<label><input type="checkbox" name="%s[entree_active]" value="1"%s> Afficher le calque d’entrée « vitre givrée » lors de la première visite sur l’accueil</label>', esc_attr( BB_OPTION_REGLAGES ), checked( bb_reglage( 'entree_active' ), true, false ) );

@@ -69,7 +69,6 @@ $bb_messages = bb_messages_barre();
 			<a class="nc-logo" href="<?php echo esc_url( bb_url( 'accueil' ) ); ?>" aria-label="Buche &amp; bois, accueil">
 				<?php
 				echo bb_logo_html( 'jour', array( 'classe' => 'bb-logo-jour' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo bb_logo_html( 'clair', array( 'classe' => 'bb-logo-soir', 'alt' => '', 'aria_hidden' => true, 'lazy' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				?>
 			</a>
 

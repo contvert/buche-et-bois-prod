@@ -1,6 +1,7 @@
-/* Page d'entrée « vitre givrée » : maintenu pour faire fondre, première visite seulement. */
+/* Page d'entrée « vitre givrée » : clic ou Entrée → état chaud → entrée automatique dans la boutique après 3 s. */
 
 const CLE_INTRO = 'bb_intro_vue';
+const DELAI_REDIRECTION_MS = 3000;
 const RE_ROBOT = /bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|applebot|duckduckbot|yandex|baiduspider|semrush|ahrefs|mj12bot|dotbot|petalbot|lighthouse|pagespeed|chrome-lighthouse|gtmetrix|pingdom|ptst|headlesschrome/i;
 
 function dejaVue() {
@@ -21,11 +22,6 @@ function memoriserVue() {
 	try {
 		sessionStorage.setItem(CLE_INTRO, '1');
 	} catch { /* ignore */ }
-}
-
-function formaterTemp(progression) {
-	const t = Math.round(-3 + 24 * Math.max(0, Math.min(1, progression)));
-	return (t < 0 ? '−' + Math.abs(t) : String(t)) + ' °C';
 }
 
 function peuplerParticules(racine) {
@@ -63,20 +59,6 @@ function peuplerParticules(racine) {
 	}
 }
 
-function creerGouttes(frost) {
-	const frag = document.createDocumentFragment();
-	for (let i = 0; i < 14; i++) {
-		const d = document.createElement('span');
-		d.className = 'eg-drip';
-		d.style.left = (10 + Math.random() * 80).toFixed(1) + '%';
-		d.style.top = (10 + Math.random() * 60).toFixed(1) + '%';
-		d.style.height = Math.round(20 + Math.random() * 50) + 'px';
-		d.style.animationDelay = (Math.random() * 2.6).toFixed(2) + 's';
-		frag.appendChild(d);
-	}
-	frost.appendChild(frag);
-}
-
 (() => {
 	const tpl = document.getElementById('bb-entree-tpl');
 	if (!tpl) return;
@@ -111,24 +93,15 @@ function creerGouttes(frost) {
 	const snow = overlay.querySelector('[data-eg-snow]');
 	const cold = overlay.querySelector('[data-eg-cold]');
 	const warm = overlay.querySelector('[data-eg-warm]');
-	const tempEl = overlay.querySelector('[data-eg-temp]');
 	const holdBtn = overlay.querySelector('[data-eg-hold]');
-	const holdLabel = overlay.querySelector('[data-eg-hold-label]');
-	const ring = overlay.querySelector('[data-eg-ring]');
 	const statut = overlay.querySelector('[data-eg-statut]');
 	const enterBtn = overlay.querySelector('.eg-enter');
 	const campfireHost = overlay.querySelector('[data-eg-campfire]');
 
-	let melt = 0;
-	let holding = false;
 	let done = false;
-	let dripsAjoutees = false;
-	let raf = 0;
-	let dernierT = 0;
 	let ferme = false;
 	let detruit = false;
-	let dernierPalier = -1;
-	let dernierPalierFeu = -1;
+	let timerRedirection = 0;
 	let campfireCtrl = null;
 	let campfireOptions = { flameHeight: 140, fireIntensity: 195 };
 
@@ -181,22 +154,21 @@ function creerGouttes(frost) {
 				};
 			campfireCtrl = mountCampfire(campfireHost, initial);
 			majAccessibiliteFeu(done);
-			if (!done && melt > 0) {
-				synchroniserFeu(melt / 100);
-			}
 		}).catch(err => {
 			console.error('Intro Campfire:', err);
 		});
 	}
 
-	function passerAuChaud(immediat) {
-		done = true;
-		holding = false;
-		melt = 100;
-		if (raf) {
-			cancelAnimationFrame(raf);
-			raf = 0;
+	function annulerRedirection() {
+		if (timerRedirection) {
+			clearTimeout(timerRedirection);
+			timerRedirection = 0;
 		}
+	}
+
+	function passerAuChaud(immediat) {
+		if (done || ferme) return;
+		done = true;
 		overlay.classList.add('est-chaud');
 		if (frost) frost.hidden = true;
 		if (edge) edge.hidden = true;
@@ -205,7 +177,7 @@ function creerGouttes(frost) {
 		if (warm) warm.hidden = false;
 		majAccessibiliteFeu(true);
 		synchroniserFeu(1);
-		if (statut) statut.textContent = 'Chez vous : 21 °C. La boutique est prête.';
+		if (statut) statut.textContent = 'Chez vous : 21 °C. Entrée dans la boutique dans 3 secondes.';
 		if (enterBtn) {
 			if (immediat) {
 				enterBtn.focus({ preventScroll: true });
@@ -213,93 +185,30 @@ function creerGouttes(frost) {
 				requestAnimationFrame(() => enterBtn.focus({ preventScroll: true }));
 			}
 		}
-	}
-
-	function appliquerEtat() {
-		const r = melt * 1.35 - 10;
-		if (frost) {
-			const mask = melt <= 0 ? 'none' : `radial-gradient(circle at 50% 62%, transparent ${r.toFixed(1)}%, #000 ${(r + 16).toFixed(1)}%)`;
-			frost.style.webkitMaskImage = mask;
-			frost.style.maskImage = mask;
-			frost.style.opacity = done ? '0' : '1';
-			if (melt > 12 && !dripsAjoutees) {
-				creerGouttes(frost);
-				dripsAjoutees = true;
-			}
-		}
-		if (edge) {
-			edge.style.background = (melt <= 0 || done)
-				? 'none'
-				: `radial-gradient(circle at 50% 62%, transparent ${Math.max(0, r - 2).toFixed(1)}%, rgba(255,170,90,.5) ${(r + 6).toFixed(1)}%, transparent ${(r + 20).toFixed(1)}%)`;
-		}
-		if (snow) {
-			snow.style.opacity = done ? '0' : Math.max(0, 1 - melt / 85).toFixed(2);
-		}
-		if (cold) {
-			cold.style.opacity = melt > 70 ? Math.max(0, (100 - melt) / 30).toFixed(2) : '1';
-		}
-		if (ring) {
-			ring.setAttribute('stroke-dashoffset', (100 - melt).toFixed(1));
-		}
-		if (tempEl) {
-			tempEl.textContent = formaterTemp(melt / 100);
-		}
-		const palier = Math.floor(melt / 33);
-		if (palier > dernierPalier && palier >= 1 && palier <= 2 && statut) {
-			dernierPalier = palier;
-			statut.textContent = 'La vitre dégivre : ' + formaterTemp(melt / 100);
-		}
-		const palierFeu = Math.round(melt / 5);
-		if (palierFeu !== dernierPalierFeu) {
-			dernierPalierFeu = palierFeu;
-			synchroniserFeu(melt / 100);
-		}
-	}
-
-	function boucle(maintenant) {
-		raf = 0;
-		if (done || ferme) return;
-		const dt = dernierT ? Math.min(50, maintenant - dernierT) / 30 : 1;
-		dernierT = maintenant;
-
-		if (holding) {
-			melt = Math.min(100, melt + 1.7 * dt);
-		} else if (melt > 0) {
-			melt = Math.max(0, melt - 0.6 * dt);
-		}
-
-		if (melt >= 100) {
-			passerAuChaud(false);
-			return;
-		}
-
-		appliquerEtat();
-		if (holding || melt > 0) {
-			raf = requestAnimationFrame(boucle);
-		} else {
-			dernierT = 0;
-		}
-	}
-
-	function definirMaintien(actif) {
-		if (done || ferme || holding === actif) return;
-		holding = actif;
-		if (holdBtn) holdBtn.setAttribute('aria-pressed', actif ? 'true' : 'false');
-		if (holdLabel) holdLabel.textContent = actif ? 'Ça chauffe…' : 'Maintenir';
-		if ((actif || melt > 0) && !raf) {
-			dernierT = 0;
-			raf = requestAnimationFrame(boucle);
-		}
+		annulerRedirection();
+		timerRedirection = window.setTimeout(() => {
+			timerRedirection = 0;
+			fermer();
+		}, DELAI_REDIRECTION_MS);
 	}
 
 	function surToucheDocument(e) {
 		if (e.key === 'Escape') {
 			e.preventDefault();
 			fermer();
+			return;
+		}
+		if (e.key === 'Enter' && !done && !ferme) {
+			if (e.target && typeof e.target.closest === 'function' && e.target.closest('[data-eg-fermer]')) {
+				return;
+			}
+			e.preventDefault();
+			passerAuChaud(false);
 		}
 	}
 
 	function nettoyer() {
+		annulerRedirection();
 		detruireFeu();
 		overlay.remove();
 		for (const el of inertes) el.inert = false;
@@ -316,11 +225,7 @@ function creerGouttes(frost) {
 	function fermer() {
 		if (ferme) return;
 		ferme = true;
-		holding = false;
-		if (raf) {
-			cancelAnimationFrame(raf);
-			raf = 0;
-		}
+		annulerRedirection();
 		document.removeEventListener('keydown', surToucheDocument);
 		memoriserVue();
 		if (reduce) {
@@ -351,26 +256,11 @@ function creerGouttes(frost) {
 	peuplerParticules(overlay);
 
 	if (holdBtn) {
-		holdBtn.addEventListener('contextmenu', e => e.preventDefault());
-		holdBtn.addEventListener('pointerdown', e => {
-			if (e.button && e.button !== 0) return;
-			try { holdBtn.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-			definirMaintien(true);
-		});
-		const relacher = () => definirMaintien(false);
-		holdBtn.addEventListener('pointerup', relacher);
-		holdBtn.addEventListener('pointercancel', relacher);
-		holdBtn.addEventListener('lostpointercapture', relacher);
-		holdBtn.addEventListener('blur', relacher);
+		holdBtn.addEventListener('click', () => passerAuChaud(false));
 		holdBtn.addEventListener('keydown', e => {
 			if (e.key === ' ' || e.key === 'Enter') {
 				e.preventDefault();
-				definirMaintien(true);
-			}
-		});
-		holdBtn.addEventListener('keyup', e => {
-			if (e.key === ' ' || e.key === 'Enter') {
-				definirMaintien(false);
+				passerAuChaud(false);
 			}
 		});
 		holdBtn.focus({ preventScroll: true });
