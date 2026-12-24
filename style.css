@@ -1,0 +1,15 @@
+/*
+Theme Name: Buche & bois
+Theme URI: https://www.buche-et-bois.fr
+Author: Buche & bois
+Description: Thème sur mesure « Chantier C » pour la boutique Buche & bois (WooCommerce). Identité « du froid au feu ».
+Version: 0.1.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.2
+License: Propriétaire
+Text Domain: buche-et-bois
+WC requires at least: 9.0
+*/
+
+/* Les styles sont dans assets/css/ (chargés par inc/assets.php). */

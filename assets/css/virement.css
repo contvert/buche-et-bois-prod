@@ -1,0 +1,348 @@
+/* Encadré virement SEPA et popup coordonnées bancaires + envoi de justificatif */
+
+.bb-vir-carte {
+	width: 100%;
+	box-sizing: border-box;
+	border: var(--bb-filet);
+	background: var(--bb-creme);
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	text-align: left;
+}
+.bb-vir-carte .tu-mono,
+.bb-vir-modal .tu-mono {
+	font-family: var(--bb-font-mono);
+}
+.bb-vir-carte__tete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.bb-vir-carte__ref {
+	font-size: 15px;
+	font-weight: 800;
+}
+.bb-vir-carte__texte {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--bb-brun);
+}
+.bb-vir-statut {
+	margin: 0;
+	padding: 8px 12px;
+	border: var(--bb-filet);
+	background: var(--bb-vert);
+	color: var(--bb-encre-fixe);
+	font-size: 14px;
+	font-weight: 700;
+}
+.bb-vir-carte__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.bb-vir-ouvrir {
+	min-height: 48px;
+	padding: 10px 18px;
+	border: var(--bb-filet);
+	background: var(--bb-orange);
+	color: var(--bb-encre-fixe);
+	font-family: var(--bb-font-display);
+	font-weight: 800;
+	font-size: 20px;
+	text-transform: uppercase;
+	letter-spacing: .02em;
+	cursor: pointer;
+}
+
+/* Modale native <dialog> */
+.bb-vir-modal,
+.bb-vir-modal * {
+	box-sizing: border-box;
+}
+.bb-vir-modal {
+	border: var(--bb-filet);
+	box-shadow: var(--bb-ombre-hero);
+	background: var(--bb-papier);
+	color: var(--bb-encre);
+	padding: 0;
+	width: min(700px, calc(100vw - 24px));
+	max-width: calc(100vw - 24px);
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	overflow: visible;
+}
+.bb-vir-modal:focus {
+	outline: none;
+}
+.bb-vir-modal::backdrop {
+	background: rgba(18, 9, 4, .74);
+	backdrop-filter: blur(2px);
+}
+.bb-vir-modal__boite {
+	max-height: calc(100dvh - 36px);
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+}
+.bb-vir-modal__tete {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 20px;
+	background: #1E0F08;
+	color: var(--bb-creme-fixe);
+	border-bottom: var(--bb-filet);
+}
+.bb-vir-modal__tete .bb-label {
+	color: var(--bb-creme-fixe);
+	display: block;
+}
+.bb-vir-modal__tete h2 {
+	margin: 4px 0 0;
+	font-family: var(--bb-font-display);
+	font-weight: 900;
+	font-size: clamp(28px, 4vw, 38px);
+	line-height: 1;
+	text-transform: uppercase;
+	color: var(--bb-creme-fixe);
+}
+.bb-vir-fermer-x {
+	min-width: 44px;
+	min-height: 44px;
+	border: 2px solid var(--bb-creme-fixe);
+	background: transparent;
+	color: var(--bb-creme-fixe);
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+	flex: none;
+}
+.bb-vir-fermer-x:hover {
+	background: var(--bb-creme-fixe);
+	color: var(--bb-encre-fixe);
+}
+
+.bb-vir-modal__corps {
+	padding: 16px 20px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.bb-vir-duo {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+.bb-vir-ref {
+	border: var(--bb-filet);
+	background: var(--bb-peche);
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.bb-vir-ref small {
+	font-size: 12px;
+	color: var(--bb-brun);
+	line-height: 1.4;
+}
+.bb-vir-copie-ligne {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.bb-vir-valeur-forte {
+	font-size: 20px;
+	font-weight: 900;
+	word-break: break-word;
+}
+.bb-vir-copier {
+	min-height: 36px;
+	padding: 4px 12px;
+	border: var(--bb-filet);
+	background: var(--bb-papier);
+	color: var(--bb-encre);
+	font-family: var(--bb-font-mono);
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.bb-vir-copier.est-copie {
+	background: var(--bb-vert);
+	color: var(--bb-encre-fixe);
+}
+
+.bb-vir-bloc {
+	border: var(--bb-filet);
+	background: var(--bb-creme);
+	padding: 12px 14px;
+}
+.bb-vir-bloc--preuve {
+	background: var(--bb-papier);
+}
+.bb-vir-st {
+	margin: 0 0 8px;
+	font-family: var(--bb-font-display);
+	font-weight: 800;
+	font-size: 20px;
+	text-transform: uppercase;
+	line-height: 1.05;
+}
+.bb-vir-ribs {
+	margin: 0;
+	display: grid;
+	gap: 8px;
+}
+.bb-vir-ribs + .bb-vir-ribs {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: var(--bb-filet);
+}
+.bb-vir-rib-ligne {
+	display: grid;
+	grid-template-columns: 100px 1fr;
+	gap: 8px 12px;
+	align-items: center;
+}
+.bb-vir-rib-ligne dt {
+	font-family: var(--bb-font-mono);
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--bb-brun-doux);
+}
+.bb-vir-rib-ligne dd {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.bb-vir-note-config {
+	margin: 10px 0 0;
+	font-size: 13px;
+	color: var(--bb-brun);
+}
+.bb-vir-etapes {
+	margin: 0;
+	padding-left: 20px;
+	display: grid;
+	gap: 6px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.bb-vir-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.bb-vir-champ {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.bb-vir-champ label {
+	font-size: 13px;
+	font-weight: 700;
+}
+.bb-vir-fichier,
+.bb-vir-input {
+	width: 100%;
+	box-sizing: border-box;
+	border: var(--bb-filet);
+	background: var(--bb-creme);
+	color: var(--bb-encre);
+	padding: 10px 12px;
+	font-family: inherit;
+	font-size: 14px;
+	min-height: 44px;
+}
+.bb-vir-fichier-nom {
+	font-family: var(--bb-font-mono);
+	font-size: 12px;
+	color: var(--bb-brun);
+}
+.bb-vir-err {
+	padding: 10px 12px;
+	font-size: 14px;
+	font-weight: 700;
+}
+.bb-vir-ok {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border: var(--bb-filet);
+	background: var(--bb-vert);
+	color: var(--bb-encre-fixe);
+	font-size: 14px;
+	font-weight: 700;
+}
+.bb-vir-form__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+.bb-vir-submit {
+	min-height: 50px;
+	padding: 0 20px;
+	border: var(--bb-filet);
+	background: var(--bb-rouge);
+	color: #FFFFFF;
+	font-family: var(--bb-font-display);
+	font-weight: 800;
+	font-size: 22px;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.bb-vir-submit[disabled] {
+	opacity: .75;
+	cursor: progress;
+}
+.bb-vir-fermer-btn {
+	min-height: 50px;
+	padding: 0 16px;
+	border: var(--bb-filet);
+	background: transparent;
+	color: var(--bb-encre);
+	font-weight: 700;
+	font-size: 14px;
+	cursor: pointer;
+}
+.bb-vir-fermer-btn:hover {
+	background: var(--bb-creme);
+}
+
+@media (max-width: 640px) {
+	.bb-vir-modal__tete {
+		padding: 14px 16px;
+	}
+	.bb-vir-modal__corps {
+		padding: 16px;
+		gap: 14px;
+	}
+	.bb-vir-duo {
+		grid-template-columns: 1fr;
+	}
+	.bb-vir-rib-ligne {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+	.bb-vir-submit,
+	.bb-vir-fermer-btn,
+	.bb-vir-ouvrir {
+		width: 100%;
+		text-align: center;
+	}
+}

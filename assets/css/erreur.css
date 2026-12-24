@@ -1,0 +1,25 @@
+/* Page introuvable (C404.dc.html) : « Ce chemin est gelé » sur la vitre givrée.
+   Le dégradé #E4EEF4 → #B9CFDD est celui de la maquette (nuances de givre propres à cette page,
+   entre --bb-givre-fond et --bb-givre-filet). */
+
+.er { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; font-family: var(--bb-font-texte); color: var(--bb-givre-encre); background: linear-gradient(160deg, #E4EEF4, #B9CFDD); outline: 0; }
+.er-givre { position: absolute; inset: 0; background: url(../img/identite/givre.svg) center / cover no-repeat; opacity: .9; pointer-events: none; }
+.er-in { position: relative; max-width: 1100px; margin: 0 auto; padding: 48px var(--bb-marge); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+
+.er-logo { align-self: flex-start; display: inline-flex; }
+.er-logo img { height: 56px; width: auto; display: block; }
+
+.er-code { margin: 0; font-family: var(--bb-font-pochoir); font-weight: 900; font-size: clamp(120px, 20vw, 260px); line-height: .8; }
+.er-titre { margin: 0; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 7vw, 100px); line-height: .98; }
+.er-texte { margin: 0; font-size: 20px; max-width: 560px; line-height: 1.6; font-weight: 600; }
+
+.er-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.er-btn { min-height: 60px; padding: 0 26px; display: inline-flex; align-items: center; border: var(--bb-filet); font-family: var(--bb-font-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; text-decoration: none; }
+.er-btn--rouge, .er-btn--rouge:hover { background: var(--bb-rouge); color: #FFFFFF; }
+.er-btn--creme, .er-btn--creme:hover { background: var(--bb-creme); color: var(--bb-encre); }
+
+/* L'étincelle et l'enfoncement viennent de .bb-hb (composants.css) ; l'étincelle est coupée si l'utilisateur réduit les animations. */
+@media (prefers-reduced-motion: reduce) {
+	.er-btn { transition: none; }
+	.er-btn::after { animation: none !important; }
+}

@@ -1,0 +1,115 @@
+/* Composants partagés entre les pages (classes .hb, .fr, .mk, .pt… des maquettes Chantier C). */
+
+/* ---------- Mise en page de section ---------- */
+.bb-sec { border-bottom: var(--bb-filet); position: relative; }
+.bb-sec__in { position: relative; max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); }
+.bb-h2 { margin: 0; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(38px, 5.99vw, 95px); line-height: .98; text-transform: uppercase; }
+/* Liens isolés : cible tactile de 44 px (le texte garde la taille de la maquette). */
+.bb-lien-fort { font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; min-height: var(--bb-tactile); }
+
+/* ---------- Boutons à ombre franche ---------- */
+.bb-hb, .bb-hbw { position: relative; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; box-shadow: 6px 6px 0 var(--bb-encre); }
+.bb-hbw { box-shadow: 6px 6px 0 #FFFFFF; }
+.bb-hb:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--bb-encre); }
+.bb-hbw:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #FFFFFF; }
+/* Étincelle au survol des boutons principaux */
+.bb-hb::after { content: ''; position: absolute; right: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #FFF3D6 0 18%, var(--bb-orange) 40%, rgba(210,35,42,0) 70%); opacity: 0; pointer-events: none; }
+.bb-hb:hover::after { animation: bb-etincelle .55s ease-out; }
+
+.bb-gros-btn { height: 62px; padding: 0 26px; border: var(--bb-filet); font-family: var(--bb-font-display); font-weight: 800; font-size: 25px; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.bb-gros-btn--58 { height: 58px; padding: 0 24px; }
+.bb-gros-btn--encre { background: var(--bb-encre); color: var(--bb-creme); }
+.bb-gros-btn--encre:hover { color: var(--bb-creme); }
+.bb-gros-btn--blanc { background: var(--bb-papier); color: var(--bb-encre); }
+.bb-gros-btn--blanc:hover { color: var(--bb-encre); }
+.bb-gros-btn--rouge { background: var(--bb-rouge); color: #FFFFFF; }
+.bb-gros-btn--rouge:hover { color: #FFFFFF; background: var(--bb-rouge-hover); }
+.bb-gros-btn[aria-busy="true"] { cursor: progress; opacity: .8; }
+
+/* ---------- Grand cadre (carte) : se soulève, l'image zoome, les cernes tournent ---------- */
+.bb-fr { transition: transform .25s ease, box-shadow .25s ease; box-shadow: 10px 10px 0 var(--bb-encre); }
+.bb-fr:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--bb-encre); }
+.bb-fr .bb-im { transition: transform 1s var(--bb-ease); }
+.bb-fr:hover .bb-im { transform: scale(1.08); }
+.bb-fr .bb-im[class*="tx-"]:not(:has(.bb-photo))::after { content: ''; position: absolute; inset: -30%; background: url(../img/motifs/rings-creme.svg) center / cover no-repeat; opacity: 0; transition: opacity .4s ease; }
+.bb-fr:hover .bb-im[class*="tx-"]:not(:has(.bb-photo))::after { opacity: .5; animation: bb-cernes-tournent 12s linear infinite; }
+@keyframes bb-cernes-tournent { to { transform: rotate(360deg); } }
+
+/* ---------- Étiquettes ---------- */
+.bb-etiq { background: var(--bb-encre); color: var(--bb-creme); padding: 8px 12px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.bb-spec { border: var(--bb-filet); padding: 5px 10px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; }
+/* Badge peint au pistolet */
+.bb-mk { background: url(../img/identite/marque-orange.svg) center / 100% 100% no-repeat; color: var(--bb-encre); padding: 10px 20px 12px; font-family: var(--bb-font-display); font-weight: 800; font-size: 18px; letter-spacing: .02em; text-transform: uppercase; transform: rotate(-4deg); line-height: 1; }
+/* Crayon de charpentier (2 ou 3 par page au maximum) */
+.bb-crayon { font-family: var(--bb-font-crayon), 'Comic Sans MS', cursive; }
+
+/* Pastilles de format */
+.bb-pill { transition: background .2s ease, color .2s ease; min-height: var(--bb-tactile); padding: 0 14px; border: var(--bb-filet); background: var(--bb-papier); color: var(--bb-encre); font-size: 14px; font-weight: 700; cursor: pointer; }
+.bb-pill[aria-checked="true"], .bb-pill[aria-pressed="true"] { background: var(--bb-encre); color: var(--bb-creme); }
+
+/* ---------- Motifs de fond ---------- */
+.bb-pt { position: absolute; inset: 0; pointer-events: none; }
+.bb-pt-rings-c { background: url(../img/motifs/rings-creme.svg) right -8vw center / cover no-repeat; }
+.bb-pt-grain-b { background: url(../img/motifs/grain-brun.svg) center / cover no-repeat; }
+.bb-pt-grain-c { background: url(../img/motifs/grain-creme.svg) center / cover no-repeat; }
+.bb-pt-hatch-b { background: url(../img/motifs/hatch-brun.svg) 0 0 / 240px 240px repeat; }
+.bb-pt-hatch-c { background: url(../img/motifs/hatch-creme.svg) 0 0 / 240px 240px repeat; }
+.bb-g-rings { background: var(--bb-encre) url(../img/motifs/rings-braise.svg) 70% 50% / cover no-repeat; }
+.bb-g-grain { background: var(--bb-orange) url(../img/motifs/grain-brun.svg) center / cover no-repeat; }
+.bb-g-graindark { background: var(--bb-encre) url(../img/motifs/grain-creme.svg) center / cover no-repeat; }
+.bb-g-hatch { background: var(--bb-creme) url(../img/motifs/hatch-brun.svg) 0 0 / 200px 200px repeat; }
+.bb-g-hatchred { background: var(--bb-rouge) url(../img/motifs/hatch-creme.svg) 0 0 / 200px 200px repeat; }
+@keyframes bb-pt-drift { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.04) translateX(-2%); } }
+.bb-pt-drift { animation: bb-pt-drift 24s ease-in-out infinite alternate; }
+
+/* ---------- Accordéon (FAQ) ---------- */
+.bb-faq__item { border-bottom: var(--bb-filet); }
+.bb-faq__q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; min-height: 44px; border: 0; background: transparent; color: var(--bb-encre); font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; }
+.bb-faq__plus { width: 40px; height: 40px; background: var(--bb-papier); border: var(--bb-filet); display: flex; align-items: center; justify-content: center; flex: none; transition: transform .35s ease, background .35s ease; font-size: 24px; font-weight: 800; }
+.bb-faq__q[aria-expanded="true"] .bb-faq__plus { transform: rotate(45deg); background: var(--bb-orange); }
+.bb-faq__r { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--bb-ease); }
+.bb-faq__q[aria-expanded="true"] + .bb-faq__r { grid-template-rows: 1fr; }
+.bb-faq__r > div { overflow: hidden; }
+.bb-faq__r p { margin: 0 0 22px; font-size: 16px; line-height: 1.7; max-width: 720px; }
+.bb-faq__q[aria-expanded="false"] + .bb-faq__r > div { visibility: hidden; transition: visibility 0s .4s; }
+
+/* ---------- Marques forestières ---------- */
+.bb-marque { display: inline-flex; align-items: center; gap: 6px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.bb-marque[hidden] { display: none; }
+.bb-marque__ico { width: 22px; height: 22px; flex: none; display: block; }
+
+/* ---------- Changement du numéro de téléphone (écran SMS, confirmation) ---------- */
+.bb-tel { display: grid; gap: 10px; }
+.bb-tel__courant { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 14px; }
+.bb-tel__mention { font-family: var(--bb-font-mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.bb-tel__courant strong { font-family: var(--bb-font-mono); font-size: 14px; }
+.bb-tel__lien, .bb-tel__annuler { background: none; border: 0; padding: 4px 0; font-family: var(--bb-font-mono); font-size: 13px; font-weight: 700; color: var(--bb-encre); text-decoration: underline; cursor: pointer; }
+.bb-tel__lien:hover, .bb-tel__annuler:hover { color: var(--bb-rouge); }
+.bb-tel__courant .bb-tel__lien { text-align: left; }
+.bb-tel__form { display: grid; gap: 10px; padding: 14px; border: 2px dashed var(--bb-encre); background: var(--bb-creme); }
+.bb-tel__form[hidden] { display: none; }
+.bb-tel__label { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.bb-tel__champ { width: 100%; min-height: 48px; padding: 0 12px; border: var(--bb-filet); background: #FFFFFF; color: var(--bb-encre); font-family: var(--bb-font-mono); font-size: 17px; font-weight: 700; }
+.bb-tel__champ:focus { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.bb-tel__champ[aria-invalid="true"] { border-color: var(--bb-rouge); }
+.bb-tel__aide { margin: 0; font-size: 12px; line-height: 1.4; opacity: .8; }
+.bb-tel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bb-tel__actions .bb-btn[disabled] { cursor: progress; opacity: .7; }
+.bb-tel__statut:empty { display: none; }
+.bb-tel__statut { margin: 0; font-size: 13px; font-weight: 700; }
+.bb-tel__statut[data-etat="erreur"] { padding: 8px 10px; border: 2px solid var(--bb-givre-filet); background: var(--bb-givre-fond); color: var(--bb-givre-encre); }
+.bb-tel__statut[data-etat="succes"] { padding: 8px 10px; border: 2px solid #2B8A3E; background: #E8F5E9; color: #14532D; }
+
+/* ---------- Anti-bot Cloudflare Turnstile ---------- */
+.bb-turnstile { margin: 4px 0; max-width: 100%; overflow: hidden; }
+.bb-turnstile--pied { flex: 1 1 100%; margin: 2px 0; }
+
+/* ---------- Apparition au défilement (navigateurs compatibles) ---------- */
+@supports (animation-timeline: view()) {
+	.bb-rv { animation: bb-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+
+/* ---------- Moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.bb-hb:hover::after, .bb-fr:hover .bb-im[class*="tx-"]:not(:has(.bb-photo))::after, .bb-pt-drift, .bb-rv { animation: none !important; }
+}

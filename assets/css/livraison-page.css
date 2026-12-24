@@ -1,0 +1,165 @@
+/* Page Livraison — ChantierCLivraison.dc.html (styles en ligne de la maquette, convertis en classes, jetons de tokens.css). */
+
+@keyframes lv-ligne { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes lv-in-a { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes lv-in-b { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.lv { overflow: hidden; min-width: 0; }
+.lv-sec { border-bottom: var(--bb-filet); }
+.lv-sec--blanc { background: var(--bb-papier); }
+.lv-pile { max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-direction: column; }
+.lv-pile--28 { gap: 28px; }
+.lv-pile--32 { gap: 32px; }
+.lv-note { margin: 0; font-size: 14px; line-height: 1.6; max-width: 900px; }
+
+/* ---------- En-tête ---------- */
+.lv-hero__in { max-width: var(--bb-conteneur); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--bb-marge); display: flex; flex-direction: column; gap: 28px; }
+.lv-ariane { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; display: flex; gap: 0 10px; flex-wrap: wrap; align-items: center; margin: -12px 0; }
+.lv-ariane a { color: var(--bb-encre); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--bb-tactile); }
+.lv-ariane a:hover { text-decoration: underline; }
+.lv-ariane [aria-current] { color: var(--bb-rouge); }
+.lv-hero__bas { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; }
+.lv-h1 { font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; margin: 0; font-size: clamp(62px, 9.98vw, 156px); line-height: .98; }
+.lv-h1__ligne { display: block; overflow: hidden; padding-top: .16em; margin-top: -.16em; }
+.lv-h1__ligne > span { display: block; animation: lv-ligne var(--bb-lent) var(--bb-ease) both; }
+.lv-h1__ligne + .lv-h1__ligne > span { animation-delay: .1s; }
+.lv-h1__rouge { color: var(--bb-rouge); }
+.lv-hero__txt { margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; }
+
+/* ---------- Chiffres clés ---------- */
+.lv-cles { background: var(--bb-encre); color: var(--bb-creme); }
+.lv-cles__in { max-width: var(--bb-conteneur); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.lv-cle { padding: 28px var(--bb-marge); border-right: 2px solid var(--bb-creme); border-bottom: 2px solid var(--bb-creme); display: flex; flex-direction: column; gap: 8px; }
+.lv-cle strong { font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 3.6vw, 54px); line-height: .98; color: var(--bb-orange); }
+.lv-cle span { font-size: 15px; line-height: 1.5; }
+
+/* ---------- Calculateur ---------- */
+.lv-calc-sec { max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: flex-start; }
+.lv-calc-sec__txt { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.lv-calc-sec__txt p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 460px; }
+.lv-calc { flex: 1.3 1 520px; min-width: 0; border: var(--bb-filet); background: var(--bb-papier); box-shadow: var(--bb-ombre-hero); }
+.lv-calc__champs { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 18px; border-bottom: var(--bb-filet); }
+.lv-fld { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; min-width: 0; }
+.lv-fld[hidden] { display: none; }
+.lv-fld input, .lv-fld select { box-sizing: border-box; width: 100%; min-width: 0; height: 52px; border: var(--bb-filet); border-radius: 0; background: var(--bb-papier); padding: 0 14px; font: inherit; font-weight: 500; font-size: 16px; color: var(--bb-encre); }
+.lv-fld input:focus-visible, .lv-fld select:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 0; }
+.lv-fld__cp { font-family: var(--bb-font-mono) !important; letter-spacing: .1em; }
+.lv-fld__pal[hidden] { display: none; }
+.lv-compteur { display: flex; border: var(--bb-filet); height: 52px; box-sizing: border-box; }
+.lv-compteur[hidden] { display: none; }
+.lv-compteur button { width: 52px; flex: none; border: 0; background: var(--bb-creme); color: var(--bb-encre); font-size: 22px; font-weight: 800; cursor: pointer; }
+.lv-compteur button:first-child { border-right: var(--bb-filet); }
+.lv-compteur button:last-child { border-left: var(--bb-filet); }
+.lv-compteur button:hover:not(:disabled) { background: var(--bb-peche); }
+.lv-compteur button:disabled { cursor: not-allowed; color: var(--bb-brun-doux); }
+.lv-compteur button:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: -3px; }
+.lv-compteur output { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+
+.lv-calc__options { margin: 0; min-width: 0; padding: 20px 24px; border: 0; border-bottom: var(--bb-filet); display: flex; flex-direction: column; gap: 10px; }
+.lv-calc__k { float: left; width: 100%; padding: 0; margin-bottom: 0; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.lv-opt { display: flex; gap: 12px; align-items: flex-start; min-height: var(--bb-tactile); font-size: 15px; line-height: 1.45; cursor: pointer; }
+.lv-opt input { width: 24px; height: 24px; margin: 0; accent-color: var(--bb-rouge); flex: none; cursor: inherit; }
+.lv-opt input:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.lv-opt__d { display: block; font-size: 13px; color: var(--bb-brun-doux); }
+.lv-opt__pourquoi[hidden] { display: none; }
+.lv-opt.est-indisponible { opacity: .45; cursor: not-allowed; }
+.lv-calc__envoyer { align-self: flex-start; min-height: var(--bb-tactile); margin-top: 6px; padding: 0 20px; border: var(--bb-filet); background: var(--bb-rouge); color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
+.lv-calc__envoyer[hidden] { display: none; }
+
+.lv-calc__res { min-width: 0; }
+.lv-calc__hint { margin: 0; padding: 24px; font-size: 16px; font-weight: 600; }
+.lv-calc__refus { margin: 24px; padding: 18px 20px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.lv-calc__ok { padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; }
+.lv-calc__ok.lv-anim-a { animation: lv-in-a var(--bb-moyen) both; }
+.lv-calc__ok.lv-anim-b { animation: lv-in-b var(--bb-moyen) both; }
+.lv-calc__zone { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bb-rouge); }
+.lv-calc__delai { font-size: 15px; margin-top: 6px; }
+.lv-calc__detail { font-size: 14px; margin-top: 4px; }
+.lv-calc__tot { text-align: right; }
+.lv-calc__tot strong { display: block; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 6vw, 88px); line-height: .98; color: var(--bb-encre); }
+.lv-calc__tot strong.est-offerte { color: var(--bb-vert-texte); }
+.lv-calc__tot span { font-size: 13px; font-weight: 700; }
+
+/* ---------- Tarifs par zone ---------- */
+.lv-table-defil { overflow-x: auto; border: var(--bb-filet); }
+.lv-table-defil:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 3px; }
+.lv-tarifs { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 720px; }
+.lv-tarifs thead tr { background: var(--bb-encre); color: var(--bb-creme); font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; text-align: left; }
+.lv-tarifs thead th { padding: 14px 16px; }
+.lv-tarifs tbody tr { background: var(--bb-papier); transition: background .3s ease; }
+.lv-tarifs tbody tr.est-active { background: var(--bb-peche); }
+.lv-tarifs tbody th, .lv-tarifs td { padding: 16px; border-top: var(--bb-filet); text-align: left; vertical-align: top; }
+.lv-tarifs tbody th strong { display: block; }
+.lv-tarifs tbody th span { font-size: 13px; font-weight: 500; }
+.lv-tarifs td { font-weight: 800; }
+.lv-tarifs td.lv-tarifs__offerte { color: var(--bb-vert-texte); }
+/* Vert « offerte » sur pêche : 4,4:1, insuffisant ; la ligne surlignée passe en encre. */
+.lv-tarifs tr.est-active td.lv-tarifs__offerte { color: var(--bb-encre); }
+.lv-tarifs td.lv-tarifs__delai { font-weight: 400; }
+
+/* ---------- Options ---------- */
+.lv-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; }
+.lv-option { border: var(--bb-filet); background: var(--bb-papier); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.lv-option--orange { background: var(--bb-orange); }
+.lv-option__k { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bb-rouge); }
+.lv-option--orange .lv-option__k { color: var(--bb-encre); }
+.lv-option__t { margin: 0; font-family: var(--bb-font-display); font-weight: 800; text-transform: uppercase; font-size: 35px; line-height: 1.02; }
+.lv-option__p { font-size: 20px; }
+.lv-option__d { margin: 0; font-size: 15px; line-height: 1.6; }
+
+/* ---------- Délais + vrac ---------- */
+.lv-duo { max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-wrap: wrap; gap: 48px; }
+.lv-delais { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.lv-delais__table { width: 100%; border-collapse: collapse; border: var(--bb-filet); font-size: 16px; }
+.lv-delais__table th { text-align: left; padding: 16px; border-bottom: var(--bb-filet); border-right: var(--bb-filet); background: var(--bb-creme); width: 50%; }
+.lv-delais__table td { padding: 16px; border-bottom: var(--bb-filet); font-weight: 800; }
+.lv-vrac { flex: 1 1 420px; min-width: 0; border: var(--bb-filet); background: var(--bb-encre); color: var(--bb-creme); box-shadow: 12px 12px 0 var(--bb-rouge); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 16px; }
+.lv-vrac__k { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bb-orange); }
+.lv-vrac__t { margin: 0; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(38px, 4.4vw, 66px); line-height: .98; }
+.lv-vrac ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; }
+.lv-vrac__cta { align-self: flex-start; min-height: 52px; padding: 0 20px; background: var(--bb-orange); color: var(--bb-encre); border: 2px solid var(--bb-creme); display: flex; align-items: center; font-weight: 800; text-decoration: none; }
+.lv-vrac__cta:hover { color: var(--bb-encre); background: var(--bb-peche); }
+
+/* ---------- Déroulé ---------- */
+.lv-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border-top: var(--bb-filet); border-left: var(--bb-filet); }
+.lv-etape { border-right: var(--bb-filet); border-bottom: var(--bb-filet); padding: 26px; background: var(--bb-papier); display: flex; flex-direction: column; gap: 12px; }
+.lv-etape__n { font-family: var(--bb-font-display); font-weight: 900; font-size: 64px; line-height: .8; color: var(--bb-rouge); }
+.lv-etape__t { margin: 0; font-family: var(--bb-font-display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1.02; }
+.lv-etape__d { margin: 0; font-size: 15px; line-height: 1.6; }
+.lv-reserve { border: var(--bb-filet); background: var(--bb-peche); padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.lv-reserve p { margin: 0; font-size: 16px; font-weight: 600; max-width: 820px; }
+/* Rouge foncé sur pêche : le rouge principal n'atteint pas 4,5:1 sur ce fond. */
+.lv-reserve a { font-weight: 800; color: var(--bb-rouge-hover); display: inline-flex; align-items: center; min-height: var(--bb-tactile); }
+.lv-reserve a:hover { color: var(--bb-encre); }
+
+/* ---------- FAQ (details natif, un seul ouvert : attribut name) ---------- */
+.lv-faq { max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-wrap: wrap; gap: 48px; }
+.lv-faq__tete { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.lv-faq__liste { flex: 2 1 560px; min-width: 0; border-top: var(--bb-filet); }
+.lv-faq__item { border-bottom: var(--bb-filet); }
+.lv-faq__q { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; min-height: 44px; color: var(--bb-encre); font-size: 19px; font-weight: 700; cursor: pointer; }
+.lv-faq__q::-webkit-details-marker { display: none; }
+.lv-faq__q:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.lv-faq__plus { width: 40px; height: 40px; box-sizing: border-box; background: var(--bb-papier); border: var(--bb-filet); display: flex; align-items: center; justify-content: center; flex: none; transition: transform var(--bb-moyen) ease, background var(--bb-moyen) ease; font-size: 24px; font-weight: 800; }
+.lv-faq__item[open] .lv-faq__plus { transform: rotate(45deg); background: var(--bb-orange); }
+.lv-faq__r { margin: 0 0 22px; font-size: 16px; line-height: 1.7; max-width: 720px; }
+@supports (interpolate-size: allow-keywords) {
+	.lv-faq__item { interpolate-size: allow-keywords; }
+	.lv-faq__item::details-content { height: 0; overflow: hidden; transition: height var(--bb-moyen) ease, content-visibility var(--bb-moyen) allow-discrete; }
+	.lv-faq__item[open]::details-content { height: auto; }
+}
+
+/* ---------- Offre ---------- */
+.lv-offre { background: var(--bb-rouge); color: #FFFFFF; }
+.lv-offre__in { max-width: var(--bb-conteneur); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--bb-marge); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.lv-offre__t { margin: 0; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(38px, 5vw, 80px); line-height: .98; }
+.lv-offre__cta { min-height: 64px; padding: 0 28px; border: var(--bb-filet); background: var(--bb-papier); color: var(--bb-encre); display: flex; align-items: center; font-family: var(--bb-font-display); font-weight: 800; font-size: 28px; text-transform: uppercase; text-decoration: none; }
+.lv-offre__cta:hover { color: var(--bb-encre); }
+.lv-offre__cta:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
+
+/* ---------- Moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.lv-h1__ligne > span, .lv-calc__ok.lv-anim-a, .lv-calc__ok.lv-anim-b { animation: none !important; }
+	.lv-tarifs tbody tr, .lv-faq__plus { transition: none; }
+	.lv-faq__item::details-content { transition: none !important; }
+}

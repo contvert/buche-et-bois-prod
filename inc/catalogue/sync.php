@@ -1,0 +1,532 @@
+<?php
+/**
+ * Synchronisation idempotente (une fois par version) des mises à jour catalogue vers WooCommerce
+ * (prix réels Chariot/Range-bûches + nouveaux produits Poêles & cheminées), exécutée automatiquement
+ * en préproduction/production sans dépendre de WP-CLI ni modifier commandes/clients existants.
+ *
+ * @package buche-et-bois
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const BB_CATALOGUE_SYNC_VER = '2026-12-07-mail-images-v6';
+
+/**
+ * Exécute la synchronisation catalogue si la version active diffère de BB_CATALOGUE_SYNC_VER.
+ */
+function bb_catalogue_sync_auto(): void {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+	if ( BB_CATALOGUE_SYNC_VER === get_option( 'bb_catalogue_sync_ver', '' ) ) {
+		return;
+	}
+	if ( get_transient( 'bb_catalogue_sync_lock' ) ) {
+		return;
+	}
+	set_transient( 'bb_catalogue_sync_lock', 1, 120 );
+
+	try {
+		$catalogue = bb_donnees( 'produits' );
+		$fiches    = bb_donnees( 'fiches' )['fiches'] ?? array();
+		$cartes    = bb_donnees( 'catalogue' )['cartes'] ?? array();
+		if ( empty( $catalogue['produits'] ) || ! $fiches ) {
+			return;
+		}
+
+		$par_sku = array();
+		foreach ( $fiches as $fiche ) {
+			$par_sku[ $fiche['sku'] ] = $fiche;
+		}
+
+		$cibles = array( 'BB-CH', 'BB-RB', 'BB-PB', 'BB-PG', 'BB-IC', 'BB-PS', 'BB-PM', 'BB-PU', 'BB-CB' );
+		$ordre  = array();
+		foreach ( $catalogue['produits'] as $pos => $src ) {
+			$ordre[ $src['sku'] ] = (int) $pos;
+		}
+
+		// Assurer les attributs & taxonomies nécessaires.
+		foreach ( array( 'conditionnement' => 'Conditionnement', 'quantite' => 'Quantité' ) as $slug => $libelle ) {
+			if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
+				wc_create_attribute( array( 'name' => $libelle, 'slug' => $slug, 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+			}
+			$tax = wc_attribute_taxonomy_name( $slug );
+			if ( ! taxonomy_exists( $tax ) ) {
+				register_taxonomy( $tax, array( 'product', 'product_variation' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => false, 'rewrite' => false ) );
+			}
+		}
+
+		$terme = static function ( string $attr, string $nom, int $order ) {
+			$tax = wc_attribute_taxonomy_name( $attr );
+			$t   = get_term_by( 'name', $nom, $tax );
+			if ( ! $t ) {
+				$ins = wp_insert_term( $nom, $tax );
+				if ( is_wp_error( $ins ) ) {
+					return null;
+				}
+				$t = get_term( $ins['term_id'], $tax );
+				update_term_meta( $t->term_id, 'order', $order );
+			}
+			return $t;
+		};
+
+		$rayon = static function ( string $nom, int $parent = 0, string $slug = '' ): int {
+			$slug = $slug ? $slug : sanitize_title( $nom );
+			$t    = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( $t ) {
+				return (int) $t->term_id;
+			}
+			$res = wp_insert_term( $nom, 'product_cat', array( 'parent' => $parent, 'slug' => $slug ) );
+			return is_wp_error( $res ) ? 0 : (int) $res['term_id'];
+		};
+
+		$app_libelles = array( 'poele' => 'Poêle', 'insert' => 'Insert', 'cheminee' => 'Cheminée', 'granule' => 'Poêle à granulés' );
+		$cond_lib     = array( 'palette' => 'Palette', 'sacs' => 'Sacs', 'vrac' => 'Vrac' );
+
+		foreach ( $catalogue['produits'] as $source ) {
+			$sku = $source['sku'];
+			if ( ! in_array( $sku, $cibles, true ) || empty( $par_sku[ $sku ] ) ) {
+				continue;
+			}
+			$fiche    = $par_sku[ $sku ];
+			$existant = wc_get_product_id_by_sku( $sku );
+			if ( $existant ) {
+				wp_set_object_terms( $existant, 'variable', 'product_type' );
+				$produit = new WC_Product_Variable( $existant );
+			} else {
+				$produit = new WC_Product_Variable();
+				$produit->set_sku( $sku );
+			}
+
+			$produit->set_name( $source['nom'] );
+			$produit->set_status( 'publish' );
+			$produit->set_catalog_visibility( 'visible' );
+			$produit->set_short_description( $fiche['desc'] );
+			$produit->set_menu_order( $ordre[ $sku ] ?? 10 );
+			$produit->set_tax_status( 'taxable' );
+			$produit->set_stock_status( 'instock' );
+			$produit->set_regular_price( '' );
+			$produit->set_price( '' );
+
+			$parties = array_map( 'trim', explode( '>', $source['categorie'] ) );
+			$cat_p   = $rayon( $parties[0], 0, BB_RAYONS[ $source['famille'] ] ?? '' );
+			$cat_ids = array_filter( array( $cat_p, isset( $parties[1] ) ? $rayon( $parties[1], $cat_p ) : 0 ) );
+			$produit->set_category_ids( $cat_ids );
+
+			$tag_ids = array();
+			foreach ( (array) $source['appareils'] as $slug ) {
+				$t = get_term_by( 'slug', $slug, 'product_tag' );
+				if ( ! $t ) {
+					$ins       = wp_insert_term( $app_libelles[ $slug ] ?? $slug, 'product_tag', array( 'slug' => $slug ) );
+					$tag_ids[] = is_wp_error( $ins ) ? 0 : (int) $ins['term_id'];
+				} else {
+					$tag_ids[] = (int) $t->term_id;
+				}
+			}
+			$produit->set_tag_ids( array_values( array_filter( $tag_ids ) ) );
+
+			$attrs    = array();
+			$opt_noms = array_column( $fiche['a1'][0]['opts'], 'label' );
+			$q_ids    = array();
+			foreach ( array_values( array_unique( $opt_noms ) ) as $i => $nom ) {
+				$to = $terme( 'quantite', $nom, $i );
+				if ( $to ) {
+					$q_ids[] = $to->term_id;
+				}
+			}
+			$aq = new WC_Product_Attribute();
+			$aq->set_id( wc_attribute_taxonomy_id_by_name( 'quantite' ) );
+			$aq->set_name( wc_attribute_taxonomy_name( 'quantite' ) );
+			$aq->set_options( $q_ids );
+			$aq->set_position( 0 );
+			$aq->set_visible( true );
+			$aq->set_variation( true );
+			$attrs[] = $aq;
+
+			$conds = array_map( static fn( $c ) => $cond_lib[ $c ] ?? $c, (array) $source['conditionnement'] );
+			if ( $conds ) {
+				$c_ids = array();
+				foreach ( array_values( array_unique( $conds ) ) as $i => $cn ) {
+					$tc = $terme( 'conditionnement', $cn, $i );
+					if ( $tc ) {
+						$c_ids[] = $tc->term_id;
+					}
+				}
+				$ac = new WC_Product_Attribute();
+				$ac->set_id( wc_attribute_taxonomy_id_by_name( 'conditionnement' ) );
+				$ac->set_name( wc_attribute_taxonomy_name( 'conditionnement' ) );
+				$ac->set_options( $c_ids );
+				$ac->set_position( 1 );
+				$ac->set_visible( false );
+				$ac->set_variation( false );
+				$attrs[] = $ac;
+			}
+			$produit->set_attributes( $attrs );
+
+			foreach ( array(
+				'_bb_id'              => $fiche['id'],
+				'_bb_famille'         => $source['famille'],
+				'_bb_rayon'           => $fiche['catL'],
+				'_bb_humidite'        => $source['humidite'],
+				'_bb_badge'           => $fiche['badge'],
+				'_bb_titre_1'         => $fiche['n1'],
+				'_bb_titre_2'         => $fiche['n2'],
+				'_bb_pourquoi_1'      => $fiche['whyA'],
+				'_bb_pourquoi_2'      => $fiche['whyB'],
+				'_bb_axe_1'           => $fiche['ax1'],
+				'_bb_axe_2'           => $fiche['ax2'],
+				'_bb_texture'         => $fiche['tx'],
+				'_bb_vue_3d'          => '',
+				'_bb_a_partir'        => '',
+				'_bb_etiquettes'      => $fiche['tags'],
+				'_bb_points'          => $fiche['points'],
+				'_bb_specs'           => $fiche['specs'],
+				'_bb_faq'             => $fiche['faq'],
+				'_bb_comparatif'      => $fiche['cmp'] ?? array(),
+				'_bb_livraison'       => $fiche['liv'],
+				'_bb_grille'          => $fiche['grid'] ?? array(),
+				'_bb_grille_sel'      => $fiche['gridSel'],
+				'_bb_options'         => $fiche['a1'],
+				'_bb_defaut'          => $fiche['def'],
+				'_bb_quantite_mot'    => $fiche['qw'],
+				'_bb_appareils'       => $source['appareils'],
+				'_bb_ventes_croisees' => $fiche['xs'],
+				'_bb_sans_quantite'   => (bool) $fiche['noQty'],
+			) as $cle => $val ) {
+				$produit->update_meta_data( $cle, $val );
+			}
+
+			$pid       = $produit->save();
+			$variantes = $source['variantes'];
+			$gardes    = array();
+			$defaut    = array();
+			foreach ( $fiche['a1'][0]['opts'] as $oi => $opt ) {
+				$src   = $variantes[ $oi ] ?? $variantes[0];
+				$sku_v = $src['sku'] ?? ( $sku . '-' . ( $oi + 1 ) );
+				$type  = $src['type_livraison'] ?? 'colis';
+				$to    = $terme( 'quantite', $opt['label'], $oi );
+				$v_id  = wc_get_product_id_by_sku( $sku_v );
+				$var   = $v_id ? new WC_Product_Variation( $v_id ) : new WC_Product_Variation();
+				$var->set_parent_id( $pid );
+				if ( ! $v_id ) {
+					$var->set_sku( $sku_v );
+				}
+				if ( $to ) {
+					$var->set_attributes( array( 'pa_quantite' => $to->slug ) );
+				}
+				$var->set_regular_price( (string) $opt['price'] );
+				$var->set_status( 'publish' );
+				$var->set_stock_status( 'instock' );
+				$var->set_menu_order( $oi );
+				$var->update_meta_data( '_bb_type_livraison', $type );
+				$var->update_meta_data( '_bb_palette', $opt['pal'] ? 'oui' : 'non' );
+				$var->update_meta_data( '_bb_unite', $opt['unit'] );
+				$var->update_meta_data( '_bb_prix_unitaire', $opt['per'] );
+				$var->update_meta_data( '_bb_note', $opt['note'] );
+				$gardes[]                               = $var->save();
+				$fiche['a1'][0]['opts'][ $oi ]['id']    = end( $gardes );
+				if ( 0 === $oi && $to ) {
+					$defaut = array( 'pa_quantite' => $to->slug );
+				}
+			}
+
+			$parent = wc_get_product( $pid );
+			foreach ( $parent->get_children() as $enfant ) {
+				if ( ! in_array( $enfant, $gardes, true ) ) {
+					wp_delete_post( $enfant, true );
+				}
+			}
+			$parent = new WC_Product_Variable( $pid );
+			$parent->set_default_attributes( $defaut );
+			$parent->update_meta_data( '_bb_options', $fiche['a1'] );
+
+			// Carte catalogue.
+			if ( isset( $cartes[ $fiche['id'] ] ) ) {
+				$c_src   = $cartes[ $fiche['id'] ];
+				$fmts    = array();
+				foreach ( $fiche['a1'][0]['opts'] as $opt ) {
+					$fmts[] = array( 'id' => $opt['id'], 'libelle' => $opt['label'] );
+				}
+				$parent->update_meta_data(
+					'_bb_carte',
+					array(
+						'nom'     => $c_src['name'],
+						'desc'    => $c_src['desc'],
+						'specs'   => $c_src['specs'],
+						'badge'   => $c_src['badge'],
+						'cond'    => $c_src['cond'],
+						'app'     => $c_src['app'],
+						'rel'     => (int) $c_src['rel'],
+						'icon'    => $c_src['icon'],
+						'p3'      => '',
+						'formats' => $fmts,
+					)
+				);
+			}
+
+			// Attacher image WebP si disponible localement et sans image.
+			$img_src = BB_DIR . '/assets/img/produits/' . $fiche['id'] . '.webp';
+			if ( is_file( $img_src ) && ! $parent->get_image_id() ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				$up   = wp_upload_dir();
+				$dir  = trailingslashit( $up['basedir'] ) . 'bb-produits';
+				wp_mkdir_p( $dir );
+				$dest = $dir . '/' . $fiche['id'] . '.webp';
+				if ( @copy( $img_src, $dest ) ) {
+					$att_id = wp_insert_attachment(
+						array(
+							'guid'           => trailingslashit( $up['baseurl'] ) . 'bb-produits/' . $fiche['id'] . '.webp',
+							'post_mime_type' => 'image/webp',
+							'post_title'     => $c_src['name'] ?? $source['nom'],
+							'post_content'   => '',
+							'post_status'    => 'inherit',
+						),
+						$dest,
+						$pid
+					);
+					if ( ! is_wp_error( $att_id ) ) {
+						wp_update_attachment_metadata( $att_id, wp_generate_attachment_metadata( $att_id, $dest ) );
+						update_post_meta( $att_id, '_bb_img_cle', $fiche['id'] );
+						update_post_meta( $att_id, '_wp_attachment_image_alt', $c_src['name'] ?? $source['nom'] );
+						$parent->set_image_id( $att_id );
+					}
+				}
+			}
+
+			$parent->save();
+			WC_Product_Variable::sync( $pid );
+		}
+
+		// Rattacher les ventes croisées pour tous les poêles & cheminées.
+		foreach ( array( 'BB-PB', 'BB-PG', 'BB-IC', 'BB-PS', 'BB-PM', 'BB-PU', 'BB-CB' ) as $sku ) {
+			if ( empty( $par_sku[ $sku ] ) ) {
+				continue;
+			}
+			$pid = wc_get_product_id_by_sku( $sku );
+			$p   = $pid ? wc_get_product( $pid ) : null;
+			if ( $p ) {
+				$xs = array_values( array_filter( array_map( 'bb_produit_id', (array) $par_sku[ $sku ]['xs'] ) ) );
+				$p->set_cross_sell_ids( $xs );
+				$p->save();
+			}
+		}
+
+		// Mettre à jour les caractéristiques techniques (_bb_specs) des combustibles & accessoires sans toucher aux variations ni aux prix.
+		foreach ( array( 'BB-BES', 'BB-BS', 'BB-BC', 'BB-BN', 'BB-BJ', 'BB-GP', 'BB-GC', 'BB-GV', 'BB-AF' ) as $sku_specs ) {
+			if ( empty( $par_sku[ $sku_specs ]['specs'] ) ) {
+				continue;
+			}
+			$pid_specs = wc_get_product_id_by_sku( $sku_specs );
+			if ( $pid_specs ) {
+				update_post_meta( $pid_specs, '_bb_specs', $par_sku[ $sku_specs ]['specs'] );
+			}
+		}
+
+		// Nettoyer les pages/articles par défaut ou doublons anglais s'ils ne sont pas utilisés par WordPress / WooCommerce.
+		$proteges = array_values(
+			array_filter(
+				array_map(
+					'intval',
+					array(
+						get_option( 'page_on_front', 0 ),
+						get_option( 'page_for_posts', 0 ),
+						function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0,
+						function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'cart' ) : 0,
+						function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'checkout' ) : 0,
+						function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'myaccount' ) : 0,
+					)
+				)
+			)
+		);
+		$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
+		if ( $hello instanceof WP_Post && 'trash' !== $hello->post_status ) {
+			wp_trash_post( $hello->ID );
+		}
+		foreach ( array( 'sample-page', 'shop', 'cart', 'checkout', 'my-account' ) as $slug_inutile ) {
+			$p_inutile = get_page_by_path( $slug_inutile, OBJECT, 'page' );
+			if ( $p_inutile instanceof WP_Post && 'trash' !== $p_inutile->post_status && ! in_array( (int) $p_inutile->ID, $proteges, true ) ) {
+				wp_trash_post( $p_inutile->ID );
+			}
+		}
+
+		// Créer ou mettre à jour le guide « choisir-poele » depuis data/guides.json.
+		$guides_src = bb_donnees( 'guides' );
+		if ( is_array( $guides_src ) ) {
+			foreach ( $guides_src as $rang_g => $g ) {
+				if ( 'choisir-poele' !== ( $g['slug'] ?? '' ) ) {
+					continue;
+				}
+				$cat_guides = get_term_by( 'slug', 'guides', 'category' );
+				$parent_id  = ( $cat_guides && ! is_wp_error( $cat_guides ) ) ? (int) $cat_guides->term_id : 0;
+				if ( ! $parent_id ) {
+					$ins_p     = wp_insert_term( 'Guides', 'category', array( 'slug' => 'guides' ) );
+					$parent_id = is_wp_error( $ins_p ) ? 0 : (int) $ins_p['term_id'];
+				}
+				$cat_sub = get_term_by( 'slug', 'choisir-son-combustible', 'category' );
+				$sub_id  = ( $cat_sub && ! is_wp_error( $cat_sub ) ) ? (int) $cat_sub->term_id : 0;
+				if ( ! $sub_id && $parent_id ) {
+					$ins_s  = wp_insert_term( 'Choisir son combustible', 'category', array( 'slug' => 'choisir-son-combustible', 'parent' => $parent_id ) );
+					$sub_id = is_wp_error( $ins_s ) ? $parent_id : (int) $ins_s['term_id'];
+				}
+
+				$a_retenir = array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $g['a_retenir'] ?? array() ) ) ) );
+				$sections  = array();
+				$html_g    = '';
+				if ( $a_retenir ) {
+					$html_g .= "<!-- wp:group {\"className\":\"bb-guide-retenir\"} -->\n<div class=\"wp-block-group bb-guide-retenir\"><p><strong>À retenir</strong></p><ul>";
+					foreach ( $a_retenir as $item ) {
+						$html_g .= '<li>' . esc_html( $item ) . '</li>';
+					}
+					$html_g .= "</ul></div>\n<!-- /wp:group -->\n\n";
+				}
+				foreach ( (array) ( $g['sections'] ?? array() ) as $sec ) {
+					$t_sec = sanitize_text_field( (string) ( $sec['titre'] ?? '' ) );
+					if ( '' === $t_sec ) {
+						continue;
+					}
+					$paras  = array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $sec['paragraphes'] ?? array() ) ) ) );
+					$liste  = array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $sec['liste'] ?? array() ) ) ) );
+					$astuce = sanitize_text_field( (string) ( $sec['astuce'] ?? '' ) );
+					$sections[] = array(
+						'titre'       => $t_sec,
+						'paragraphes' => $paras,
+						'liste'       => $liste,
+						'astuce'      => '' === $astuce ? null : $astuce,
+					);
+					$html_g .= '<h2>' . esc_html( $t_sec ) . "</h2>\n";
+					foreach ( $paras as $pa ) {
+						$html_g .= '<p>' . esc_html( $pa ) . "</p>\n";
+					}
+					if ( $liste ) {
+						$html_g .= '<ul>';
+						foreach ( $liste as $li ) {
+							$html_g .= '<li>' . esc_html( $li ) . '</li>';
+						}
+						$html_g .= "</ul>\n";
+					}
+					if ( '' !== $astuce ) {
+						$html_g .= '<p class="bb-guide-astuce"><strong>Astuce</strong> ' . esc_html( $astuce ) . "</p>\n";
+					}
+				}
+
+				$prods_g = array_values( array_filter( array_map( 'bb_produit_id', (array) ( $g['produits_lies'] ?? array() ) ) ) );
+				$ex_g    = get_posts(
+					array(
+						'post_type'        => 'post',
+						'name'             => 'choisir-poele',
+						'post_status'      => 'any',
+						'numberposts'      => 1,
+						'suppress_filters' => true,
+					)
+				);
+				$donnees_g = array(
+					'post_type'      => 'post',
+					'post_status'    => 'publish',
+					'post_title'     => sanitize_text_field( (string) $g['titre'] ),
+					'post_name'      => 'choisir-poele',
+					'post_excerpt'   => sanitize_text_field( (string) ( $g['chapo'] ?? '' ) ),
+					'post_content'   => $html_g,
+					'menu_order'     => (int) $rang_g,
+					'post_category'  => array_values( array_filter( array( $sub_id ? $sub_id : $parent_id ) ) ),
+					'comment_status' => 'closed',
+					'ping_status'    => 'closed',
+				);
+				if ( $ex_g ) {
+					$donnees_g['ID'] = $ex_g[0]->ID;
+					$gid             = wp_update_post( wp_slash( $donnees_g ), true );
+				} else {
+					$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID' ) );
+					$donnees_g['post_author'] = $admins ? (int) $admins[0] : 1;
+					$gid                      = wp_insert_post( wp_slash( $donnees_g ), true );
+				}
+				if ( ! is_wp_error( $gid ) && $gid ) {
+					update_post_meta( $gid, '_bb_guide_lecture', max( 1, (int) ( $g['lecture_min'] ?? 7 ) ) );
+					update_post_meta( $gid, '_bb_guide_motif', 'g-rings' );
+					update_post_meta( $gid, '_bb_guide_a_retenir', $a_retenir );
+					update_post_meta( $gid, '_bb_guide_sections', $sections );
+					update_post_meta( $gid, '_bb_guide_produits', $prods_g );
+				}
+				break;
+			}
+		}
+
+		// Rafraîchir les images uploadées WooCommerce pour pm, pu et cb.
+		$up_dir = wp_upload_dir();
+		$bb_up  = trailingslashit( $up_dir['basedir'] ) . 'bb-produits';
+		foreach ( array( 'BB-PM' => 'pm', 'BB-PU' => 'pu', 'BB-CB' => 'cb' ) as $sku_img => $cle_img ) {
+			$src_img = BB_DIR . '/assets/img/produits/' . $cle_img . '.webp';
+			$pid_img = wc_get_product_id_by_sku( $sku_img );
+			if ( ! $pid_img || ! is_file( $src_img ) ) {
+				continue;
+			}
+			$p_img = wc_get_product( $pid_img );
+			if ( ! $p_img ) {
+				continue;
+			}
+			wp_mkdir_p( $bb_up );
+			$dest_img = $bb_up . '/' . $cle_img . '.webp';
+			if ( @copy( $src_img, $dest_img ) ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				$att_id = (int) $p_img->get_image_id();
+				if ( $att_id ) {
+					update_attached_file( $att_id, $dest_img );
+					wp_update_attachment_metadata( $att_id, wp_generate_attachment_metadata( $att_id, $dest_img ) );
+				}
+			}
+		}
+
+		// Attacher les images mises en avant manquantes sur les 9 combustibles & accessoires (sans modifier prix/variations).
+		foreach (
+			array(
+				'BB-BES' => 'bes',
+				'BB-BS'  => 'bs',
+				'BB-BC'  => 'bc',
+				'BB-BN'  => 'bn',
+				'BB-BJ'  => 'bj',
+				'BB-GP'  => 'gp',
+				'BB-GC'  => 'gc',
+				'BB-GV'  => 'gv',
+				'BB-AF'  => 'af',
+			) as $sku_att => $cle_att
+		) {
+			$pid_att = wc_get_product_id_by_sku( $sku_att );
+			$p_att   = $pid_att ? wc_get_product( $pid_att ) : null;
+			$src_att = BB_DIR . '/assets/img/produits/' . $cle_att . '.webp';
+			if ( ! $p_att || $p_att->get_image_id() || ! is_file( $src_att ) ) {
+				continue;
+			}
+			wp_mkdir_p( $bb_up );
+			$dest_att = $bb_up . '/' . $cle_att . '.webp';
+			if ( @copy( $src_att, $dest_att ) ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				$nom_att = bb_nom_court( $p_att );
+				$att_id  = wp_insert_attachment(
+					array(
+						'guid'           => trailingslashit( $up_dir['baseurl'] ) . 'bb-produits/' . $cle_att . '.webp',
+						'post_mime_type' => 'image/webp',
+						'post_title'     => $nom_att,
+						'post_content'   => '',
+						'post_status'    => 'inherit',
+					),
+					$dest_att,
+					$pid_att
+				);
+				if ( ! is_wp_error( $att_id ) && $att_id ) {
+					wp_update_attachment_metadata( $att_id, wp_generate_attachment_metadata( $att_id, $dest_att ) );
+					update_post_meta( $att_id, '_bb_img_cle', $cle_att );
+					update_post_meta( $att_id, '_wp_attachment_image_alt', $nom_att );
+					$p_att->set_image_id( $att_id );
+					$p_att->save();
+				}
+			}
+		}
+
+		wc_delete_product_transients();
+		update_option( 'bb_catalogue_sync_ver', BB_CATALOGUE_SYNC_VER, true );
+	} finally {
+		delete_transient( 'bb_catalogue_sync_lock' );
+	}
+}
+add_action( 'init', 'bb_catalogue_sync_auto', 25 );

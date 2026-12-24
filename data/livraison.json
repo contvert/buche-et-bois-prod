@@ -1,0 +1,79 @@
+{
+  "_note": "Règles reprises du calculateur fourni. ATTENTION : zones 1/2 centrées sur les départements 71/01 alors que le siège est dans l'Aisne (02) — à confirmer.",
+  "zone1_codes_postaux": [
+    "71290",
+    "71700",
+    "71240",
+    "71370",
+    "71500",
+    "71470",
+    "71260",
+    "01190",
+    "01560"
+  ],
+  "zone2_codes_postaux": [
+    "71100",
+    "71380",
+    "71880",
+    "71530",
+    "71000",
+    "71870",
+    "71118",
+    "71330",
+    "71580",
+    "71480",
+    "01750",
+    "01570",
+    "01380"
+  ],
+  "zone3_departements": [
+    "71",
+    "01",
+    "39",
+    "21"
+  ],
+  "zones": {
+    "1": {
+      "nom": "Zone 1 – moins de 20 km",
+      "delai": "sous 48 h",
+      "une_palette": 15,
+      "deux_palettes": 20,
+      "colis_seuls": 10,
+      "proche": true
+    },
+    "2": {
+      "nom": "Zone 2 – de 20 à 35 km",
+      "delai": "sous 48 à 72 h",
+      "une_palette": 25,
+      "deux_palettes": 30,
+      "colis_seuls": 15,
+      "proche": true
+    },
+    "3": {
+      "nom": "Zone 3 – départements voisins",
+      "delai": "tournée groupée sous 3 à 7 jours",
+      "une_palette": 30,
+      "deux_palettes": 35,
+      "colis_seuls": 25,
+      "proche": false
+    },
+    "4": {
+      "nom": "Autres départements et Belgique – prix fixe",
+      "delai": "tournée groupée sous 7 à 15 jours",
+      "une_palette": 35,
+      "deux_palettes": 35,
+      "colis_seuls": 35,
+      "proche": false
+    }
+  },
+  "regles": [
+    "3 palettes ou plus : livraison offerte + 1 boîte d'allume-feux offerte",
+    "Sacs/colis ajoutés à une palette : sans frais",
+    "Vrac : minimum 2 tonnes ; forfait soufflage 35 €, offert dès 3 tonnes",
+    "Option confort (chariot élévateur, ~15 m) : +20 €, offerte dès 5 palettes",
+    "Rangement : +20 € par palette de bois, zones 1 et 2 uniquement",
+    "Express 24 h : +20 €, zones 1 et 2, selon stock",
+    "Livraison jamais plus de 35 €",
+    "Hors Corse"
+  ]
+}

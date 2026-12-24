@@ -1,0 +1,66 @@
+/* Informations légales (ChantierCLegal.dc.html) : en-tête, onglets, sommaire collant, texte. */
+
+.lg { overflow: hidden; min-width: 0; background: var(--bb-creme); }
+
+/* ---------- En-tête ---------- */
+.lg-tete { border-bottom: var(--bb-filet); }
+.lg-tete__in { max-width: var(--bb-conteneur); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--bb-marge) 0; display: flex; flex-direction: column; gap: 28px; }
+
+.lg-ariane { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: -13px 0; }
+/* Lien du fil d'Ariane : cible de 44 px (marges négatives pour garder l'espacement de la maquette). */
+.lg-ariane a { color: var(--bb-encre); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--bb-tactile); }
+.lg-ariane a:hover { color: var(--bb-rouge-hover); text-decoration: underline; }
+.lg-ariane [aria-current] { color: var(--bb-rouge); }
+
+.lg-titre { margin: 0; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 8vw, 128px); line-height: .98; }
+.lg-titre span { color: var(--bb-rouge); }
+
+/* ---------- Onglets ---------- */
+.lg-onglets { display: flex; flex-wrap: wrap; border: var(--bb-filet); border-bottom: 0; align-self: flex-start; max-width: 100%; }
+.lg-onglet { min-height: 56px; padding: 0 22px; display: inline-flex; align-items: center; border-right: var(--bb-filet); border-bottom: var(--bb-filet); background: var(--bb-papier); color: var(--bb-encre); font-family: var(--bb-font-display); font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color var(--bb-rapide) ease, color var(--bb-rapide) ease; }
+.lg-onglet:hover { background: var(--bb-peche); color: var(--bb-encre); }
+.lg-onglet[aria-selected="true"], .lg-onglet[aria-selected="true"]:hover { background: var(--bb-encre); color: var(--bb-creme); }
+.lg-onglet:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: -5px; }
+
+/* ---------- Corps ---------- */
+.lg-corps { border-bottom: var(--bb-filet); background: var(--bb-papier); }
+.lg-corps__in { max-width: var(--bb-conteneur); margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-direction: column; gap: var(--bb-section); }
+
+.lg-doc { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: flex-start; scroll-margin-top: 16px; }
+.lg-doc[hidden] { display: none; }
+/* Sans JS, les documents se suivent : un filet les sépare. */
+.lg-doc + .lg-doc { border-top: var(--bb-filet); padding-top: var(--bb-section); }
+.lg--onglets .lg-doc + .lg-doc { border-top: 0; padding-top: 0; }
+.lg-doc:focus-visible { outline-offset: 8px; }
+.lg-doc--entree { animation: lg-entree var(--bb-moyen) both; }
+@keyframes lg-entree { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Sommaire collant (seulement quand il est à côté du texte : au-dessus, il masquerait le texte). */
+.lg-sommaire { flex: 1 1 280px; min-width: 0; border: var(--bb-filet); background: var(--bb-creme); }
+@media (min-width: 970px) { .lg-sommaire { position: sticky; top: 16px; } }
+.lg-sommaire__titre { padding: 14px 16px; border-bottom: var(--bb-filet); font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.lg-sommaire__liste { margin: 0; padding: 12px 16px 12px 36px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.lg-sommaire__liste a { display: block; padding: 4px 0; color: var(--bb-encre); text-decoration: none; }
+.lg-sommaire__liste a:hover { color: var(--bb-rouge-hover); text-decoration: underline; }
+.lg-sommaire__maj { padding: 14px 16px; border-top: var(--bb-filet); font-size: 13px; }
+
+/* Texte */
+.lg-prose { flex: 999 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 32px; }
+.lg-prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.75; }
+.lg-prose li { font-size: 17px; line-height: 1.7; margin-bottom: 8px; }
+.lg-prose__titre { margin: 0; font-family: var(--bb-font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(38px, 4.6vw, 72px); line-height: .98; }
+.lg-prose .lg-prose__intro { font-size: 18px; font-weight: 600; }
+.lg-article { display: flex; flex-direction: column; gap: 8px; border-top: var(--bb-filet); padding-top: 22px; scroll-margin-top: 16px; }
+.lg-article h3 { margin: 0; font-family: var(--bb-font-display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1.02; }
+
+.lg-question { border: var(--bb-filet); background: var(--bb-peche); padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.lg-question span { font-size: 16px; font-weight: 600; }
+/* Rouge foncé : le rouge de la maquette sur fond pêche n'atteint que 4,24:1 (AA demande 4,5:1). */
+.lg-question a { color: var(--bb-rouge-hover); font-weight: 800; display: inline-flex; align-items: center; min-height: var(--bb-tactile); }
+.lg-question a:hover { color: var(--bb-encre); }
+.lg-cookies-btn { min-height: 48px; padding: 0 22px; border: var(--bb-filet); background: var(--bb-encre); color: var(--bb-creme); font-family: var(--bb-font-display); font-weight: 800; font-size: 22px; text-transform: uppercase; cursor: pointer; }
+.lg-cookies-btn:hover { background: var(--bb-rouge); color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+	.lg-doc--entree { animation: none; }
+}

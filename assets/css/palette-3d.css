@@ -1,0 +1,38 @@
+/* Palette 3D en CSS (Palette3D.dc.html), sans bibliothèque. */
+.p3 { position: relative; width: 100%; height: 540px; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; cursor: grab; font-family: var(--bb-font-texte); }
+.p3.est-glisse { cursor: grabbing; }
+.p3__ombre { position: absolute; left: 50%; top: 50%; width: 460px; height: 90px; transform: translate(-50%, 120px) scale(var(--p3-echelle, 1)); background: radial-gradient(ellipse at center, rgba(240,122,42,.45) 0%, rgba(0,0,0,0) 70%); filter: blur(8px); }
+.p3--light .p3__ombre { background: radial-gradient(ellipse at center, rgba(59,26,14,.38) 0%, rgba(0,0,0,0) 70%); }
+.p3__scene { perspective: 1400px; transform: scale(var(--p3-echelle, 1)); }
+.p3__pop { animation: p3pop .8s var(--bb-ease) both; }
+.p3__obj { position: relative; width: 300px; height: 252px; transform-style: preserve-3d; transform: rotateX(-17deg) rotateY(-32deg); }
+.p3 .f { position: absolute; box-sizing: border-box; backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.p3 .ombre::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.28); }
+.p3 .pal.ombre::after { background: rgba(0,0,0,.3); }
+.p3 .avant   { left: 0; top: 0; width: 300px; height: 220px; transform: translateZ(110px); }
+.p3 .arriere { left: 0; top: 0; width: 300px; height: 220px; transform: rotateY(180deg) translateZ(110px); }
+.p3 .droite  { left: 40px; top: 0; width: 220px; height: 220px; transform: rotateY(90deg) translateZ(150px); }
+.p3 .gauche  { left: 40px; top: 0; width: 220px; height: 220px; transform: rotateY(-90deg) translateZ(150px); }
+.p3 .dessus  { left: 0; top: 0; width: 300px; height: 220px; transform: rotateX(90deg) translateZ(110px); overflow: hidden; background: #1E0C05; }
+.p3 .dessus::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.10); }
+.p3 .dessus > i { position: absolute; left: 40px; top: -40px; width: 220px; height: 300px; }
+.p3 .pal { background: repeating-linear-gradient(90deg, #B98552 0 46px, #2A1209 46px 58px); }
+.p3 .pal.avant, .p3 .pal.arriere, .p3 .pal.droite, .p3 .pal.gauche { top: 220px; height: 32px; }
+/* Film étirable (compressées, granulés) */
+.p3:not([data-produit="bois"]) .f:not(.pal):not(.dessus)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,.12) 62%, rgba(255,255,255,0) 80%); }
+/* Textures par produit (remplaçables par des photos détourées) */
+.p3[data-produit="bois"] .bout { background: #1E0C05 url(../img/textures/logend.svg) 0 0 / 96px auto repeat; }
+.p3[data-produit="bois"] .cote, .p3[data-produit="bois"] .dessus > i { background: #1E0C05 url(../img/textures/bark.svg) 0 0 / 160px 44px repeat; }
+.p3[data-produit="bois"] .dessus > i { transform: rotate(90deg); }
+.p3[data-produit="compresse"] .bout, .p3[data-produit="compresse"] .cote, .p3[data-produit="compresse"] .dessus > i { background: #2A1209 url(../img/textures/pack.svg) 0 0 / 84px 60px repeat; }
+.p3[data-produit="granule"] .bout, .p3[data-produit="granule"] .cote, .p3[data-produit="granule"] .dessus > i { background: #2A1209 url(../img/textures/sac.svg) 0 0 / 100px 56px repeat; }
+/* Commandes */
+.p3__ctrl { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; }
+.p3__ctrl button { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(245,233,220,.25); background: rgba(255,255,255,.06); color: #F5E9DC; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+.p3--light .p3__ctrl button { border-color: rgba(30,15,8,.2); background: rgba(255,255,255,.7); color: var(--bb-encre); }
+.p3__aide { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9B6A4; white-space: nowrap; }
+.p3--light .p3__aide { color: var(--bb-brun-doux); }
+.p3__main { animation: p3hint 1.8s ease-in-out infinite; }
+@keyframes p3pop { 0% { transform: scale(.86) translateY(30px); opacity: 0; } 60% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes p3hint { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .p3__pop, .p3__main { animation: none !important; } }

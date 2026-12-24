@@ -1,0 +1,438 @@
+[
+  {
+    "slug": "bien-chauffer",
+    "categorie": "feu",
+    "titre": "Bien chauffer au bois",
+    "lecture_min": 6,
+    "chapo": "Allumer par le haut, régler l'air, recharger au bon moment : les gestes qui font la différence sur la chaleur, la vitre et le conduit.",
+    "a_retenir": [
+      "Un bois sec est la première condition d'un bon feu.",
+      "Allumez par le haut : moins de fumée, démarrage plus propre.",
+      "Ne fermez jamais complètement l'arrivée d'air.",
+      "Faites ramoner votre conduit régulièrement."
+    ],
+    "sections": [
+      {
+        "titre": "Partir d'un bois sec",
+        "paragraphes": [
+          "Un bois humide chauffe mal : une partie de l'énergie sert d'abord à évaporer l'eau qu'il contient. Il fume, noircit la vitre et encrasse le conduit.",
+          "Choisissez un bois sec (moins de 23 % d'humidité) ou extra sec (moins de 15 %) pour un allumage facile et une chaleur immédiate."
+        ],
+        "liste": [],
+        "astuce": "Rentrez la veille les bûches du lendemain : à température ambiante, elles s'allument encore mieux."
+      },
+      {
+        "titre": "Allumer par le haut",
+        "paragraphes": [
+          "La technique dite « par le haut » limite la fumée au démarrage : les flammes descendent progressivement et brûlent les gaz au lieu de les laisser filer."
+        ],
+        "liste": [
+          "Posez 2 ou 3 grosses bûches au fond du foyer.",
+          "Ajoutez par-dessus du petit bois croisé.",
+          "Placez un allume-feu au sommet et allumez.",
+          "Laissez l'arrivée d'air grande ouverte pendant la montée en température."
+        ],
+        "astuce": null
+      },
+      {
+        "titre": "Régler l'arrivée d'air",
+        "paragraphes": [
+          "Une fois le feu bien pris, réduisez progressivement l'air pour obtenir des flammes calmes et régulières.",
+          "Un feu étouffé, avec l'air fermé, produit de la fumée et du bistre : c'est mauvais pour votre conduit et pour votre rendement."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Recharger au bon moment",
+        "paragraphes": [
+          "Rechargez sur un lit de braises vives, sans attendre que tout soit éteint. Mettez une ou deux bûches à la fois plutôt que de remplir le foyer.",
+          "Pour la nuit, une bûche de nuit compressée posée sur les braises garde la chaleur plus longtemps."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Entretenir l'installation",
+        "paragraphes": [
+          "Videz régulièrement les cendres en gardant une fine couche au fond du foyer, qui protège la sole et aide l'allumage.",
+          "Le ramonage est en général obligatoire, souvent deux fois par an dont une pendant la période de chauffe. Renseignez-vous auprès de votre mairie et gardez le certificat : votre assureur peut vous le demander."
+        ],
+        "liste": [],
+        "astuce": null
+      }
+    ],
+    "produits_lies": [
+      "bes",
+      "af",
+      "bn"
+    ]
+  },
+  {
+    "slug": "sec-extra-sec",
+    "categorie": "choisir",
+    "titre": "Sec ou extra sec : comprendre l'humidité",
+    "lecture_min": 4,
+    "chapo": "Le taux d'humidité fait toute la différence entre un feu qui chauffe et un feu qui fume. Voici comment choisir.",
+    "a_retenir": [
+      "Bois sec : moins de 23 % d'humidité, pour tous les foyers.",
+      "Bois extra sec : moins de 15 %, allumage instantané.",
+      "Plus le bois est sec, plus il chauffe et moins il encrasse."
+    ],
+    "sections": [
+      {
+        "titre": "Pourquoi l'humidité compte",
+        "paragraphes": [
+          "Un bois fraîchement coupé contient beaucoup d'eau. Tant qu'elle n'est pas évaporée, la chaleur du feu sert à la chasser au lieu de chauffer votre maison.",
+          "Résultat : moins de chaleur, plus de fumée, une vitre noire et un conduit qui s'encrasse."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Le bois sec",
+        "paragraphes": [
+          "Avec moins de 23 % d'humidité, notre bois sec convient à tous les foyers : poêle, insert, cheminée. C'est le meilleur prix au m³ de la gamme."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Le bois extra sec",
+        "paragraphes": [
+          "Sous 15 % d'humidité, le bois extra sec s'allume tout de suite, monte vite en température et brûle proprement. Idéal pour les poêles et inserts récents, qui demandent un combustible très sec."
+        ],
+        "liste": [],
+        "astuce": "Un bois bien sec sonne clair quand on frappe deux bûches l'une contre l'autre, et présente souvent des fentes aux extrémités."
+      },
+      {
+        "titre": "Lequel choisir ?",
+        "paragraphes": [
+          "Chauffage principal avec un poêle ou un insert : l'extra sec, pour le rendement. Cheminée ouverte ou budget serré : le bois sec, très bien adapté."
+        ],
+        "liste": [],
+        "astuce": null
+      }
+    ],
+    "produits_lies": [
+      "bes",
+      "bs"
+    ]
+  },
+  {
+    "slug": "longueur",
+    "categorie": "choisir",
+    "titre": "Quelle longueur de bûches choisir ?",
+    "lecture_min": 3,
+    "chapo": "25, 30, 33, 40 ou 50 cm : la bonne longueur dépend de la taille de votre foyer. Une mesure suffit.",
+    "a_retenir": [
+      "Mesurez la profondeur utile de votre foyer.",
+      "Retirez quelques centimètres pour garder de l'air autour des bûches.",
+      "En cas de doute, appelez-nous."
+    ],
+    "sections": [
+      {
+        "titre": "Mesurer son foyer",
+        "paragraphes": [
+          "Mesurez la profondeur intérieure du foyer, porte fermée, puis retirez quelques centimètres : les bûches ne doivent toucher ni la vitre ni le fond."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Les repères",
+        "paragraphes": [
+          "Voici les longueurs les plus courantes selon l'appareil :"
+        ],
+        "liste": [
+          "25 cm : petits poêles.",
+          "30 à 33 cm : la plupart des poêles.",
+          "40 cm : inserts et grands poêles.",
+          "50 cm : cheminées ouvertes."
+        ],
+        "astuce": null
+      },
+      {
+        "titre": "Trop longues, trop courtes ?",
+        "paragraphes": [
+          "Trop longues, les bûches ne rentrent pas ou touchent la vitre. Trop courtes, vous rechargez plus souvent. Le bon format, c'est un foyer bien rempli sans être tassé."
+        ],
+        "liste": [],
+        "astuce": "Notez la longueur conseillée dans la notice de votre appareil : elle y figure presque toujours."
+      }
+    ],
+    "produits_lies": [
+      "bes",
+      "bs"
+    ]
+  },
+  {
+    "slug": "compressees",
+    "categorie": "choisir",
+    "titre": "Les bûches compressées, mode d'emploi",
+    "lecture_min": 4,
+    "chapo": "Compactes, propres et sans additif : les bûches compressées sont parfaites quand on manque de place. Jour, nuit ou les deux ?",
+    "a_retenir": [
+      "Jour : flamme vive pour monter vite en température.",
+      "Nuit : combustion lente pour tenir jusqu'au matin.",
+      "Confort : polyvalentes, jour et nuit.",
+      "Mettez-en moins qu'avec des bûches classiques."
+    ],
+    "sections": [
+      {
+        "titre": "C'est quoi ?",
+        "paragraphes": [
+          "De la sciure et des copeaux de bois compactés sous haute pression, sans colle ni additif. Le résultat : un combustible dense, régulier, qui prend très peu de place."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Jour, nuit ou Confort",
+        "paragraphes": [
+          "Les bûches de jour donnent une flamme vive pour réchauffer vite une pièce. Les bûches de nuit brûlent lentement pour garder la chaleur jusqu'au matin. Les Confort font les deux."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Bien les utiliser",
+        "paragraphes": [
+          "Elles dégagent beaucoup de chaleur : commencez avec une ou deux, puis ajustez. Elles se mélangent très bien à des bûches classiques."
+        ],
+        "liste": [],
+        "astuce": "Pour la nuit : une bûche de nuit sur les braises du soir, arrivée d'air réduite."
+      },
+      {
+        "titre": "Où les stocker",
+        "paragraphes": [
+          "Au sec, en intérieur : une cave, un cellier ou un coin de garage suffit. Leur emballage les protège de la poussière."
+        ],
+        "liste": [],
+        "astuce": null
+      }
+    ],
+    "produits_lies": [
+      "bc",
+      "bn",
+      "bj"
+    ]
+  },
+  {
+    "slug": "granules",
+    "categorie": "choisir",
+    "titre": "Granulés : sacs, palette ou vrac ?",
+    "lecture_min": 4,
+    "chapo": "Pour un poêle ou une chaudière à granulés, le bon format dépend de votre consommation et de votre place de stockage.",
+    "a_retenir": [
+      "Sacs : pour démarrer ou compléter.",
+      "Palette : pour la saison, et elle compte pour la livraison offerte.",
+      "Vrac : pour un silo, minimum 2 tonnes."
+    ],
+    "sections": [
+      {
+        "titre": "Les sacs",
+        "paragraphes": [
+          "De 10 à 40 sacs, livrés en colis. Pratique pour tester une qualité, compléter une réserve ou si vous avez peu de place."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "La palette",
+        "paragraphes": [
+          "66 sacs en Premium, 70 en Confort : de quoi voir venir. La palette compte dans l'offre « 3 palettes = livraison offerte + 1 boîte d'allume-feux »."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Le vrac",
+        "paragraphes": [
+          "Si vous avez un silo, les granulés sont soufflés directement dedans par camion. Minimum 2 tonnes, soufflage 35 € offert dès 3 tonnes, délai d'environ 3 à 4 semaines."
+        ],
+        "liste": [],
+        "astuce": "Vérifiez l'accès du camion au silo avant de commander : appelez-nous, on regarde ensemble."
+      },
+      {
+        "titre": "Bien les stocker",
+        "paragraphes": [
+          "Toujours au sec : un granulé qui prend l'humidité gonfle et se délite. Gardez les sacs sur une palette ou une étagère, jamais au contact d'un sol humide."
+        ],
+        "liste": [],
+        "astuce": null
+      }
+    ],
+    "produits_lies": [
+      "gp",
+      "gc",
+      "gv"
+    ]
+  },
+  {
+    "slug": "stocker",
+    "categorie": "stock",
+    "titre": "Stocker son bois correctement",
+    "lecture_min": 4,
+    "chapo": "Un bois sec le reste s'il est bien rangé. Abri, aération, hauteur : nos règles simples.",
+    "a_retenir": [
+      "À l'abri de la pluie, mais aéré sur les côtés.",
+      "Surélevé du sol.",
+      "Jamais bâché hermétiquement."
+    ],
+    "sections": [
+      {
+        "titre": "Le bon endroit",
+        "paragraphes": [
+          "Un abri couvert, ouvert sur les côtés : bûcher, appentis, préau. L'air doit circuler pour que l'humidité ne s'installe pas."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Les bons gestes",
+        "paragraphes": [
+          "Pour garder votre bois au sec :"
+        ],
+        "liste": [
+          "Surélevez la pile avec une palette ou des chevrons.",
+          "Laissez quelques centimètres entre la pile et le mur.",
+          "Couvrez le dessus seulement, jamais toute la pile.",
+          "Rangez les nouvelles livraisons derrière, utilisez les plus anciennes d'abord."
+        ],
+        "astuce": null
+      },
+      {
+        "titre": "À l'intérieur",
+        "paragraphes": [
+          "Gardez près du poêle seulement la réserve de quelques jours. Un range-bûches la tient au sec, aérée et à portée de main."
+        ],
+        "liste": [],
+        "astuce": "Évitez de stocker de grandes quantités dans une cave humide ou une pièce chauffée fermée."
+      }
+    ],
+    "produits_lies": [
+      "rb",
+      "bes"
+    ]
+  },
+  {
+    "slug": "reception",
+    "categorie": "livraison",
+    "titre": "Recevoir sa palette sans souci",
+    "lecture_min": 3,
+    "chapo": "Créneau, accès, vérification, réserves : tout ce qu'il faut savoir le jour de la livraison.",
+    "a_retenir": [
+      "On vous appelle 48 h avant pour fixer le créneau.",
+      "Vérifiez la palette avant de signer.",
+      "Un problème ? Réserves écrites + photos, puis signalement sous 48 h."
+    ],
+    "sections": [
+      {
+        "titre": "Avant la livraison",
+        "paragraphes": [
+          "Nous vous appelons 48 h avant pour convenir d'un créneau. Prévenez-nous si l'accès est étroit, en pente ou non goudronné : l'option confort (chariot élévateur) peut être la solution."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Le jour J",
+        "paragraphes": [
+          "La palette est déposée devant chez vous, en bordure de propriété. Avant de signer, vérifiez l'état de la palette et le nombre de colis."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "En cas de problème",
+        "paragraphes": [
+          "Notez vos réserves précises sur le bon de livraison avant de signer et prenez des photos datées. Signalez ensuite le problème sous 48 h depuis notre page d'aide : échange, avoir ou remboursement partiel selon le cas."
+        ],
+        "liste": [],
+        "astuce": "Une réserve vague comme « sous réserve de déballage » n'a pas de valeur : décrivez précisément ce que vous constatez."
+      }
+    ],
+    "produits_lies": [
+      "bes",
+      "gp"
+    ]
+  },
+  {
+    "slug": "choisir-poele",
+    "categorie": "choisir",
+    "titre": "Choisir son poêle à bois, à granulés ou son insert",
+    "lecture_min": 7,
+    "chapo": "Puissance en kW, matériaux (fonte, acier, pierre ollaire), rendement Flamme Verte 7★ et compatibilité avec vos bûches : tous les repères avant d'acheter votre appareil (vendu et livré seul, hors installation).",
+    "a_retenir": [
+      "Comptez environ 1 kW par 10 m² en logement moyennement isolé, ou 0,6 kW par 10 m² en maison RT2012 / RE2020.",
+      "La fonte restitue la chaleur durablement, l'acier chauffe vite, la pierre ollaire prolonge l'inertie plusieurs heures après l'extinction.",
+      "Privilégiez un appareil Flamme Verte 7★ et EcoDesign 2022 (rendement >= 75 % à bûches, >= 87 % à granulés).",
+      "Buche & bois vend et livre l'appareil seul sur palette : la pose et le raccordement au conduit doivent être confiés à un installateur RGE Qualibois."
+    ],
+    "sections": [
+      {
+        "titre": "Calculer la juste puissance en kW",
+        "paragraphes": [
+          "Un poêle surdimensionné fonctionne souvent au ralenti, ce qui encrasse la vitre et le conduit. À l'inverse, un appareil trop faible peine par grand froid.",
+          "En maison bien isolée (RT2012 / RE2020), retenez environ 0,6 kW pour 10 m² (soit 6 à 7 kW pour 100 m²). En logement ancien ou plafond haut, comptez 1 kW pour 10 m² (8 à 10 kW pour 80 à 100 m²)."
+        ],
+        "liste": [
+          "6 à 7 kW : 60 à 110 m² bien isolés (poêle scandinave acier 7 kW, poêle suspendu 7 kW).",
+          "8 kW : 80 à 120 m² (poêle à bois fonte 8 kW, poêle pierre ollaire 8 kW).",
+          "9 à 10 kW : 90 à 140 m² ou grand volume ouvert (poêle à granulés étanche 9 kW, insert 10 kW, cuisinière 9 kW)."
+        ],
+        "astuce": "Utilisez le calculateur de puissance directement sur la page catalogue Poêles & cheminées pour estimer votre besoin en quelques secondes."
+      },
+      {
+        "titre": "Fonte, acier, pierre ollaire ou insert ?",
+        "paragraphes": [
+          "Le matériau du corps de chauffe détermine le rythme de montée en température et le confort après extinction du feu."
+        ],
+        "liste": [
+          "Fonte (8 kW) : très robuste, rayonnement doux et inertie prolongée.",
+          "Acier scandinave ou suspendu (7 kW) : chauffe rapide en 15 minutes, lignes contemporaines, idéal en pièce de vie occupée le soir.",
+          "Pierre ollaire (8 kW) : accumulation thermique naturelle, restitution douce 4 à 8 heures après la dernière flambée.",
+          "Insert foyer fermé (10 kW) : transforme une cheminée ouverte en chauffage performant grâce à la convection canalisable."
+        ],
+        "astuce": null
+      },
+      {
+        "titre": "Bûches ou granulés (pellets) ?",
+        "paragraphes": [
+          "Le poêle à bûches séduit par son autonomie sans électricité, son silence total et l'esthétique de la flamme. Il demande des bûches de 25 à 50 cm à moins de 20 % d'humidité (idéalement extra sec < 15 %).",
+          "Le poêle à granulés étanche offre une autonomie de 12 à 36 heures avec régulation thermostatique automatique et programmation horaire, compatible maison RT2012 / RE2020."
+        ],
+        "liste": [],
+        "astuce": "N'employez que des granulés certifiés ENplus A1 ou DINplus (< 8 % d'humidité) dans un poêle à granulés."
+      },
+      {
+        "titre": "Normes Flamme Verte 7★ et EcoDesign 2022",
+        "paragraphes": [
+          "Tous nos appareils affichent un rendement élevé et de très faibles émissions de particules fines et de monoxyde de carbone, conformes à la directive européenne EcoDesign 2022.",
+          "Ces performances vous garantissent une consommation maîtrisée de bûches ou de granulés et une vitre qui reste propre grâce au balayage d'air secondaire."
+        ],
+        "liste": [],
+        "astuce": null
+      },
+      {
+        "titre": "Livraison appareil seul et mise en service",
+        "paragraphes": [
+          "Buche & bois commercialise et livre chaque appareil neuf sur palette cerclée en France métropolitaine (hors Corse) et en Belgique, avec prise de rendez-vous 48 h avant la livraison.",
+          "Nos tarifs incluent l'appareil seul, hors installation : le conduit de fumée, le tubage, l'arrivée d'air et la mise en service doivent être réalisés par un professionnel qualifié RGE Qualibois conformément au DTU 24.1."
+        ],
+        "liste": [],
+        "astuce": "Profitez de votre commande de poêle pour grouper vos palettes de bois extra sec ou granulés : la livraison est offerte dès 3 palettes."
+      }
+    ],
+    "produits_lies": [
+      "pb",
+      "pg",
+      "ic",
+      "ps",
+      "pm",
+      "pu",
+      "cb"
+    ]
+  }
+]

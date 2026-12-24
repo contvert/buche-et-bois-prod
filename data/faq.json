@@ -1,0 +1,72 @@
+[
+  {
+    "theme": "Livraison",
+    "question": "Quels sont les délais de livraison ?",
+    "reponse": "Bois de chauffage et bûches compressées : 5 à 10 jours ouvrés. Granulés en sacs : 7 à 12 jours ouvrés. Vrac : environ 3 à 4 semaines. Vous êtes contacté 48 h avant pour fixer un créneau."
+  },
+  {
+    "theme": "Livraison",
+    "question": "Où puis-je être livré ?",
+    "reponse": "Dans toute la France métropolitaine (hors Corse) et en Belgique, en bordure de propriété."
+  },
+  {
+    "theme": "Livraison",
+    "question": "Quelles conditions d'accès pour le camion ?",
+    "reponse": "Un accès dégagé, stable et plat, d'une largeur minimale de 3 m et hauteur libre de 3,80 m. Accès difficile : livraison confort au chariot élévateur."
+  },
+  {
+    "theme": "Commande & paiement",
+    "question": "Quels moyens de paiement acceptez-vous ?",
+    "reponse": "Carte bancaire (Visa, Mastercard, Maestro, American Express, 3D Secure) et virement SEPA."
+  },
+  {
+    "theme": "Commande & paiement",
+    "question": "Mon paiement est-il sécurisé ?",
+    "reponse": "Oui : SSL 256 bits et 3D Secure 2.0. Aucune donnée bancaire conservée."
+  },
+  {
+    "theme": "Commande & paiement",
+    "question": "Puis-je recevoir une facture ?",
+    "reponse": "Facture électronique dans l'espace client ; facture professionnelle (SIRET, TVA) sur demande."
+  },
+  {
+    "theme": "Produits",
+    "question": "Quelle différence entre bois sec et extra sec ?",
+    "reponse": "Bois sec : humidité inférieure à 23 %. Extra sec : inférieure à 15 %, allumage instantané et rendement maximal."
+  },
+  {
+    "theme": "Produits",
+    "question": "Vos produits sont-ils écologiques ?",
+    "reponse": "Sciures et copeaux non traités, sans additif chimique, colle ni pétrole. Forêts gérées durablement (PEFC / FSC)."
+  },
+  {
+    "theme": "Stockage & usage",
+    "question": "Comment stocker ?",
+    "reponse": "À l'abri de la pluie, surélevé du sol, dans un endroit ventilé et sec."
+  },
+  {
+    "theme": "Stockage & usage",
+    "question": "Comment allumer efficacement le feu ?",
+    "reponse": "1. 2 allume-feux naturels. 2. Petits morceaux de bois ou copeaux. 3. 2 à 3 bûches compressées par-dessus. 4. Laissez tirer l'air quelques minutes."
+  },
+  {
+    "theme": "Garantie & SAV",
+    "question": "Que faire si ma palette est abîmée ?",
+    "reponse": "Photos immédiates, réserves sur le bon de livraison avant de signer, puis SAV sous 48 h."
+  },
+  {
+    "theme": "Garantie & SAV",
+    "question": "Combien de temps dure la garantie ?",
+    "reponse": "Conformité à la livraison : 48 heures après réception. Réponse sous 48 h ouvrées."
+  },
+  {
+    "theme": "Retours",
+    "question": "Dans quels cas un retour est-il possible ?",
+    "reponse": "Palette ou sac endommagé ou non conforme, volume ou produit différent, marchandise humide à cause d'un défaut de stockage avant livraison."
+  },
+  {
+    "theme": "Retours",
+    "question": "Comment suis-je remboursé ?",
+    "reponse": "Échange, avoir ou remboursement partiel. Remboursement sous 7 à 10 jours ouvrés sur le moyen de paiement d'origine."
+  }
+]

@@ -1,0 +1,48 @@
+/* Facture imprimable (ChantierCCompte, fenêtre « Facture ») — écran et impression. */
+*, *::before, *::after { box-sizing: border-box; }
+.fa { overflow-wrap: anywhere; }
+.fa-totaux { max-width: 100%; }
+@keyframes fa-tampon { 0% { opacity: 0; transform: scale(1.7) rotate(-30deg); } 60% { opacity: 1; transform: scale(.94) rotate(-10deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+
+.fa { background: var(--bb-creme); color: var(--bb-encre); font-family: var(--bb-font-texte); font-size: 14px; line-height: 1.5; margin: 0; padding: 24px 12px; }
+.fa-barre { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; background: var(--bb-encre); color: var(--bb-creme); border: var(--bb-filet); flex-wrap: wrap; }
+.fa-barre__k { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.fa-barre__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.fa-imprimer { min-height: 44px; padding: 0 16px; border: 2px solid var(--bb-creme); background: var(--bb-rouge); color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
+.fa-retour { min-height: 44px; padding: 0 14px; border: 2px solid var(--bb-creme); color: var(--bb-creme); display: inline-flex; align-items: center; font-weight: 800; text-decoration: none; }
+.fa-page { max-width: 760px; margin: 0 auto; background: #FFFFFF; border: var(--bb-filet); border-top: 0; box-shadow: var(--bb-ombre-hero); padding: clamp(18px, 4vw, 40px); display: flex; flex-direction: column; gap: 24px; }
+.fa-tete { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.fa-tete > div { display: flex; flex-direction: column; }
+.fa-tete__droite { text-align: right; }
+.fa-marque { font-family: var(--bb-font-display); font-size: 34px; font-weight: 900; text-transform: uppercase; line-height: 1.05; }
+.fa-k { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bb-rouge); }
+.fa-num { font-family: var(--bb-font-mono); font-size: 18px; }
+.fa-client { border: var(--bb-filet); padding: 12px 14px; background: var(--bb-creme); display: flex; flex-direction: column; }
+.fa-client .fa-k { color: var(--bb-encre); }
+.fa-table { overflow-x: auto; }
+.fa-table table { width: 100%; border-collapse: collapse; min-width: 460px; }
+.fa-table thead tr { background: var(--bb-encre); color: var(--bb-creme); text-align: left; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.fa-table th, .fa-table td { padding: 10px; text-align: left; }
+.fa-table td { border-bottom: var(--bb-filet); }
+.fa-table th:last-child, .fa-table td:last-child { text-align: right; }
+.fa-table td:last-child { font-weight: 700; }
+.fa-pied { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.fa-tampon { width: 120px; height: auto; transform: rotate(-12deg); animation: fa-tampon .55s .25s cubic-bezier(.3,1.3,.5,1) both; }
+.fa-totaux { align-self: flex-end; min-width: 260px; display: flex; flex-direction: column; gap: 6px; }
+.fa-totaux > span { display: flex; justify-content: space-between; gap: 12px; }
+.fa-total { border-top: var(--bb-filet); padding-top: 8px; align-items: baseline; }
+.fa-total strong:last-child { font-family: var(--bb-font-display); font-size: 32px; font-weight: 900; }
+.fa-paye { font-size: 13px; }
+.fa-mentions { margin: 0; font-size: 12px; color: var(--bb-brun-doux); }
+
+@media (prefers-reduced-motion: reduce) { .fa-tampon { animation: none; } }
+
+/* Impression : la facture seule, sans fond ni ombre ni boutons. */
+@media print {
+	@page { size: A4; margin: 14mm; }
+	.fa { background: #FFFFFF; padding: 0; }
+	.fa-barre { display: none; }
+	.fa-page { max-width: none; border: 0; box-shadow: none; padding: 0; }
+	.fa-tampon { animation: none; }
+	.fa-table thead tr, .fa-client { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

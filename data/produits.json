@@ -1,0 +1,788 @@
+{
+  "_note": "Prix TTC en euros. prix_ttc null = à compléter. type_livraison : bois/pal = compte comme 1 palette ; colis = sac/colis ; vrac = tonne.",
+  "produits": [
+    {
+      "sku": "BB-BES",
+      "nom": "Bois extra sec",
+      "categorie": "Bois de chauffage > Bois extra sec",
+      "famille": "bois",
+      "humidite": "< 15 %",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Meilleur rendement",
+      "description_courte": "Allumage instantané et rendement maximal. Livré sur palette filmée, prêt à brûler.",
+      "attributs": [
+        "Longueur",
+        "Volume"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-BES-25-20",
+          "attributs": {
+            "Longueur": "25 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 299,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-25-13",
+          "attributs": {
+            "Longueur": "25 cm",
+            "Volume": "1,3 m³"
+          },
+          "prix_ttc": 209,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-30-20",
+          "attributs": {
+            "Longueur": "30 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 285,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-30-13",
+          "attributs": {
+            "Longueur": "30 cm",
+            "Volume": "1,3 m³"
+          },
+          "prix_ttc": 199,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-40-20",
+          "attributs": {
+            "Longueur": "40 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 269,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-40-13",
+          "attributs": {
+            "Longueur": "40 cm",
+            "Volume": "1,3 m³"
+          },
+          "prix_ttc": 189,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-50-20",
+          "attributs": {
+            "Longueur": "50 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 259,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BES-50-13",
+          "attributs": {
+            "Longueur": "50 cm",
+            "Volume": "1,3 m³"
+          },
+          "prix_ttc": 185,
+          "type_livraison": "bois"
+        }
+      ]
+    },
+    {
+      "sku": "BB-BS",
+      "nom": "Bois sec",
+      "categorie": "Bois de chauffage > Bois sec",
+      "famille": "bois",
+      "humidite": "< 23 %",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "",
+      "description_courte": "Le meilleur rapport chaleur / prix pour tous les foyers.",
+      "attributs": [
+        "Longueur",
+        "Volume"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-BS-25-20",
+          "attributs": {
+            "Longueur": "25 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 275,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BS-33-17",
+          "attributs": {
+            "Longueur": "33 cm",
+            "Volume": "ballot 1,7 m³"
+          },
+          "prix_ttc": 219,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BS-33-20",
+          "attributs": {
+            "Longueur": "33 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 255,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BS-40-20",
+          "attributs": {
+            "Longueur": "40 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 239,
+          "type_livraison": "bois"
+        },
+        {
+          "sku": "BB-BS-50-20",
+          "attributs": {
+            "Longueur": "50 cm",
+            "Volume": "2 m³"
+          },
+          "prix_ttc": 229,
+          "type_livraison": "bois"
+        }
+      ]
+    },
+    {
+      "sku": "BB-BC",
+      "nom": "Bûches Confort (jour & nuit)",
+      "categorie": "Bûches compressées > Bûches confort",
+      "famille": "compresse",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "sacs",
+        "palette"
+      ],
+      "badge": "Jour & nuit",
+      "description_courte": "Flamme vive le jour, braise longue le soir. Sciure et copeaux compactés, sans colle ni additif.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-BC-1",
+          "attributs": {
+            "Conditionnement": "12 packs"
+          },
+          "prix_ttc": 49,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-BC-2",
+          "attributs": {
+            "Conditionnement": "24 packs"
+          },
+          "prix_ttc": 95,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-BC-3",
+          "attributs": {
+            "Conditionnement": "48 packs"
+          },
+          "prix_ttc": 185,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-BC-4",
+          "attributs": {
+            "Conditionnement": "Palette 96 packs"
+          },
+          "prix_ttc": 359,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-BN",
+      "nom": "Bûches de nuit",
+      "categorie": "Bûches compressées > Bûches de nuit",
+      "famille": "compresse",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert"
+      ],
+      "conditionnement": [
+        "sacs"
+      ],
+      "badge": "Combustion lente",
+      "description_courte": "Combustion lente pour garder la chaleur toute la nuit.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-BN-1",
+          "attributs": {
+            "Conditionnement": "10 paquets"
+          },
+          "prix_ttc": 30,
+          "type_livraison": "colis"
+        }
+      ]
+    },
+    {
+      "sku": "BB-BJ",
+      "nom": "Bûches de jour premium",
+      "categorie": "Bûches compressées > Bûches de jour premium",
+      "famille": "compresse",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "sacs"
+      ],
+      "badge": "",
+      "description_courte": "Flamme vive et allumage rapide.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-BJ-1",
+          "attributs": {
+            "Conditionnement": "10 cartons"
+          },
+          "prix_ttc": 80,
+          "type_livraison": "colis"
+        }
+      ]
+    },
+    {
+      "sku": "BB-GP",
+      "nom": "Granulés Premium",
+      "categorie": "Granulés de bois > Granulés premium",
+      "famille": "granule",
+      "humidite": "",
+      "appareils": [
+        "granule"
+      ],
+      "conditionnement": [
+        "sacs",
+        "palette"
+      ],
+      "badge": "",
+      "description_courte": "Notre qualité supérieure, en sacs ou en palette complète.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-GP-1",
+          "attributs": {
+            "Conditionnement": "10 sacs"
+          },
+          "prix_ttc": 55,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GP-2",
+          "attributs": {
+            "Conditionnement": "20 sacs"
+          },
+          "prix_ttc": 109,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GP-3",
+          "attributs": {
+            "Conditionnement": "30 sacs"
+          },
+          "prix_ttc": 162,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GP-4",
+          "attributs": {
+            "Conditionnement": "40 sacs"
+          },
+          "prix_ttc": 215,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GP-5",
+          "attributs": {
+            "Conditionnement": "Palette 66 sacs"
+          },
+          "prix_ttc": 359,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-GC",
+      "nom": "Granulés Confort",
+      "categorie": "Granulés de bois > Granulés confort",
+      "famille": "granule",
+      "humidite": "",
+      "appareils": [
+        "granule"
+      ],
+      "conditionnement": [
+        "sacs",
+        "palette"
+      ],
+      "badge": "",
+      "description_courte": "Le bon équilibre qualité / prix pour un usage quotidien.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-GC-1",
+          "attributs": {
+            "Conditionnement": "10 sacs"
+          },
+          "prix_ttc": 52,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GC-2",
+          "attributs": {
+            "Conditionnement": "20 sacs"
+          },
+          "prix_ttc": 103,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GC-3",
+          "attributs": {
+            "Conditionnement": "30 sacs"
+          },
+          "prix_ttc": 153,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GC-4",
+          "attributs": {
+            "Conditionnement": "40 sacs"
+          },
+          "prix_ttc": 203,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-GC-5",
+          "attributs": {
+            "Conditionnement": "Palette 70 sacs"
+          },
+          "prix_ttc": 349,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-GV",
+      "nom": "Granulés en vrac",
+      "categorie": "Granulés de bois > Granulés en vrac",
+      "famille": "granule",
+      "humidite": "",
+      "appareils": [
+        "granule"
+      ],
+      "conditionnement": [
+        "vrac"
+      ],
+      "badge": "",
+      "description_courte": "Soufflés dans votre silo. Minimum 2 tonnes, soufflage offert dès 3 t.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-GV-1",
+          "attributs": {
+            "Conditionnement": "1 tonne"
+          },
+          "prix_ttc": 379,
+          "type_livraison": "vrac"
+        }
+      ]
+    },
+    {
+      "sku": "BB-AF",
+      "nom": "Allume-feux écologiques",
+      "categorie": "Accessoires & entretien > Allume-feux écologiques",
+      "famille": "acc",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "sacs"
+      ],
+      "badge": "",
+      "description_courte": "Allume-feux naturels.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-AF-1",
+          "attributs": {
+            "Conditionnement": "1 boîte"
+          },
+          "prix_ttc": 8,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-AF-2",
+          "attributs": {
+            "Conditionnement": "2 boîtes"
+          },
+          "prix_ttc": 15,
+          "type_livraison": "colis"
+        },
+        {
+          "sku": "BB-AF-3",
+          "attributs": {
+            "Conditionnement": "3 boîtes"
+          },
+          "prix_ttc": 21,
+          "type_livraison": "colis"
+        }
+      ]
+    },
+    {
+      "sku": "BB-CH",
+      "nom": "Chariot à bûches",
+      "categorie": "Accessoires & entretien > Chariot à bûches",
+      "famille": "acc",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [],
+      "badge": "",
+      "description_courte": "Pour transporter vos bûches sans effort.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-CH-1",
+          "attributs": {
+            "Conditionnement": "L'unité"
+          },
+          "prix_ttc": 89,
+          "type_livraison": "colis"
+        }
+      ]
+    },
+    {
+      "sku": "BB-RB",
+      "nom": "Range-bûches",
+      "categorie": "Accessoires & entretien > Range-bûches",
+      "famille": "acc",
+      "humidite": "",
+      "appareils": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [],
+      "badge": "",
+      "description_courte": "Pour garder une réserve au sec, près du foyer.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-RB-1",
+          "attributs": {
+            "Conditionnement": "L'unité"
+          },
+          "prix_ttc": 69,
+          "type_livraison": "colis"
+        }
+      ]
+    },
+    {
+      "sku": "BB-PB",
+      "nom": "Poêle à bois fonte 8 kW",
+      "categorie": "Poêles & cheminées > Poêles à bois",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "poele"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Flamme Verte 7★",
+      "description_courte": "Poêle en fonte massive à double combustion, bûches jusqu'à 40 cm. Haut rendement 78 %.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-PB-1",
+          "attributs": {
+            "Conditionnement": "8 kW (jusqu'à 90 m²)"
+          },
+          "prix_ttc": 1290,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-PB-2",
+          "attributs": {
+            "Conditionnement": "10 kW (jusqu'à 120 m²)"
+          },
+          "prix_ttc": 1590,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-PG",
+      "nom": "Poêle à granulés étanche 9 kW",
+      "categorie": "Poêles & cheminées > Poêles à granulés",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "granule"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Programmable",
+      "description_courte": "Poêle à granulés silencieux et programmable, rendement 90 %, autonomie jusqu'à 30 heures.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-PG-1",
+          "attributs": {
+            "Conditionnement": "9 kW (jusqu'à 100 m²)"
+          },
+          "prix_ttc": 1890,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-PG-2",
+          "attributs": {
+            "Conditionnement": "12 kW (jusqu'à 140 m²)"
+          },
+          "prix_ttc": 2290,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-IC",
+      "nom": "Insert cheminée foyer fermé 10 kW",
+      "categorie": "Poêles & cheminées > Inserts & cheminées",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "insert",
+        "cheminee"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "",
+      "description_courte": "Insert en fonte pour réhabiliter une cheminée ouverte. Double combustion, bûches 50 cm.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-IC-1",
+          "attributs": {
+            "Conditionnement": "70 cm · 10 kW"
+          },
+          "prix_ttc": 1490,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-IC-2",
+          "attributs": {
+            "Conditionnement": "80 cm · 12 kW"
+          },
+          "prix_ttc": 1790,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-PS",
+      "nom": "Poêle scandinave acier 7 kW",
+      "categorie": "Poêles & cheminées > Poêles scandinaves",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "poele"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Étanche RE2020",
+      "description_courte": "Poêle scandinave cylindrique en acier noir mat à montée en température rapide. Double combustion, bûches jusqu'à 33 cm, rendement 80 %.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-PS-1",
+          "attributs": {
+            "Conditionnement": "7 kW (jusqu'à 80 m²)"
+          },
+          "prix_ttc": 1450,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-PS-2",
+          "attributs": {
+            "Conditionnement": "9 kW (jusqu'à 105 m²)"
+          },
+          "prix_ttc": 1750,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-PM",
+      "nom": "Poêle à accumulation pierre ollaire 8 kW",
+      "categorie": "Poêles & cheminées > Poêles à accumulation",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "poele"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Chaleur 12 h",
+      "description_courte": "Poêle habillé de pierre ollaire naturelle (stéatite) à forte inertie : accumule la chaleur et rayonne jusqu'à 12 heures après extinction.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-PM-1",
+          "attributs": {
+            "Conditionnement": "8 kW (jusqu'à 95 m²)"
+          },
+          "prix_ttc": 2190,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-PM-2",
+          "attributs": {
+            "Conditionnement": "10 kW (jusqu'à 125 m²)"
+          },
+          "prix_ttc": 2590,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-PU",
+      "nom": "Poêle suspendu design 7 kW",
+      "categorie": "Poêles & cheminées > Poêles suspendus",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "poele"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Design",
+      "description_courte": "Poêle suspendu architectural en acier noir mat avec foyer panoramique à double combustion, bûches 30 cm, rendement 79 %.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-PU-1",
+          "attributs": {
+            "Conditionnement": "Mural · 7 kW"
+          },
+          "prix_ttc": 2390,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-PU-2",
+          "attributs": {
+            "Conditionnement": "Central pivotant · 9 kW"
+          },
+          "prix_ttc": 2890,
+          "type_livraison": "pal"
+        }
+      ]
+    },
+    {
+      "sku": "BB-CB",
+      "nom": "Cuisinière à bois fonte & four 9 kW",
+      "categorie": "Poêles & cheminées > Cuisinières à bois",
+      "famille": "poeles",
+      "humidite": "",
+      "appareils": [
+        "poele"
+      ],
+      "conditionnement": [
+        "palette"
+      ],
+      "badge": "Four intégré",
+      "description_courte": "Cuisinière à bois en fonte avec plaque de cuisson polie et four thermomètre : chauffe la pièce tout en cuisinant au feu de bois.",
+      "attributs": [
+        "Conditionnement"
+      ],
+      "variantes": [
+        {
+          "sku": "BB-CB-1",
+          "attributs": {
+            "Conditionnement": "80 cm · 9 kW"
+          },
+          "prix_ttc": 2150,
+          "type_livraison": "pal"
+        },
+        {
+          "sku": "BB-CB-2",
+          "attributs": {
+            "Conditionnement": "90 cm · 11 kW"
+          },
+          "prix_ttc": 2590,
+          "type_livraison": "pal"
+        }
+      ]
+    }
+  ],
+  "categorie_vide": []
+}

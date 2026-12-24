@@ -1,0 +1,116 @@
+/* Carte bancaire — variante 02 : carte pêche/orange, panneau blanc arrondi.
+   Le comportement (aperçu en direct, retournement au focus du cryptogramme,
+   validation, champs cachés) reste géré par demo-carte.js. */
+
+/* ---------- Habillage de la démo ---------- */
+.bb-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.bb-demo, .bb-demo *, .bb-demo *::before, .bb-demo *::after { box-sizing: border-box; }
+.bb-demo { min-height: 100dvh; margin: 0; background: var(--bb-creme); color: var(--bb-encre); display: flex; flex-direction: column; }
+.bb-demo__entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--bb-marge, 24px); border-bottom: var(--bb-filet); background: var(--bb-papier); }
+.bb-demo__entete img { display: block; height: 40px; width: auto; }
+.bb-demo__etiquette { display: inline-flex; align-items: center; gap: 6px; border: var(--bb-filet); background: var(--bb-peche); padding: 5px 10px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bb-demo__etiquette::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bb-orange); }
+
+.bb-demo__principal { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: clamp(24px, 5vw, 56px) var(--bb-marge, 24px); }
+.bb-demo__panneau { width: 100%; max-width: 560px; background: var(--bb-papier); border: var(--bb-filet); box-shadow: var(--bb-ombre-cadre); padding: clamp(20px, 4vw, 32px); display: grid; gap: 20px; }
+
+.bb-demo__badge { justify-self: start; margin: 0; display: inline-flex; align-items: center; gap: 8px; border: var(--bb-filet); background: var(--bb-givre-fond); color: var(--bb-givre-encre); padding: 5px 10px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bb-demo__badge::before { content: ''; width: 8px; height: 8px; background: var(--bb-givre-filet); }
+.bb-demo__titre { margin: 0; font-family: var(--bb-font-display); font-size: clamp(30px, 5vw, 42px); font-weight: 900; line-height: 1.02; text-transform: uppercase; }
+.bb-demo__intro { margin: 0; font-size: 15px; line-height: 1.5; color: var(--bb-brun); }
+.bb-demo__avertissement { margin: 0; padding: 12px 14px; border: 2px solid var(--bb-givre-filet); background: var(--bb-givre-fond); color: var(--bb-givre-encre); font-size: 13px; line-height: 1.45; }
+.bb-demo__avertissement strong { text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- Variante intégrée au tunnel (étape Paiement) ---------- */
+/* Le formulaire de paiement occupe toute la largeur disponible du panneau. */
+.tu-paiement { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.5vw, 28px); align-items: start; }
+.tu-paiement__carte { gap: 16px; }
+.tu-paiement__carte .bb-cd__aide { margin: 0; }
+.tu-paiement__carte.bb-cd { background: var(--bb-papier); border: 1px solid var(--bb-encre); border-radius: 0; box-shadow: none; padding: 32px; }
+@media (max-width: 900px) { .tu-paiement { grid-template-columns: minmax(0, 1fr); } }
+/* Le formulaire de carte n'est visible que quand la carte bancaire est choisie. */
+form.checkout:not(:has(#payment_method_bb_carte:checked)) .tu-paiement { display: none; }
+
+/* ---------- Carte fictive ---------- */
+.bb-cd { display: grid; gap: 18px; }
+.bb-cd__scene { perspective: 1200px; display: flex; justify-content: center; padding: 24px 12px; background: radial-gradient(ellipse at center, var(--bb-peche), transparent 70%); }
+/* La taille du numéro suit la largeur de la carte, pas celle de la fenêtre :
+   dans une colonne étroite (tunnel), les 16 chiffres tiennent toujours. */
+.bb-cd__carte { position: relative; width: 100%; max-width: 380px; min-height: 258px; container-type: inline-size; }
+.bb-cd__pivot { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s var(--bb-ease); }
+.bb-cd__carte.est-verso .bb-cd__pivot { transform: rotateY(180deg); }
+
+.bb-cd__face { position: absolute; inset: 0; overflow: hidden; padding: 28px; border: 1px solid var(--bb-orange); border-radius: 0; background: linear-gradient(125deg, var(--bb-peche), var(--bb-orange)); color: var(--bb-encre); box-shadow: 0 25px 40px -20px #000; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+.bb-cd__face::after { content: ''; position: absolute; pointer-events: none; width: 250px; height: 250px; border: 1px solid #3B241822; border-radius: 50%; right: -80px; top: -70px; box-shadow: 0 0 0 28px #3B241809, 0 0 0 60px #3B241806; }
+.bb-cd__face--arriere { transform: rotateY(180deg); }
+
+.bb-cd__haut, .bb-cd__bas { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; }
+.bb-cd__haut { align-items: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.bb-cd__reseau { font: inherit; letter-spacing: inherit; text-transform: uppercase; opacity: 1; max-width: none; }
+
+.bb-cd__puce { position: relative; z-index: 1; flex: none; width: 40px; height: 30px; margin: 27px 0 18px; border: 1px solid var(--bb-brun-doux); border-radius: 6px; background: #D8B47C linear-gradient(90deg, transparent 45%, #826B4E 46%, #826B4E 49%, transparent 50%); }
+
+.bb-cd__numero { position: relative; z-index: 1; margin: 0 0 24px; font-family: var(--bb-font-mono); font-size: clamp(10px, min(6cqw, calc((100cqw - 56px) / 16.2)), 24px); font-weight: 600; line-height: 1.1; letter-spacing: .08em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+
+.bb-cd__bas { align-items: flex-end; font-family: var(--bb-font-mono); font-size: 11px; }
+.bb-cd__bas > span { min-width: 0; }
+.bb-cd__bas > span:first-child { flex: 1; }
+.bb-cd__mention { display: block; margin-bottom: 6px; font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.bb-cd__valeur { display: block; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-cd__valeur--expiration { font-size: 11px; }
+
+.bb-cd__piste { height: 44px; margin: 0 -28px 25px; background: #080808; }
+.bb-cd__signature { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; background: #ffffffa8; color: var(--bb-brun); font-family: var(--bb-font-mono); font-size: 12px; }
+.bb-cd__signature span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Formulaire ---------- */
+.bb-cd__form { display: grid; gap: 18px; }
+.bb-cd__champ { display: grid; gap: 8px; }
+.bb-cd__label { font-family: var(--bb-font-texte); font-size: 12px; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--bb-encre); }
+.bb-cd__input { display: block; width: 100%; min-height: 46px; padding: 13px 12px; border: 1px solid var(--bb-cendre); border-radius: 0; background: var(--bb-creme); color: var(--bb-brun); font-family: var(--bb-font-mono); font-size: 13px; font-weight: 500; line-height: 1.4; opacity: 1; -webkit-text-fill-color: var(--bb-brun); }
+.bb-cd__input::placeholder { color: var(--bb-cendre); opacity: 1; }
+.bb-cd__input:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 4px; }
+
+.bb-cd__ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bb-cd__aide { margin: -8px 0 0; font-family: var(--bb-font-mono); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .03em; color: var(--bb-brun-doux); }
+
+/* Champ en erreur : bordure et fond « givre », message associé. */
+.bb-cd__champ.est-invalide .bb-cd__input { border-color: var(--bb-givre-filet); background: var(--bb-givre-fond); }
+.bb-cd__champ.est-invalide .bb-cd__label { color: var(--bb-givre-encre); }
+.bb-cd__erreur { margin: 0; font-size: 12px; line-height: 1.35; font-weight: 700; color: var(--bb-givre-encre); }
+.bb-cd__erreur[hidden] { display: none; }
+
+.bb-cd__actions { display: grid; gap: 16px; }
+.bb-cd__actions .bb-btn { width: 100%; font-size: 18px; justify-content: center; }
+.bb-cd__test { justify-self: start; width: 100%; min-height: 44px; padding: 12px 18px; border: 0; border-radius: 0; background: var(--bb-orange); color: var(--bb-encre); font-family: inherit; font-size: 15px; font-weight: 650; letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer; }
+.bb-cd__test:hover { background: var(--bb-peche); }
+.bb-cd__statut { margin: 0; min-height: 1.4em; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--bb-braise); }
+.bb-cd__statut[data-etat="succes"] { padding: 10px 12px; border: 2px solid var(--bb-vert-texte); background: #E8F5E9; color: #14532D; }
+
+@media (max-width: 760px) {
+  .tu-paiement__carte.bb-cd { padding: 24px; }
+  .bb-cd__scene { padding: 16px 0; }
+  .bb-cd__carte { min-height: 230px; }
+  .bb-cd__face { padding: 24px; }
+  .bb-cd__piste { margin-left: -24px; margin-right: -24px; }
+}
+@media (max-width: 480px) {
+  .bb-cd__numero { letter-spacing: .05em; }
+  .bb-cd__mention { font-size: 9px; }
+  .bb-cd__valeur { font-size: 10px; }
+}
+
+/* Mode sombre « La veillée » : champ en erreur sur fond givre clair et message lisible. */
+:root[data-theme="veillee"] .bb-cd__champ.est-invalide .bb-cd__input {
+  color: var(--bb-givre-encre);
+  -webkit-text-fill-color: var(--bb-givre-encre);
+}
+:root[data-theme="veillee"] .bb-cd__champ.est-invalide .bb-cd__input::placeholder {
+  color: var(--bb-givre-encre);
+  opacity: .65;
+}
+:root[data-theme="veillee"] .bb-cd__champ.est-invalide .bb-cd__label,
+:root[data-theme="veillee"] .bb-cd__erreur {
+  color: var(--bb-givre);
+}

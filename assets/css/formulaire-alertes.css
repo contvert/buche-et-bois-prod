@@ -1,0 +1,50 @@
+/* Formulaire d'alertes de saison (pied de page, complète pied.css). */
+
+.fo-alertes [hidden] { display: none !important; }
+.fo-alertes .fo-pm { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.fo-alertes button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.fo-alertes button[aria-busy="true"] { cursor: progress; opacity: .85; }
+.fo-alertes .fo-envoyer__cernes { width: 18px; height: 18px; flex: none; }
+.fo-alertes .fo-envoyer__cernes::before,
+.fo-alertes .fo-envoyer__cernes::after { border-color: currentColor; }
+
+.fo-alertes input[type="email"]:focus { outline: 3px solid var(--bb-orange); outline-offset: 0; }
+.fo-alertes input[type="email"][aria-invalid="true"] { border-color: var(--bb-givre-filet); }
+
+.fo-alertes__accord {
+	flex: 1 0 100%;
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #D8C6B4;
+	cursor: pointer;
+	min-height: var(--bb-tactile);
+	padding-top: 4px;
+}
+/* Surcharge la règle .ft-alertes input de pied.css */
+.fo-alertes__accord input[type="checkbox"] {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	margin: 2px 0 0;
+	border: 2px solid var(--bb-creme);
+	background: transparent;
+	accent-color: var(--bb-orange);
+	cursor: pointer;
+}
+.fo-alertes__accord a { color: var(--bb-creme); font-weight: 600; text-decoration: underline; }
+.fo-alertes__accord a:hover { color: #FFFFFF; }
+
+.fo-alertes__etat {
+	flex: 1 0 100%;
+	margin: 4px 0 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--bb-vert);
+}
+.fo-alertes__etat.bb-givre { padding: 10px 14px; color: var(--bb-givre-encre); }

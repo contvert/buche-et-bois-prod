@@ -1,0 +1,200 @@
+/* Formulaires maison (contact, réclamation, confirmation alertes). Préfixe « fo- ». Jetons : tokens.css. */
+
+.fo [hidden], .fo-alertes-page [hidden] { display: none !important; }
+.fo-pm { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.fo { min-width: 0; }
+.fo-corps { display: flex; flex-direction: column; gap: 20px; }
+.fo--aide .fo-corps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.fo-plein { grid-column: 1 / -1; }
+
+.fo-grille { display: grid; gap: 16px; }
+.fo-grille--240 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.fo-grille--220 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+
+/* ---------- Champs ---------- */
+.fo-champ { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; min-width: 0; }
+.fo-champ input:not([type="file"]),
+.fo-champ textarea {
+	height: 52px;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	border: var(--bb-filet);
+	border-radius: 0;
+	background: var(--bb-papier);
+	padding: 0 14px;
+	font: inherit;
+	font-weight: 500;
+	font-size: 16px;
+	color: var(--bb-encre);
+}
+.fo-champ textarea { height: 140px; padding: 12px 14px; resize: vertical; }
+.fo-champ--120 textarea { height: 120px; }
+.fo-champ--mono input { font-family: var(--bb-font-mono); }
+.fo-champ--fichier input {
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	border: var(--bb-filet);
+	border-radius: 0;
+	background: var(--bb-papier);
+	padding: 12px;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--bb-encre);
+}
+.fo-champ input:focus,
+.fo-champ textarea:focus { outline: 3px solid var(--bb-orange); outline-offset: 0; }
+
+/* Erreurs en style givre (décision D42, jamais en rouge) */
+.fo-champ.est-invalide input,
+.fo-champ.est-invalide textarea,
+.fo-champ input[aria-invalid="true"],
+.fo-champ textarea[aria-invalid="true"] {
+	border-color: var(--bb-givre-filet);
+	background: var(--bb-givre-fond);
+}
+.fo-champ__erreur { color: var(--bb-givre-encre); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.fo-champ__aide { color: var(--bb-brun-doux); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.fo-resume { padding: 12px 16px; font-weight: 700; font-size: 14px; line-height: 1.5; }
+.fo-resume--apres { margin-top: 0; }
+
+/* ---------- Groupes de pastilles radio ---------- */
+.fo-groupe { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fo-groupe--8 { gap: 8px; }
+.fo-groupe__titre { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.fo-pastilles { display: flex; gap: 8px; flex-wrap: wrap; }
+.fo-pastille { position: relative; display: inline-flex; cursor: pointer; }
+.fo-pastille input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.fo-pastille span {
+	min-height: 46px;
+	padding: 0 14px;
+	display: inline-flex;
+	align-items: center;
+	border: var(--bb-filet);
+	background: var(--bb-papier);
+	color: var(--bb-encre);
+	font-size: 14px;
+	font-weight: 700;
+	transition: background .2s ease, color .2s ease;
+}
+.fo-pastille--44 span { min-height: var(--bb-tactile); }
+.fo-pastille input:checked + span { background: var(--bb-encre); color: var(--bb-creme); }
+.fo-pastille input:focus-visible + span { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.fo-groupe.est-invalide .fo-pastille span { border-color: var(--bb-givre-filet); }
+
+/* ---------- Blocs conditionnels & produit ---------- */
+.fo-note { border: var(--bb-filet); background: var(--bb-peche); color: var(--bb-encre); padding: 14px 16px; font-size: 15px; line-height: 1.6; }
+.fo-note a { color: var(--bb-encre); font-weight: 800; text-decoration: underline; }
+.fo-pro { border: var(--bb-filet); background: var(--bb-creme); padding: 18px; margin: 0; min-width: 0; }
+.fo-pro__titre { font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; padding: 0 4px; }
+.fo-produit { margin: 0; padding: 10px 14px; border: var(--bb-filet); background: var(--bb-creme); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fo-apparait { animation: bb-fadeUp .3s both; }
+
+/* ---------- Consentement & cases ---------- */
+.fo-accord-bloc { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fo-accord {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	font-size: 14px;
+	line-height: 1.5;
+	cursor: pointer;
+	padding: 12px 14px;
+	border: var(--bb-filet);
+	background: var(--bb-creme);
+	min-height: var(--bb-tactile);
+	box-sizing: border-box;
+}
+.fo-accord-bloc--nu .fo-accord { border: 0; background: transparent; padding: 6px 0; }
+.fo-accord-bloc.est-invalide .fo-accord { border: 2px solid var(--bb-givre-filet); background: var(--bb-givre-fond); padding: 12px 14px; }
+.fo-accord input,
+.fo-case input { width: 22px; height: 22px; accent-color: var(--bb-rouge); flex: none; margin: 1px 0 0; }
+.fo-accord a { color: var(--bb-encre); font-weight: 700; text-decoration: underline; }
+.fo-case { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; font-weight: 600; line-height: 1.5; cursor: pointer; min-height: var(--bb-tactile); }
+
+/* ---------- Bouton d'envoi ---------- */
+.fo-envoyer {
+	align-self: flex-start;
+	height: 60px;
+	padding: 0 28px;
+	border: var(--bb-filet);
+	background: var(--bb-rouge);
+	color: #FFFFFF;
+	font-family: var(--bb-font-display);
+	font-weight: 800;
+	font-size: 26px;
+	text-transform: uppercase;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+.fo-envoyer--plein { grid-column: 1 / -1; align-self: stretch; height: 58px; font-size: 25px; }
+.fo-envoyer--encre { align-self: stretch; height: 58px; background: var(--bb-encre); color: var(--bb-creme); font-size: 25px; }
+.fo-envoyer[aria-busy="true"] { cursor: progress; opacity: .85; }
+.fo-envoyer__cernes { width: 22px; height: 22px; flex: none; }
+.fo-envoyer__cernes::before,
+.fo-envoyer__cernes::after { border-color: currentColor; }
+
+/* ---------- Succès ---------- */
+.fo-succes {
+	border: var(--bb-filet);
+	background: var(--bb-vert);
+	color: var(--bb-encre);
+	box-shadow: var(--bb-ombre-cadre);
+	padding: clamp(20px, 4vw, 36px);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	animation: bb-pop .5s both;
+}
+.fo-succes--nu { border: 0; background: transparent; box-shadow: none; padding: 0; }
+.fo-reclam__succes { padding: 32px; }
+.fo-succes__titre {
+	margin: 0;
+	font-family: var(--bb-font-display);
+	font-size: clamp(28px, 4.5vw, 52px);
+	line-height: .98;
+	text-transform: uppercase;
+	font-weight: 900;
+}
+.fo-succes p { margin: 0; font-size: 16px; line-height: 1.6; }
+.fo-succes__autre {
+	align-self: flex-start;
+	min-height: 48px;
+	padding: 0 16px;
+	border: var(--bb-filet);
+	background: var(--bb-papier);
+	color: var(--bb-encre);
+	font-weight: 800;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+}
+.fo-succes__autre--transparent { background: transparent; }
+.fo-succes__autre:hover { color: var(--bb-encre); }
+
+/* ---------- Carte Réclamation (page Aide) ---------- */
+.fo-reclam { flex: 1.3 1 560px; min-width: 0; border: var(--bb-filet); background: var(--bb-papier); box-shadow: var(--bb-ombre-cadre); }
+.fo-reclam__tete { background: var(--bb-rouge); color: #FFFFFF; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fo-reclam__titre { margin: 0; font-family: var(--bb-font-display); font-weight: 800; font-size: 36px; line-height: .98; text-transform: uppercase; }
+.fo-reclam__delai { border: 2px solid #FFFFFF; padding: 4px 10px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; }
+.fo-reclam__corps { padding: 22px; gap: 16px; }
+.fo-reclam__conditions { border-top: var(--bb-filet); padding-top: 12px; font-size: 14px; line-height: 1.6; }
+.fo-reclam__conditions summary { cursor: pointer; font-weight: 800; min-height: var(--bb-tactile); display: flex; align-items: center; }
+.fo-reclam__conditions p { margin: 8px 0 0; }
+
+/* ---------- Page confirmation / désinscription alertes ---------- */
+.fo-alertes-page { border-bottom: var(--bb-filet); background: var(--bb-creme); }
+.fo-alertes-page__in { max-width: 720px; margin: 0 auto; padding: var(--bb-section) var(--bb-marge); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.fo-alertes-page__titre { margin: 0; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(36px, 6vw, 72px); line-height: .98; text-transform: uppercase; }
+.fo-alertes-page__givre { width: 100%; padding: 24px; box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+	.fo-apparait, .fo-succes { animation: none !important; }
+	.fo-pastille span { transition: none !important; }
+}

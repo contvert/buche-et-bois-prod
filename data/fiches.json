@@ -1,0 +1,3009 @@
+{
+  "_source": "maquette-source/ChantierCProduit.dc.html (data())",
+  "fiches": {
+    "bes": {
+      "id": "bes",
+      "sku": "BB-BES",
+      "cat": "bois",
+      "catL": "Bois de chauffage",
+      "name": "Bois extra sec",
+      "n1": "Bois",
+      "n2": "extra sec",
+      "badge": "Meilleur rendement",
+      "tx": "tx-bois",
+      "p3d": "bois",
+      "zoom": "zoom",
+      "dim": true,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Allumage instantané et rendement maximal. Livré sur palette filmée, prêt à brûler.",
+      "tags": [
+        "HUMIDITÉ < 15 %",
+        "FORÊTS GÉRÉES"
+      ],
+      "ax1": "Longueur des bûches",
+      "ax2": "Volume de la palette",
+      "qw": [
+        "palette",
+        "palettes"
+      ],
+      "a1": [
+        {
+          "k": 25,
+          "label": "25 cm",
+          "note": "Petit poêle",
+          "opts": [
+            {
+              "label": "1,3 m³",
+              "price": 209,
+              "note": "Appoint, petit stockage",
+              "pal": true,
+              "unit": "la palette",
+              "per": "161 € / m³"
+            },
+            {
+              "label": "2 m³",
+              "price": 299,
+              "note": "Le plus avantageux : −7 % au m³",
+              "pal": true,
+              "unit": "la palette",
+              "per": "150 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 30,
+          "label": "30 cm",
+          "note": "Poêle",
+          "opts": [
+            {
+              "label": "1,3 m³",
+              "price": 199,
+              "note": "Appoint, petit stockage",
+              "pal": true,
+              "unit": "la palette",
+              "per": "153 € / m³"
+            },
+            {
+              "label": "2 m³",
+              "price": 285,
+              "note": "Le plus avantageux : −7 % au m³",
+              "pal": true,
+              "unit": "la palette",
+              "per": "143 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 40,
+          "label": "40 cm",
+          "note": "Insert",
+          "opts": [
+            {
+              "label": "1,3 m³",
+              "price": 189,
+              "note": "Appoint, petit stockage",
+              "pal": true,
+              "unit": "la palette",
+              "per": "145 € / m³"
+            },
+            {
+              "label": "2 m³",
+              "price": 269,
+              "note": "Le plus avantageux : −7 % au m³",
+              "pal": true,
+              "unit": "la palette",
+              "per": "135 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 50,
+          "label": "50 cm",
+          "note": "Cheminée",
+          "opts": [
+            {
+              "label": "1,3 m³",
+              "price": 185,
+              "note": "Appoint, petit stockage",
+              "pal": true,
+              "unit": "la palette",
+              "per": "142 € / m³"
+            },
+            {
+              "label": "2 m³",
+              "price": 259,
+              "note": "Le plus avantageux : −9 % au m³",
+              "pal": true,
+              "unit": "la palette",
+              "per": "130 € / m³"
+            }
+          ]
+        }
+      ],
+      "def": [
+        1,
+        1
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "l'extra sec ?",
+      "points": [
+        [
+          "Allumage instantané",
+          "Moins de 15 % d'humidité : le feu prend tout de suite, sans fumée."
+        ],
+        [
+          "Rendement maximal",
+          "L'énergie part en chaleur, pas en évaporation de l'eau du bois."
+        ],
+        [
+          "Combustion propre",
+          "Moins de particules fines, une vitre et un conduit plus propres."
+        ],
+        [
+          "Prêt à brûler",
+          "Inspecté avant expédition, volume vérifié, livré sur palette."
+        ]
+      ],
+      "specs": [
+        [
+          "Humidité",
+          "Inférieure à 15 %"
+        ],
+        [
+          "Longueurs",
+          "25, 30, 40 ou 50 cm"
+        ],
+        [
+          "Volumes",
+          "Palette 1,3 m³ ou 2 m³"
+        ],
+        [
+          "Essences",
+          "Chêne, hêtre, charme et frêne (feuillus durs 100 % français)"
+        ],
+        [
+          "Origine",
+          "Forêts gérées durablement (PEFC / FSC)"
+        ],
+        [
+          "Conditionnement",
+          "Palette filmée"
+        ],
+        [
+          "Livraison",
+          "France métropolitaine & Belgique"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Longueur",
+          "1,3 m³",
+          "2 m³",
+          "Économie au m³"
+        ],
+        "rows": [
+          [
+            "25 cm",
+            "209 €",
+            "299 €",
+            "−7 %"
+          ],
+          [
+            "30 cm",
+            "199 €",
+            "285 €",
+            "−7 %"
+          ],
+          [
+            "40 cm",
+            "189 €",
+            "269 €",
+            "−7 %"
+          ],
+          [
+            "50 cm",
+            "185 €",
+            "259 €",
+            "−9 %"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 0,
+        "1:0": 1,
+        "1:1": 1,
+        "2:0": 2,
+        "2:1": 2,
+        "3:0": 3,
+        "3:1": 3
+      },
+      "cmp": [
+        {
+          "id": "bs",
+          "k": "Bois sec",
+          "v": "< 23 %",
+          "d": "Tous foyers · dès 219 €"
+        },
+        {
+          "id": "bes",
+          "k": "Bois extra sec",
+          "v": "< 15 %",
+          "d": "Rendement maximal · dès 185 €"
+        }
+      ],
+      "liv": {
+        "t": "De 15 à 35 €, offerte dès 3 palettes",
+        "d": "Délai selon votre zone, de 48 h à 15 jours. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Quelle longueur choisir ?",
+          "Mesurez la profondeur de votre foyer et retirez quelques centimètres : 25 cm pour les petits poêles, 30 à 40 cm pour la plupart des poêles et inserts, 50 cm pour les cheminées ouvertes."
+        ],
+        [
+          "1,3 m³ ou 2 m³ ?",
+          "La palette de 2 m³ est la plus avantageuse au m³. La 1,3 m³ convient pour un appoint ou un petit espace de stockage."
+        ],
+        [
+          "Comment est livrée la palette ?",
+          "Sur palette filmée, déposée au pied du camion. Avec l'option confort, elle est posée au chariot élévateur."
+        ],
+        [
+          "Comment le stocker ?",
+          "À l'abri de la pluie, surélevé du sol, dans un endroit ventilé."
+        ]
+      ],
+      "xs": [
+        "af",
+        "bn",
+        "bc"
+      ],
+      "from": "dès 185 €"
+    },
+    "bs": {
+      "id": "bs",
+      "sku": "BB-BS",
+      "cat": "bois",
+      "catL": "Bois de chauffage",
+      "name": "Bois sec",
+      "n1": "Bois",
+      "n2": "sec",
+      "badge": "Meilleur prix au m³",
+      "tx": "tx-bois",
+      "p3d": "bois",
+      "zoom": "zoom",
+      "dim": true,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Le meilleur rapport chaleur / prix pour tous les foyers. Livré sur palette filmée ou en ballot.",
+      "tags": [
+        "HUMIDITÉ < 23 %",
+        "FORÊTS GÉRÉES"
+      ],
+      "ax1": "Longueur des bûches",
+      "ax2": "Format",
+      "qw": [
+        "palette",
+        "palettes"
+      ],
+      "a1": [
+        {
+          "k": 25,
+          "label": "25 cm",
+          "note": "Petit poêle",
+          "opts": [
+            {
+              "label": "Palette 2 m³",
+              "price": 275,
+              "note": "Livré sur palette filmée",
+              "pal": true,
+              "unit": "la palette",
+              "per": "137,5 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 33,
+          "label": "33 cm",
+          "note": "Poêle · insert",
+          "opts": [
+            {
+              "label": "Ballot 1,7 m³",
+              "price": 219,
+              "note": "Le plus petit budget",
+              "pal": true,
+              "unit": "le ballot",
+              "per": "129 € / m³"
+            },
+            {
+              "label": "Palette 2 m³",
+              "price": 255,
+              "note": "Livré sur palette filmée",
+              "pal": true,
+              "unit": "la palette",
+              "per": "127,5 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 40,
+          "label": "40 cm",
+          "note": "Insert",
+          "opts": [
+            {
+              "label": "Palette 2 m³",
+              "price": 239,
+              "note": "Livré sur palette filmée",
+              "pal": true,
+              "unit": "la palette",
+              "per": "119,5 € / m³"
+            }
+          ]
+        },
+        {
+          "k": 50,
+          "label": "50 cm",
+          "note": "Cheminée",
+          "opts": [
+            {
+              "label": "Palette 2 m³",
+              "price": 229,
+              "note": "Le meilleur prix au m³",
+              "pal": true,
+              "unit": "la palette",
+              "per": "114,5 € / m³"
+            }
+          ]
+        }
+      ],
+      "def": [
+        1,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "le bois sec ?",
+      "points": [
+        [
+          "Tous les foyers",
+          "Moins de 23 % d'humidité : il convient aux poêles, inserts et cheminées."
+        ],
+        [
+          "Petit prix au m³",
+          "Dès 114,50 € le m³ en 50 cm, le plus économique de la gamme."
+        ],
+        [
+          "Ballot pratique",
+          "Le ballot de 1,7 m³ en 33 cm, pour démarrer la saison à petit budget."
+        ],
+        [
+          "Livré prêt",
+          "Sur palette filmée ou en ballot, déposé devant chez vous."
+        ]
+      ],
+      "specs": [
+        [
+          "Humidité",
+          "Inférieure à 23 %"
+        ],
+        [
+          "Longueurs",
+          "25, 33, 40 ou 50 cm"
+        ],
+        [
+          "Formats",
+          "Ballot 1,7 m³ (33 cm) ou palette 2 m³"
+        ],
+        [
+          "Essences",
+          "Chêne, hêtre, charme et frêne (feuillus durs 100 % français)"
+        ],
+        [
+          "Origine",
+          "Forêts gérées durablement (PEFC / FSC)"
+        ],
+        [
+          "Livraison",
+          "France métropolitaine & Belgique"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Longueur",
+          "Format",
+          "Prix TTC",
+          "Prix au m³"
+        ],
+        "rows": [
+          [
+            "25 cm",
+            "Palette 2 m³",
+            "275 €",
+            "137,50 €"
+          ],
+          [
+            "33 cm",
+            "Ballot 1,7 m³",
+            "219 €",
+            "129 €"
+          ],
+          [
+            "33 cm",
+            "Palette 2 m³",
+            "255 €",
+            "127,50 €"
+          ],
+          [
+            "40 cm",
+            "Palette 2 m³",
+            "239 €",
+            "119,50 €"
+          ],
+          [
+            "50 cm",
+            "Palette 2 m³",
+            "229 €",
+            "114,50 €"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "1:0": 1,
+        "1:1": 2,
+        "2:0": 3,
+        "3:0": 4
+      },
+      "cmp": [
+        {
+          "id": "bs",
+          "k": "Bois sec",
+          "v": "< 23 %",
+          "d": "Tous foyers · dès 219 €"
+        },
+        {
+          "id": "bes",
+          "k": "Bois extra sec",
+          "v": "< 15 %",
+          "d": "Rendement maximal · dès 185 €"
+        }
+      ],
+      "liv": {
+        "t": "De 15 à 35 €, offerte dès 3 palettes",
+        "d": "Délai selon votre zone, de 48 h à 15 jours. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Sec ou extra sec ?",
+          "Le bois sec (moins de 23 %) convient à tous les foyers. L'extra sec (moins de 15 %) s'allume plus vite et chauffe davantage : idéal pour les poêles et inserts récents."
+        ],
+        [
+          "Qu'est-ce qu'un ballot ?",
+          "Un volume de 1,7 m³ de bûches de 33 cm, pratique pour un petit espace ou un appoint."
+        ],
+        [
+          "Faut-il le laisser sécher encore ?",
+          "Non, il est prêt à brûler. Stockez-le simplement à l'abri et ventilé pour qu'il reste sec."
+        ]
+      ],
+      "xs": [
+        "af",
+        "bes",
+        "bn"
+      ],
+      "from": "dès 219 €"
+    },
+    "bc": {
+      "id": "bc",
+      "sku": "BB-BC",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches Confort",
+      "n1": "Bûches",
+      "n2": "Confort",
+      "badge": "Jour & nuit",
+      "tx": "tx-compresse",
+      "p3d": "compresse",
+      "zoom": "zoom zoom-c",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Polyvalentes : flamme vive le jour, braise longue le soir. Sans colle ni additif, elles se stockent en intérieur.",
+      "tags": [
+        "SANS COLLE NI ADDITIF",
+        "STOCKAGE INTÉRIEUR"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "12 packs",
+              "price": 49,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "4,08 € / pack"
+            },
+            {
+              "label": "24 packs",
+              "price": 95,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "3,96 € / pack"
+            },
+            {
+              "label": "48 packs",
+              "price": 185,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "3,85 € / pack"
+            },
+            {
+              "label": "Palette 96 packs",
+              "price": 359,
+              "note": "Compte pour la livraison offerte",
+              "pal": true,
+              "unit": "le lot",
+              "per": "3,74 € / pack"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        1
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "les bûches Confort ?",
+      "points": [
+        [
+          "Jour & nuit",
+          "Une flamme vive pour chauffer, une braise longue pour tenir la soirée."
+        ],
+        [
+          "Compactes",
+          "Bien moins de place qu'un stère de bûches : la cave ou le cellier suffit."
+        ],
+        [
+          "Propres",
+          "Pas d'écorce ni d'insectes, peu de cendres à vider."
+        ],
+        [
+          "100 % naturel",
+          "Sciure et copeaux compactés sous haute pression, sans colle ni additif."
+        ]
+      ],
+      "specs": [
+        [
+          "Composition",
+          "Sciure et copeaux compactés, sans colle ni additif"
+        ],
+        [
+          "Usage",
+          "Jour et nuit · poêle, insert, cheminée"
+        ],
+        [
+          "Conditionnement",
+          "Packs de 5 bûches (~10 kg par pack)"
+        ],
+        [
+          "Palette",
+          "96 packs"
+        ],
+        [
+          "Stockage",
+          "En intérieur, au sec"
+        ],
+        [
+          "Livraison",
+          "France métropolitaine & Belgique"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "12 packs",
+            "49 €",
+            "4,08 € / pack",
+            "Colis"
+          ],
+          [
+            "24 packs",
+            "95 €",
+            "3,96 € / pack",
+            "Colis"
+          ],
+          [
+            "48 packs",
+            "185 €",
+            "3,85 € / pack",
+            "Colis"
+          ],
+          [
+            "Palette 96 packs",
+            "359 €",
+            "3,74 € / pack",
+            "Palette"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1,
+        "0:2": 2,
+        "0:3": 3
+      },
+      "cmp": [
+        {
+          "id": "bj",
+          "k": "Bûches de jour",
+          "v": "Flamme vive",
+          "d": "Monter vite en température · 80 €"
+        },
+        {
+          "id": "bn",
+          "k": "Bûches de nuit",
+          "v": "Braise longue",
+          "d": "Garder la chaleur la nuit · 30 €"
+        }
+      ],
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Combien en mettre dans le foyer ?",
+          "Moins qu'avec des bûches classiques : elles dégagent beaucoup de chaleur. Commencez par une ou deux, puis ajustez."
+        ],
+        [
+          "Puis-je les mélanger avec du bois ?",
+          "Oui, elles se combinent très bien avec des bûches classiques."
+        ],
+        [
+          "La palette compte-t-elle pour la livraison offerte ?",
+          "Oui : la palette de 96 packs compte comme une palette dans l'offre « 3 palettes = livraison offerte »."
+        ]
+      ],
+      "xs": [
+        "bn",
+        "bj",
+        "af"
+      ],
+      "from": "dès 49 €"
+    },
+    "bn": {
+      "id": "bn",
+      "sku": "BB-BN",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches de nuit",
+      "n1": "Bûches",
+      "n2": "de nuit",
+      "badge": "Combustion lente",
+      "tx": "tx-compresse",
+      "p3d": "compresse",
+      "zoom": "zoom zoom-c",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Combustion lente pour garder la chaleur toute la nuit. À charger le soir sur un lit de braises.",
+      "tags": [
+        "COMBUSTION LENTE",
+        "STOCKAGE INTÉRIEUR"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "10 paquets",
+              "price": 30,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "3,00 € / paquet"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "les bûches de nuit ?",
+      "points": [
+        [
+          "Chaleur la nuit",
+          "Une combustion lente qui garde la maison tempérée jusqu'au matin."
+        ],
+        [
+          "Simple",
+          "Une ou deux bûches sur les braises du soir, air réduit."
+        ],
+        [
+          "Compactes",
+          "Les paquets se rangent facilement près du poêle."
+        ]
+      ],
+      "specs": [
+        [
+          "Usage",
+          "Nuit · poêle et insert"
+        ],
+        [
+          "Conditionnement",
+          "10 paquets (~10 kg par paquet)"
+        ],
+        [
+          "Composition",
+          "Écorces et sciures de feuillus compactées sans additif"
+        ],
+        [
+          "Livraison",
+          "En colis, offert avec une palette"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "10 paquets",
+            "30 €",
+            "3,00 € / paquet",
+            "Colis"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0
+      },
+      "cmp": [
+        {
+          "id": "bj",
+          "k": "Bûches de jour",
+          "v": "Flamme vive",
+          "d": "Monter vite en température · 80 €"
+        },
+        {
+          "id": "bn",
+          "k": "Bûches de nuit",
+          "v": "Braise longue",
+          "d": "Garder la chaleur la nuit · 30 €"
+        }
+      ],
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Comment les utiliser ?",
+          "Posez-les sur un bon lit de braises en fin de soirée et réduisez l'arrivée d'air."
+        ],
+        [
+          "Conviennent-elles à une cheminée ouverte ?",
+          "Elles sont surtout faites pour les foyers fermés (poêle, insert), où l'arrivée d'air se règle."
+        ]
+      ],
+      "xs": [
+        "bc",
+        "bj",
+        "af"
+      ],
+      "from": "dès 30 €"
+    },
+    "bj": {
+      "id": "bj",
+      "sku": "BB-BJ",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches de jour premium",
+      "n1": "Bûches",
+      "n2": "de jour",
+      "badge": "Flamme vive",
+      "tx": "tx-compresse",
+      "p3d": "compresse",
+      "zoom": "zoom zoom-c",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Flamme vive et allumage rapide pour monter vite en température.",
+      "tags": [
+        "ALLUMAGE RAPIDE",
+        "STOCKAGE INTÉRIEUR"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "10 cartons",
+              "price": 80,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "8,00 € / carton"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "les bûches de jour ?",
+      "points": [
+        [
+          "Flamme vive",
+          "Elles montent vite en température, idéal pour réchauffer une pièce."
+        ],
+        [
+          "Allumage rapide",
+          "Elles prennent facilement, avec un allume-feu."
+        ],
+        [
+          "Rangement facile",
+          "En cartons, au sec, à portée de main."
+        ]
+      ],
+      "specs": [
+        [
+          "Usage",
+          "Jour · poêle, insert, cheminée"
+        ],
+        [
+          "Conditionnement",
+          "10 cartons (~10 kg par carton)"
+        ],
+        [
+          "Composition",
+          "Sciures de feuillus durs non traités, sans colle ni liant"
+        ],
+        [
+          "Livraison",
+          "En colis, offert avec une palette"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "10 cartons",
+            "80 €",
+            "8,00 € / carton",
+            "Colis"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0
+      },
+      "cmp": [
+        {
+          "id": "bj",
+          "k": "Bûches de jour",
+          "v": "Flamme vive",
+          "d": "Monter vite en température · 80 €"
+        },
+        {
+          "id": "bn",
+          "k": "Bûches de nuit",
+          "v": "Braise longue",
+          "d": "Garder la chaleur la nuit · 30 €"
+        }
+      ],
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Jour ou nuit ?",
+          "Les bûches de jour chauffent fort et vite. Pour tenir la nuit, prenez les bûches de nuit, ou les Confort qui font les deux."
+        ],
+        [
+          "Faut-il un allume-feu ?",
+          "C'est plus simple : un allume-feu naturel sous deux ou trois bûches suffit."
+        ]
+      ],
+      "xs": [
+        "bn",
+        "af",
+        "bc"
+      ],
+      "from": "dès 80 €"
+    },
+    "gp": {
+      "id": "gp",
+      "sku": "BB-GP",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés Premium",
+      "n1": "Granulés",
+      "n2": "Premium",
+      "badge": "Qualité supérieure",
+      "tx": "tx-granule",
+      "p3d": "granule",
+      "zoom": "zoom zoom-g",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Notre qualité supérieure, en sacs ou en palette complète.",
+      "tags": [
+        "POÊLE À GRANULÉS",
+        "SACS OU PALETTE"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "10 sacs",
+              "price": 55,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,50 € / sac"
+            },
+            {
+              "label": "20 sacs",
+              "price": 109,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,45 € / sac"
+            },
+            {
+              "label": "30 sacs",
+              "price": 162,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,40 € / sac"
+            },
+            {
+              "label": "40 sacs",
+              "price": 215,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,38 € / sac"
+            },
+            {
+              "label": "Palette 66 sacs",
+              "price": 359,
+              "note": "Compte pour la livraison offerte",
+              "pal": true,
+              "unit": "le lot",
+              "per": "5,44 € / sac"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        4
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "le Premium ?",
+      "points": [
+        [
+          "Qualité supérieure",
+          "Notre meilleure référence de granulés pour votre poêle ou votre chaudière."
+        ],
+        [
+          "Au sac ou à la palette",
+          "De 10 sacs pour démarrer à la palette de 66 sacs pour la saison."
+        ],
+        [
+          "Livraison offerte",
+          "La palette compte dans l'offre 3 palettes = livraison offerte."
+        ]
+      ],
+      "specs": [
+        [
+          "Usage",
+          "Poêle ou chaudière à granulés"
+        ],
+        [
+          "Conditionnement",
+          "Sacs de 15 kg"
+        ],
+        [
+          "Palette",
+          "66 sacs"
+        ],
+        [
+          "Certification",
+          "ENplus A1 / DINplus"
+        ],
+        [
+          "Livraison",
+          "France métropolitaine & Belgique"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "10 sacs",
+            "55 €",
+            "5,50 € / sac",
+            "Colis"
+          ],
+          [
+            "20 sacs",
+            "109 €",
+            "5,45 € / sac",
+            "Colis"
+          ],
+          [
+            "30 sacs",
+            "162 €",
+            "5,40 € / sac",
+            "Colis"
+          ],
+          [
+            "40 sacs",
+            "215 €",
+            "5,38 € / sac",
+            "Colis"
+          ],
+          [
+            "Palette 66 sacs",
+            "359 €",
+            "5,44 € / sac",
+            "Palette"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1,
+        "0:2": 2,
+        "0:3": 3,
+        "0:4": 4
+      },
+      "cmp": [
+        {
+          "id": "gc",
+          "k": "Granulés Confort",
+          "v": "Dès 52 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 349 €"
+        },
+        {
+          "id": "gp",
+          "k": "Granulés Premium",
+          "v": "Dès 55 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 359 €"
+        }
+      ],
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Combien de sacs pour l'hiver ?",
+          "Cela dépend de votre poêle, de votre logement et de l'usage. Appelez-nous au 06 44 65 77 06 : on estime avec vous."
+        ],
+        [
+          "Comment stocker les sacs ?",
+          "Au sec, à l'abri de l'humidité, sur une palette ou une étagère, jamais au contact direct du sol humide."
+        ],
+        [
+          "Premium ou Confort ?",
+          "Le Premium est notre qualité supérieure ; le Confort offre le bon équilibre qualité / prix pour un usage quotidien."
+        ]
+      ],
+      "xs": [
+        "gc",
+        "gv",
+        "af"
+      ],
+      "from": "dès 55 €"
+    },
+    "gc": {
+      "id": "gc",
+      "sku": "BB-GC",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés Confort",
+      "n1": "Granulés",
+      "n2": "Confort",
+      "badge": "",
+      "tx": "tx-granule",
+      "p3d": "granule",
+      "zoom": "zoom zoom-g",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Le bon équilibre qualité / prix pour un usage quotidien, en sacs ou en palette.",
+      "tags": [
+        "POÊLE À GRANULÉS",
+        "SACS OU PALETTE"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "10 sacs",
+              "price": 52,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,20 € / sac"
+            },
+            {
+              "label": "20 sacs",
+              "price": 103,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,15 € / sac"
+            },
+            {
+              "label": "30 sacs",
+              "price": 153,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,10 € / sac"
+            },
+            {
+              "label": "40 sacs",
+              "price": 203,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "5,08 € / sac"
+            },
+            {
+              "label": "Palette 70 sacs",
+              "price": 349,
+              "note": "Compte pour la livraison offerte",
+              "pal": true,
+              "unit": "le lot",
+              "per": "4,99 € / sac"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        4
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "le Confort ?",
+      "points": [
+        [
+          "Bon équilibre",
+          "Une qualité régulière au meilleur prix pour chauffer tous les jours."
+        ],
+        [
+          "Au sac ou à la palette",
+          "De 10 sacs à la palette de 70 sacs."
+        ],
+        [
+          "Livraison offerte",
+          "La palette compte dans l'offre 3 palettes = livraison offerte."
+        ]
+      ],
+      "specs": [
+        [
+          "Usage",
+          "Poêle ou chaudière à granulés"
+        ],
+        [
+          "Conditionnement",
+          "Sacs de 15 kg"
+        ],
+        [
+          "Palette",
+          "70 sacs"
+        ],
+        [
+          "Certification",
+          "ENplus A1 / DINplus"
+        ],
+        [
+          "Livraison",
+          "France métropolitaine & Belgique"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "10 sacs",
+            "52 €",
+            "5,20 € / sac",
+            "Colis"
+          ],
+          [
+            "20 sacs",
+            "103 €",
+            "5,15 € / sac",
+            "Colis"
+          ],
+          [
+            "30 sacs",
+            "153 €",
+            "5,10 € / sac",
+            "Colis"
+          ],
+          [
+            "40 sacs",
+            "203 €",
+            "5,08 € / sac",
+            "Colis"
+          ],
+          [
+            "Palette 70 sacs",
+            "349 €",
+            "4,99 € / sac",
+            "Palette"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1,
+        "0:2": 2,
+        "0:3": 3,
+        "0:4": 4
+      },
+      "cmp": [
+        {
+          "id": "gc",
+          "k": "Granulés Confort",
+          "v": "Dès 52 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 349 €"
+        },
+        {
+          "id": "gp",
+          "k": "Granulés Premium",
+          "v": "Dès 55 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 359 €"
+        }
+      ],
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Combien de sacs pour l'hiver ?",
+          "Cela dépend de votre poêle, de votre logement et de l'usage. Appelez-nous au 06 44 65 77 06 : on estime avec vous."
+        ],
+        [
+          "Comment stocker les sacs ?",
+          "Au sec, à l'abri de l'humidité, jamais au contact direct d'un sol humide."
+        ]
+      ],
+      "xs": [
+        "gp",
+        "gv",
+        "af"
+      ],
+      "from": "dès 52 €"
+    },
+    "gv": {
+      "id": "gv",
+      "sku": "BB-GV",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés en vrac",
+      "n1": "Granulés",
+      "n2": "en vrac",
+      "badge": "Soufflés en silo",
+      "tx": "tx-granule",
+      "p3d": "granule",
+      "zoom": "zoom zoom-g",
+      "dim": false,
+      "vrac": true,
+      "noQty": true,
+      "desc": "Soufflés directement dans votre silo par camion souffleur. Minimum 2 tonnes, soufflage offert dès 3 tonnes.",
+      "tags": [
+        "MIN. 2 TONNES",
+        "379 € / TONNE"
+      ],
+      "ax1": "",
+      "ax2": "Quantité livrée",
+      "qw": [
+        "commande",
+        "commandes"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "2 tonnes",
+              "price": 758,
+              "note": "Minimum de commande · soufflage 35 €",
+              "pal": false,
+              "unit": "les 2 t",
+              "per": "379 € / t"
+            },
+            {
+              "label": "3 tonnes",
+              "price": 1137,
+              "note": "Soufflage offert",
+              "pal": false,
+              "unit": "les 3 t",
+              "per": "379 € / t"
+            },
+            {
+              "label": "4 tonnes",
+              "price": 1516,
+              "note": "Soufflage offert",
+              "pal": false,
+              "unit": "les 4 t",
+              "per": "379 € / t"
+            },
+            {
+              "label": "5 tonnes",
+              "price": 1895,
+              "note": "Soufflage offert",
+              "pal": false,
+              "unit": "les 5 t",
+              "per": "379 € / t"
+            },
+            {
+              "label": "6 tonnes",
+              "price": 2274,
+              "note": "Soufflage offert",
+              "pal": false,
+              "unit": "les 6 t",
+              "per": "379 € / t"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        1
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "le vrac ?",
+      "points": [
+        [
+          "Zéro manutention",
+          "Le camion souffle les granulés directement dans votre silo."
+        ],
+        [
+          "Prix à la tonne",
+          "379 € la tonne, sans emballage."
+        ],
+        [
+          "Soufflage offert",
+          "Dès 3 tonnes, le soufflage (35 €) est offert."
+        ]
+      ],
+      "specs": [
+        [
+          "Livraison",
+          "Camion souffleur, directement dans votre silo"
+        ],
+        [
+          "Minimum",
+          "2 tonnes"
+        ],
+        [
+          "Prix",
+          "379 € la tonne"
+        ],
+        [
+          "Soufflage",
+          "35 €, offert dès 3 tonnes"
+        ],
+        [
+          "Délai",
+          "Environ 3 à 4 semaines"
+        ],
+        [
+          "Accès",
+          "Jusqu'à 30 m de tuyau entre le camion souffleur et le silo"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Quantité",
+          "Granulés",
+          "Soufflage",
+          "Total TTC"
+        ],
+        "rows": [
+          [
+            "2 t",
+            "758 €",
+            "35 €",
+            "793 €"
+          ],
+          [
+            "3 t",
+            "1 137 €",
+            "Offert",
+            "1 137 €"
+          ],
+          [
+            "4 t",
+            "1 516 €",
+            "Offert",
+            "1 516 €"
+          ],
+          [
+            "5 t",
+            "1 895 €",
+            "Offert",
+            "1 895 €"
+          ],
+          [
+            "6 t",
+            "2 274 €",
+            "Offert",
+            "2 274 €"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1,
+        "0:2": 2,
+        "0:3": 3,
+        "0:4": 4
+      },
+      "cmp": [
+        {
+          "id": "gc",
+          "k": "Granulés Confort",
+          "v": "Dès 52 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 349 €"
+        },
+        {
+          "id": "gp",
+          "k": "Granulés Premium",
+          "v": "Dès 55 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 359 €"
+        }
+      ],
+      "liv": {
+        "t": "Soufflage 35 €, offert dès 3 t",
+        "d": "Livraison par camion souffleur sous 3 à 4 semaines environ. On vous appelle pour vérifier l'accès au silo."
+      },
+      "faq": [
+        [
+          "Mon silo est-il accessible ?",
+          "Le camion doit pouvoir s'approcher du silo. Appelez-nous avant de commander : on vérifie l'accès avec vous."
+        ],
+        [
+          "Pourquoi un minimum de 2 tonnes ?",
+          "Le camion souffleur se déplace pour une livraison importante ; en dessous, les sacs sont plus adaptés."
+        ]
+      ],
+      "xs": [
+        "gp",
+        "gc",
+        "af"
+      ],
+      "from": "379 € / t"
+    },
+    "af": {
+      "id": "af",
+      "sku": "BB-AF",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Allume-feux écologiques",
+      "n1": "Allume-feux",
+      "n2": "écologiques",
+      "badge": "",
+      "tx": "tx-acc",
+      "p3d": null,
+      "zoom": "zoom zoom-a",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Allume-feux naturels pour un démarrage sans produit chimique.",
+      "tags": [
+        "NATURELS"
+      ],
+      "ax1": "",
+      "ax2": "Quantité",
+      "qw": [
+        "lot",
+        "lots"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "1 boîte",
+              "price": 8,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "la boîte",
+              "per": "8 € / boîte"
+            },
+            {
+              "label": "2 boîtes",
+              "price": 15,
+              "note": "Livré en colis",
+              "pal": false,
+              "unit": "le lot",
+              "per": "7,50 € / boîte"
+            },
+            {
+              "label": "3 boîtes",
+              "price": 21,
+              "note": "Le plus avantageux",
+              "pal": false,
+              "unit": "le lot",
+              "per": "7 € / boîte"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "nos allume-feux ?",
+      "points": [
+        [
+          "Naturels",
+          "Un démarrage sans produit chimique ni odeur."
+        ],
+        [
+          "Simples",
+          "Un allume-feu sous les petites bûches, et c'est parti."
+        ],
+        [
+          "Offerts dès 3 palettes",
+          "Une boîte offerte avec toute commande de 3 palettes."
+        ]
+      ],
+      "specs": [
+        [
+          "Contenu",
+          "Environ 100 allume-feux par boîte"
+        ],
+        [
+          "Composition",
+          "Laine de bois naturelle et cire végétale"
+        ],
+        [
+          "Livraison",
+          "En colis, offert avec une palette"
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Format",
+          "Prix TTC",
+          "Prix unitaire",
+          "Envoi"
+        ],
+        "rows": [
+          [
+            "1 boîte",
+            "8 €",
+            "8 € / boîte",
+            "Colis"
+          ],
+          [
+            "2 boîtes",
+            "15 €",
+            "7,50 € / boîte",
+            "Colis"
+          ],
+          [
+            "3 boîtes",
+            "21 €",
+            "7 € / boîte",
+            "Colis"
+          ]
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1,
+        "0:2": 2
+      },
+      "cmp": null,
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Combien en utiliser ?",
+          "Un seul suffit sous un petit tas de bois d'allumage et de petites bûches."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bc",
+        "ch"
+      ],
+      "from": "dès 8 €"
+    },
+    "ch": {
+      "id": "ch",
+      "sku": "BB-CH",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Chariot à bûches",
+      "n1": "Chariot",
+      "n2": "à bûches",
+      "badge": "",
+      "tx": "tx-acc",
+      "p3d": null,
+      "zoom": "zoom zoom-a",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Pour transporter vos bûches de l'abri au foyer sans effort.",
+      "tags": [
+        "TRANSPORT"
+      ],
+      "ax1": "",
+      "ax2": "Format",
+      "qw": [
+        "unité",
+        "unités"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "L'unité",
+              "price": 89,
+              "note": "Livré en colis · offert avec une palette",
+              "pal": false,
+              "unit": "l'unité",
+              "per": "89 € / unité"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "un chariot ?",
+      "points": [
+        [
+          "Moins d'allers-retours",
+          "Une bonne charge de bûches en un seul trajet."
+        ],
+        [
+          "Moins d'effort",
+          "Le dos vous dit merci."
+        ]
+      ],
+      "specs": [
+        [
+          "Dimensions",
+          "52 × 45 × 105 cm"
+        ],
+        [
+          "Matériau",
+          "Acier thermolaqué noir mat"
+        ],
+        [
+          "Charge maximale",
+          "80 kg · roues pneumatiques Ø 20 cm"
+        ]
+      ],
+      "grid": null,
+      "gridSel": {
+        "0:0": 0
+      },
+      "cmp": null,
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Quelles bûches peut-on transporter ?",
+          "Le plateau accueille les bûches de 25 à 50 cm ainsi que les packs de bûches compressées, jusqu'à 80 kg."
+        ],
+        [
+          "Est-il livré prêt à l'emploi ?",
+          "Oui, montage rapide en 5 minutes avec visserie et axe fournis dans le colis."
+        ]
+      ],
+      "xs": [
+        "rb",
+        "af",
+        "bes"
+      ],
+      "from": "89 €"
+    },
+    "rb": {
+      "id": "rb",
+      "sku": "BB-RB",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Range-bûches",
+      "n1": "Range-",
+      "n2": "bûches",
+      "badge": "",
+      "tx": "tx-acc",
+      "p3d": null,
+      "zoom": "zoom zoom-a",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Pour garder une réserve au sec, près du foyer.",
+      "tags": [
+        "STOCKAGE"
+      ],
+      "ax1": "",
+      "ax2": "Format",
+      "qw": [
+        "unité",
+        "unités"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "L'unité",
+              "price": 69,
+              "note": "Livré en colis · offert avec une palette",
+              "pal": false,
+              "unit": "l'unité",
+              "per": "69 € / unité"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "un range-bûches ?",
+      "points": [
+        [
+          "Bois au sec",
+          "Une réserve aérée, surélevée, à portée de main."
+        ],
+        [
+          "Intérieur net",
+          "Fini les bûches posées au sol près du poêle."
+        ]
+      ],
+      "specs": [
+        [
+          "Dimensions",
+          "100 × 35 × 150 cm"
+        ],
+        [
+          "Matériau",
+          "Acier époxy noir mat anti-corrosion"
+        ],
+        [
+          "Capacité",
+          "Environ 0,5 stère (bûches 30 à 50 cm)"
+        ]
+      ],
+      "grid": null,
+      "gridSel": {
+        "0:0": 0
+      },
+      "cmp": null,
+      "liv": {
+        "t": "Colis de 10 à 35 €, offerts avec une palette",
+        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+      },
+      "faq": [
+        [
+          "Convient-il à l'intérieur et à l'extérieur abrité ?",
+          "Oui, la finition époxy protège l'acier au salon comme sous un auvent."
+        ],
+        [
+          "Quelle longueur de bûches faut-il ?",
+          "Le châssis est pensé pour empiler proprement des bûches de 30, 33, 40 ou 50 cm."
+        ]
+      ],
+      "xs": [
+        "ch",
+        "af",
+        "bc"
+      ],
+      "from": "69 €"
+    },
+    "pb": {
+      "id": "pb",
+      "sku": "BB-PB",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à bois fonte 8 kW",
+      "n1": "Poêle à bois",
+      "n2": "fonte 8 kW",
+      "badge": "Flamme Verte 7★",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Poêle en fonte massive à double combustion pour bûches de 25 à 40 cm. Haut rendement 78 % et vitre claire.",
+      "tags": [
+        "FLAMME VERTE 7★",
+        "RENDEMENT 78 %",
+        "BÛCHES 25-40 CM"
+      ],
+      "ax1": "",
+      "ax2": "Puissance",
+      "qw": [
+        "poêle",
+        "poêles"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "8 kW (jusqu'à 90 m²)",
+              "price": 1290,
+              "note": "Bûches 25 à 40 cm · sortie 150 mm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 78 %"
+            },
+            {
+              "label": "10 kW (jusqu'à 120 m²)",
+              "price": 1590,
+              "note": "Grand foyer · bûches jusqu'à 50 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 79 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "ce poêle fonte ?",
+      "points": [
+        [
+          "Inertie de la fonte",
+          "Continue de diffuser une chaleur douce même quand les braises baissent."
+        ],
+        [
+          "Double combustion",
+          "Brûle les gaz résiduels : moins de consommation de bois et vitre propre."
+        ],
+        [
+          "Compatible bois & bûches",
+          "Fonctionne avec notre bois extra sec et nos bûches compressées."
+        ],
+        [
+          "Livré sur palette",
+          "Emballage bois renforcé, rendez-vous pris 48 h avant la livraison."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign"
+        ],
+        [
+          "Rendement",
+          "78 % à 79 % selon puissance"
+        ],
+        [
+          "Longueur de bûches",
+          "25, 30 ou 40 cm (50 cm en version 10 kW)"
+        ],
+        [
+          "Raccordement fumées",
+          "Dessus ou arrière · Ø 150 mm"
+        ],
+        [
+          "Matériau",
+          "Fonte pleine noir mat"
+        ],
+        [
+          "Combustible conseillé",
+          "Bois extra sec (< 15 %) ou bûches compressées"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Puissance",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "pb",
+          "k": "POÊLE À BOIS",
+          "v": "8 – 10 kW",
+          "d": "Chaleur rayonnante, fonte"
+        },
+        {
+          "id": "pg",
+          "k": "POÊLE À GRANULÉS",
+          "v": "9 – 12 kW",
+          "d": "Autonome et programmable"
+        },
+        {
+          "id": "ic",
+          "k": "INSERT CHEMINÉE",
+          "v": "10 – 12 kW",
+          "d": "Pour foyer ouvert existant"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette sanglée, appel 48 h avant",
+        "d": "Livraison de 15 à 35 €, offerte dès 3 palettes (ou avec votre bois de chauffage sur la même tournée)."
+      },
+      "faq": [
+        [
+          "Quel bois utiliser dès la première flambée ?",
+          "Nous recommandons le bois extra sec (< 15 % d'humidité) en 30 ou 40 cm pour un tirage immédiat sans encrasser la vitre."
+        ],
+        [
+          "L'appareil est-il éligible aux normes récentes ?",
+          "Oui, foyer étanche et norme Flamme Verte 7 étoiles / Ecodesign."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "af",
+        "ch"
+      ],
+      "from": "dès 1 290 €"
+    },
+    "pg": {
+      "id": "pg",
+      "sku": "BB-PG",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à granulés étanche 9 kW",
+      "n1": "Poêle à granulés",
+      "n2": "étanche 9 kW",
+      "badge": "Programmable",
+      "tx": "tx-granule",
+      "p3d": null,
+      "zoom": "zoom zoom-g",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Poêle à granulés étanche RE2020 avec régulation automatique, fonctionnement silencieux et rendement 90 %.",
+      "tags": [
+        "ÉTANCHE RE2020",
+        "RENDEMENT 90 %",
+        "AUTONOMIE 30 H"
+      ],
+      "ax1": "",
+      "ax2": "Puissance",
+      "qw": [
+        "poêle",
+        "poêles"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "9 kW (jusqu'à 100 m²)",
+              "price": 1890,
+              "note": "Trémie 18 kg · sortie Ø 80 mm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 90 %"
+            },
+            {
+              "label": "12 kW (jusqu'à 140 m²)",
+              "price": 2290,
+              "note": "Canalisable 2 pièces · trémie 24 kg",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 91 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "ce poêle granulés ?",
+      "points": [
+        [
+          "Confort automatique",
+          "Allumage programmé et température régulée au degré près."
+        ],
+        [
+          "Jusqu'à 30 h d'autonomie",
+          "Grand réservoir pour espacer les chargements de sacs."
+        ],
+        [
+          "Installation étanche",
+          "Compatible maisons récentes RE2020 grâce à sa prise d'air extérieure."
+        ],
+        [
+          "Silencieux",
+          "Mode convection naturelle à allure réduite pour les soirées calmes."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Étanche RE2020"
+        ],
+        [
+          "Rendement",
+          "90 % à 91 %"
+        ],
+        [
+          "Réservoir",
+          "18 kg (9 kW) ou 24 kg (12 kW)"
+        ],
+        [
+          "Évacuation",
+          "Arrière Ø 80 mm"
+        ],
+        [
+          "Combustible",
+          "Granulés résineux 6 mm (Premium ou Confort)"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Puissance",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "pg",
+          "k": "POÊLE À GRANULÉS",
+          "v": "9 – 12 kW",
+          "d": "Autonome et programmable"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE À BOIS",
+          "v": "8 – 10 kW",
+          "d": "Chaleur rayonnante, fonte"
+        },
+        {
+          "id": "ic",
+          "k": "INSERT CHEMINÉE",
+          "v": "10 – 12 kW",
+          "d": "Pour foyer ouvert existant"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette sanglée, appel 48 h avant",
+        "d": "Ajoutez directement 2 palettes de Granulés Premium pour bénéficier de la livraison offerte dès 3 palettes."
+      },
+      "faq": [
+        [
+          "Quels granulés recommandez-vous ?",
+          "Nos Granulés Premium (certifiés ENplus A1) limitent les cendres et préservent la vitre propre."
+        ],
+        [
+          "Peut-on associer le poêle et des sacs de granulés ?",
+          "Oui : un poêle + 2 palettes de granulés déclenche automatiquement la livraison offerte + les allume-feux en cadeau."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "gp",
+        "gc",
+        "af"
+      ],
+      "from": "dès 1 890 €"
+    },
+    "ic": {
+      "id": "ic",
+      "sku": "BB-IC",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Insert cheminée foyer fermé 10 kW",
+      "n1": "Insert cheminée",
+      "n2": "foyer fermé",
+      "badge": "",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Insert en fonte pour fermer une cheminée ouverte existante : multipliez le rendement par 5 sans perdre le plaisir du feu.",
+      "tags": [
+        "FOYER FERMÉ",
+        "RENDEMENT 76 %",
+        "BÛCHES 50 CM"
+      ],
+      "ax1": "",
+      "ax2": "Largeur & puissance",
+      "qw": [
+        "insert",
+        "inserts"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "70 cm · 10 kW",
+              "price": 1490,
+              "note": "Cheminée standard · bûches jusqu'à 50 cm",
+              "pal": true,
+              "unit": "l'insert livré sur palette",
+              "per": "Rendement 76 %"
+            },
+            {
+              "label": "80 cm · 12 kW",
+              "price": 1790,
+              "note": "Grand foyer panoramique · bûches 50 cm",
+              "pal": true,
+              "unit": "l'insert livré sur palette",
+              "per": "Rendement 77 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "fermer sa cheminée ?",
+      "points": [
+        [
+          "5 fois plus de chaleur",
+          "Un foyer fermé atteint 76 % de rendement contre 15 % à foyer ouvert."
+        ],
+        [
+          "Ventilation intégrée",
+          "Pulse l'air chaud dans toute la pièce de vie sans perte dans le conduit."
+        ],
+        [
+          "Sécurité",
+          "Fini les projections d'étincelles, le foyer reste sous verre."
+        ],
+        [
+          "Bûches de 50 cm",
+          "Accepte directement nos bûches de 40 et 50 cm ainsi que nos bûches de nuit."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign"
+        ],
+        [
+          "Rendement",
+          "76 % à 77 %"
+        ],
+        [
+          "Longueur de bûches",
+          "Jusqu'à 50 cm"
+        ],
+        [
+          "Buse des fumées",
+          "Ø 180 mm (70 cm) ou Ø 200 mm (80 cm)"
+        ],
+        [
+          "Matériau",
+          "Fonte pleine à ailettes de convection"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Modèle",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "ic",
+          "k": "INSERT CHEMINÉE",
+          "v": "10 – 12 kW",
+          "d": "Pour foyer ouvert existant"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE À BOIS",
+          "v": "8 – 10 kW",
+          "d": "Chaleur rayonnante, fonte"
+        },
+        {
+          "id": "pg",
+          "k": "POÊLE À GRANULÉS",
+          "v": "9 – 12 kW",
+          "d": "Autonome et programmable"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette sanglée, appel 48 h avant",
+        "d": "Livraison de 15 à 35 €, offerte dès 3 palettes ou groupée avec votre bois sec / extra sec."
+      },
+      "faq": [
+        [
+          "Puis-je l'installer dans une cheminée ouverte existante ?",
+          "Oui, l'insert se glisse dans le foyer existant après vérification et tubage du conduit par votre installateur."
+        ],
+        [
+          "Quel bois brûler dans un insert ?",
+          "Des bûches 40 ou 50 cm sèches (< 23 %) ou extra sèches (< 15 %), éventuellement complétées par une bûche de nuit."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bn",
+        "rb"
+      ],
+      "from": "dès 1 490 €"
+    },
+    "ps": {
+      "id": "ps",
+      "sku": "BB-PS",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle scandinave acier 7 kW",
+      "n1": "Poêle scandinave",
+      "n2": "acier 7 kW",
+      "badge": "Étanche RE2020",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Poêle cylindrique scandinave en acier noir mat : montée en chaleur rapide, prise d'air extérieure et vitre verticale panoramique.",
+      "tags": [
+        "ÉTANCHE RE2020",
+        "RENDEMENT 80 %",
+        "BÛCHES 33 CM"
+      ],
+      "ax1": "",
+      "ax2": "Puissance",
+      "qw": [
+        "poêle",
+        "poêles"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "7 kW (jusqu'à 80 m²)",
+              "price": 1450,
+              "note": "Bûches 25 à 33 cm · sortie Ø 150 mm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 80 %"
+            },
+            {
+              "label": "9 kW (jusqu'à 105 m²)",
+              "price": 1750,
+              "note": "Double combustion · bûches 33 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 81 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "ce modèle scandinave ?",
+      "points": [
+        [
+          "Montée rapide en chauffe",
+          "La structure en acier rayonne vite dès les premières minutes de flambée."
+        ],
+        [
+          "Compatible maison étanche",
+          "Buse d'arrivée d'air extérieur intégrée, adaptée aux maisons RE2020 et RT2012."
+        ],
+        [
+          "Vitre verticale propre",
+          "Balayage d'air chaud sur la vitre pour admirer la flamme toute la soirée."
+        ],
+        [
+          "Vente appareil seul",
+          "Livré sur palette sanglée en France et Belgique ; pose par votre installateur RGE."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign · Étanche RE2020"
+        ],
+        [
+          "Rendement",
+          "80 % à 81 %"
+        ],
+        [
+          "Longueur de bûches",
+          "25 à 33 cm (bois extra sec conseillé)"
+        ],
+        [
+          "Raccordement fumées",
+          "Dessus ou arrière · Ø 150 mm · air Ø 100 mm"
+        ],
+        [
+          "Matériau",
+          "Acier forte épaisseur noir mat + foyer vermiculite"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Puissance",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "ps",
+          "k": "SCANDINAVE ACIER",
+          "v": "7 – 9 kW",
+          "d": "Chauffe rapide, étanche"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE FONTE",
+          "v": "8 – 10 kW",
+          "d": "Inertie thermique fonte"
+        },
+        {
+          "id": "pm",
+          "k": "PIERRE OLLAIRE",
+          "v": "8 – 10 kW",
+          "d": "Rayonnement doux 12 h"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette sanglée, appel 48 h avant",
+        "d": "Ajoutez 2 palettes de Bois extra sec 30 cm pour profiter de la livraison offerte dès 3 palettes."
+      },
+      "faq": [
+        [
+          "Quelle différence entre acier scandinave et fonte ?",
+          "L'acier chauffe vite pour réchauffer rapidement une pièce, tandis que la fonte accumule puis restitue la chaleur plus longtemps après extinction."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bc",
+        "af"
+      ],
+      "from": "dès 1 450 €"
+    },
+    "pm": {
+      "id": "pm",
+      "sku": "BB-PM",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à accumulation pierre ollaire 8 kW",
+      "n1": "Poêle pierre",
+      "n2": "ollaire 8 kW",
+      "badge": "Chaleur 12 h",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Poêle à forte inertie habillé de stéatite naturelle : stocke la chaleur d'une flambée vive pour la restituer doucement jusqu'à 12 heures.",
+      "tags": [
+        "STÉATITE NATURELLE",
+        "INERTIE 12 H",
+        "RENDEMENT 82 %"
+      ],
+      "ax1": "",
+      "ax2": "Puissance",
+      "qw": [
+        "poêle",
+        "poêles"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "8 kW (jusqu'à 95 m²)",
+              "price": 2190,
+              "note": "Habillage pierre ollaire · bûches 30–40 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 82 %"
+            },
+            {
+              "label": "10 kW (jusqu'à 125 m²)",
+              "price": 2590,
+              "note": "Forte masse accumulatrice · bûches 40 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 83 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "la pierre ollaire ?",
+      "points": [
+        [
+          "Chaleur douce durable",
+          "La stéatite emmagasine la chaleur et continue de chauffer longtemps après la fin du feu."
+        ],
+        [
+          "Température homogène",
+          "Évite les pics de chaleur : confort idéal dans une pièce de vie ouverte."
+        ],
+        [
+          "Rendement 82 %",
+          "Combustion propre à plein régime avec bois extra sec sans brider l'appareil."
+        ],
+        [
+          "Livré protégé sur palette",
+          "Panneaux de pierre conditionnés sur palette bois, rendez-vous fixé 48 h avant."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign"
+        ],
+        [
+          "Rendement",
+          "82 % à 83 %"
+        ],
+        [
+          "Habillage",
+          "Pierre ollaire naturelle (stéatite haute densité)"
+        ],
+        [
+          "Longueur de bûches",
+          "30 ou 40 cm"
+        ],
+        [
+          "Raccordement fumées",
+          "Dessus ou arrière · Ø 150 mm"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Puissance",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "pm",
+          "k": "PIERRE OLLAIRE",
+          "v": "8 – 10 kW",
+          "d": "Rayonnement doux 12 h"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE FONTE",
+          "v": "8 – 10 kW",
+          "d": "Inertie thermique fonte"
+        },
+        {
+          "id": "ps",
+          "k": "SCANDINAVE ACIER",
+          "v": "7 – 9 kW",
+          "d": "Chauffe rapide, étanche"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette sanglée, appel 48 h avant",
+        "d": "Vérifiez la portance de votre plancher avant la pose par votre artisan RGE."
+      },
+      "faq": [
+        [
+          "Combien de temps la pierre reste-t-elle chaude ?",
+          "Selon l'intensité de la flambée et l'isolation de la pièce, la pierre continue de rayonner 8 à 12 heures après extinction des flammes."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bn",
+        "rb"
+      ],
+      "from": "dès 2 190 €"
+    },
+    "pu": {
+      "id": "pu",
+      "sku": "BB-PU",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle suspendu design 7 kW",
+      "n1": "Poêle suspendu",
+      "n2": "design 7 kW",
+      "badge": "Design",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Poêle suspendu architectural en acier noir mat : libère entièrement l'espace au sol avec une large vision du feu.",
+      "tags": [
+        "SUSPENDU ACIER",
+        "RENDEMENT 79 %",
+        "BÛCHES 30 CM"
+      ],
+      "ax1": "",
+      "ax2": "Fixation & puissance",
+      "qw": [
+        "poêle",
+        "poêles"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "Mural · 7 kW",
+              "price": 2390,
+              "note": "Fixation murale incluse · bûches 30 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 79 %"
+            },
+            {
+              "label": "Central pivotant · 9 kW",
+              "price": 2890,
+              "note": "Orientation 360° · sortie Ø 150 mm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 80 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "un poêle suspendu ?",
+      "points": [
+        [
+          "Sol entièrement dégagé",
+          "Idéal pour valoriser un séjour contemporain et faciliter l'entretien au sol."
+        ],
+        [
+          "Double combustion",
+          "Chambre de combustion haute efficacité à air secondaire préchauffé."
+        ],
+        [
+          "Version centrale 360°",
+          "Orientez la vision de la flamme vers le salon ou la salle à manger selon le moment."
+        ],
+        [
+          "Vente appareil seul",
+          "Livré avec platine de fixation ; ancrage en charpente/dalle réalisé par un pro RGE."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign"
+        ],
+        [
+          "Rendement",
+          "79 % à 80 %"
+        ],
+        [
+          "Longueur de bûches",
+          "25 à 30 cm"
+        ],
+        [
+          "Raccordement fumées",
+          "Dessus · Ø 150 mm"
+        ],
+        [
+          "Matériau",
+          "Acier noir mat haute température"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Version",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "pu",
+          "k": "POÊLE SUSPENDU",
+          "v": "7 – 9 kW",
+          "d": "Design aérien, version 360°"
+        },
+        {
+          "id": "ps",
+          "k": "SCANDINAVE ACIER",
+          "v": "7 – 9 kW",
+          "d": "Chauffe rapide, étanche"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE FONTE",
+          "v": "8 – 10 kW",
+          "d": "Inertie thermique fonte"
+        }
+      ],
+      "liv": {
+        "t": "Livré sur palette bois sécurisée, appel 48 h avant",
+        "d": "Faites valider la reprise de charge au plafond ou au mur par votre installateur RGE avant la pose."
+      },
+      "faq": [
+        [
+          "Quelles bûches utiliser dans un foyer de 30 cm ?",
+          "Notre Bois extra sec 25 cm ou 30 cm et nos Bûches Confort offrent un allumage propre sans surcharger le foyer."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bc",
+        "af"
+      ],
+      "from": "dès 2 390 €"
+    },
+    "cb": {
+      "id": "cb",
+      "sku": "BB-CB",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Cuisinière à bois fonte & four 9 kW",
+      "n1": "Cuisinière à bois",
+      "n2": "fonte & four",
+      "badge": "Four intégré",
+      "tx": "tx-bois",
+      "p3d": null,
+      "zoom": "zoom",
+      "dim": false,
+      "vrac": false,
+      "noQty": false,
+      "desc": "Cuisinière à bois en fonte avec grande plaque de cuisson polie et four à thermomètre intégré : chauffage principal et cuisine au feu de bois.",
+      "tags": [
+        "FLAMME VERTE 7★",
+        "FOUR + PLAQUE",
+        "BÛCHES 40 CM"
+      ],
+      "ax1": "",
+      "ax2": "Largeur & puissance",
+      "qw": [
+        "cuisinière",
+        "cuisinières"
+      ],
+      "a1": [
+        {
+          "k": 0,
+          "label": "",
+          "note": "",
+          "opts": [
+            {
+              "label": "80 cm · 9 kW",
+              "price": 2150,
+              "note": "Four 42 L + plaque fonte · bûches 40 cm",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 78 %"
+            },
+            {
+              "label": "90 cm · 11 kW",
+              "price": 2590,
+              "note": "Grand four 56 L + tiroir à bûches",
+              "pal": true,
+              "unit": "l'appareil livré sur palette",
+              "per": "Rendement 79 %"
+            }
+          ]
+        }
+      ],
+      "def": [
+        0,
+        0
+      ],
+      "whyA": "Pourquoi",
+      "whyB": "une cuisinière à bois ?",
+      "points": [
+        [
+          "Deux usages en un foyer",
+          "Chauffe toute la pièce à vivre tout en assurant mijotage et cuisson au four."
+        ],
+        [
+          "Fonte pleine durable",
+          "Plaque de cuisson épaisse qui reste chaude et assure une excellente inertie."
+        ],
+        [
+          "Autonomie sans électricité",
+          "Permet de cuisiner et chauffer en toute autonomie même lors d'une coupure."
+        ],
+        [
+          "Bûches 30 ou 40 cm",
+          "Foyer généreux adapté au bois de chauffage sec, extra sec et bûches de nuit."
+        ]
+      ],
+      "specs": [
+        [
+          "Label",
+          "Flamme Verte 7 étoiles · Ecodesign"
+        ],
+        [
+          "Rendement",
+          "78 % à 79 %"
+        ],
+        [
+          "Équipement",
+          "Plaque de cuisson fonte polie + four vitré avec thermomètre"
+        ],
+        [
+          "Longueur de bûches",
+          "30 ou 40 cm"
+        ],
+        [
+          "Raccordement fumées",
+          "Dessus ou arrière (droite/gauche) · Ø 150 mm"
+        ],
+        [
+          "Installation",
+          "Vente et livraison de l'appareil seul (hors pose). Confiez l'installation et le tubage à un artisan RGE Qualibois (DTU 24.1)."
+        ]
+      ],
+      "grid": {
+        "heads": [
+          "Modèle",
+          "Prix TTC",
+          "Rendement",
+          "Envoi"
+        ]
+      },
+      "gridSel": {
+        "0:0": 0,
+        "0:1": 1
+      },
+      "cmp": [
+        {
+          "id": "cb",
+          "k": "CUISINIÈRE BOIS",
+          "v": "9 – 11 kW",
+          "d": "Chauffage + plaque & four"
+        },
+        {
+          "id": "pb",
+          "k": "POÊLE FONTE",
+          "v": "8 – 10 kW",
+          "d": "Inertie thermique fonte"
+        },
+        {
+          "id": "ic",
+          "k": "INSERT CHEMINÉE",
+          "v": "10 – 12 kW",
+          "d": "Pour foyer ouvert existant"
+        }
+      ],
+      "liv": {
+        "t": "Livrée sur palette renforcée, appel 48 h avant",
+        "d": "Livraison option chariot élévateur disponible pour faciliter l'approche."
+      },
+      "faq": [
+        [
+          "Quel combustible utiliser pour cuisiner au feu de bois ?",
+          "Privilégiez des feuillus secs ou extra secs (chêne, hêtre, charme) en 30 ou 40 cm pour une montée en température régulière du four."
+        ],
+        [
+          "Faites-vous l'installation ?",
+          "Non : Bûche & bois vend et livre l'appareil sur palette devant chez vous, mais ne réalise pas la pose. Confiez le raccordement et le conduit à un installateur qualifié RGE Qualibois (DTU 24.1 / 24.2)."
+        ]
+      ],
+      "xs": [
+        "bes",
+        "bs",
+        "ch"
+      ],
+      "from": "dès 2 150 €"
+    }
+  }
+}

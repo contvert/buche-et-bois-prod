@@ -1,0 +1,758 @@
+{
+  "_source": "maquette-source/ChantierCCatalogue.dc.html (renderVals())",
+  "cartes": {
+    "bes": {
+      "id": "bes",
+      "cat": "bois",
+      "catL": "Bois de chauffage",
+      "name": "Bois extra sec",
+      "p3": "bois",
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Meilleur rendement",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Allumage instantané, rendement maximal. Feuillus fendus, palette filmée.",
+      "specs": [
+        "< 15 % HUMIDITÉ",
+        "25 À 50 CM",
+        "1,3 OU 2 M³"
+      ],
+      "rel": 1,
+      "fmts": [
+        {
+          "l": "25 cm · 2 m³",
+          "p": 299,
+          "pal": true
+        },
+        {
+          "l": "25 cm · 1,3 m³",
+          "p": 209,
+          "pal": true
+        },
+        {
+          "l": "30 cm · 2 m³",
+          "p": 285,
+          "pal": true
+        },
+        {
+          "l": "30 cm · 1,3 m³",
+          "p": 199,
+          "pal": true
+        },
+        {
+          "l": "40 cm · 2 m³",
+          "p": 269,
+          "pal": true
+        },
+        {
+          "l": "40 cm · 1,3 m³",
+          "p": 189,
+          "pal": true
+        },
+        {
+          "l": "50 cm · 2 m³",
+          "p": 259,
+          "pal": true
+        },
+        {
+          "l": "50 cm · 1,3 m³",
+          "p": 185,
+          "pal": true
+        }
+      ]
+    },
+    "bs": {
+      "id": "bs",
+      "cat": "bois",
+      "catL": "Bois de chauffage",
+      "name": "Bois sec",
+      "p3": "bois",
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Le meilleur rapport chaleur / prix pour tous les foyers.",
+      "specs": [
+        "< 23 % HUMIDITÉ",
+        "25 À 50 CM"
+      ],
+      "rel": 2,
+      "fmts": [
+        {
+          "l": "33 cm · ballot 1,7 m³",
+          "p": 219,
+          "pal": true
+        },
+        {
+          "l": "25 cm · 2 m³",
+          "p": 275,
+          "pal": true
+        },
+        {
+          "l": "33 cm · 2 m³",
+          "p": 255,
+          "pal": true
+        },
+        {
+          "l": "40 cm · 2 m³",
+          "p": 239,
+          "pal": true
+        },
+        {
+          "l": "50 cm · 2 m³",
+          "p": 229,
+          "pal": true
+        }
+      ]
+    },
+    "bc": {
+      "id": "bc",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches Confort",
+      "p3": "compresse",
+      "icon": "",
+      "tx": "tx-compresse",
+      "badge": "Jour & nuit",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "sacs",
+        "palette"
+      ],
+      "desc": "Polyvalentes : flamme vive le jour, braise longue le soir. Sans colle ni additif.",
+      "specs": [
+        "STOCKAGE INTÉRIEUR",
+        "PEU DE CENDRES"
+      ],
+      "rel": 3,
+      "fmts": [
+        {
+          "l": "12 packs",
+          "p": 49,
+          "pal": false
+        },
+        {
+          "l": "24 packs",
+          "p": 95,
+          "pal": false
+        },
+        {
+          "l": "48 packs",
+          "p": 185,
+          "pal": false
+        },
+        {
+          "l": "Palette 96 packs",
+          "p": 359,
+          "pal": true
+        }
+      ]
+    },
+    "bn": {
+      "id": "bn",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches de nuit",
+      "p3": "compresse",
+      "icon": "",
+      "tx": "tx-compresse",
+      "badge": "Combustion lente",
+      "app": [
+        "poele",
+        "insert"
+      ],
+      "cond": [
+        "sacs"
+      ],
+      "desc": "Combustion lente pour garder la chaleur toute la nuit.",
+      "specs": [
+        "NUIT",
+        "10 PAQUETS"
+      ],
+      "rel": 4,
+      "fmts": [
+        {
+          "l": "10 paquets",
+          "p": 30,
+          "pal": false
+        }
+      ]
+    },
+    "bj": {
+      "id": "bj",
+      "cat": "compresse",
+      "catL": "Bûches compressées",
+      "name": "Bûches de jour premium",
+      "p3": "compresse",
+      "icon": "",
+      "tx": "tx-compresse",
+      "badge": "",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "sacs"
+      ],
+      "desc": "Flamme vive et allumage rapide pour monter vite en température.",
+      "specs": [
+        "JOUR",
+        "10 CARTONS"
+      ],
+      "rel": 5,
+      "fmts": [
+        {
+          "l": "10 cartons",
+          "p": 80,
+          "pal": false
+        }
+      ]
+    },
+    "gp": {
+      "id": "gp",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés Premium",
+      "p3": "granule",
+      "icon": "",
+      "tx": "tx-granule",
+      "badge": "",
+      "app": [
+        "granule"
+      ],
+      "cond": [
+        "sacs",
+        "palette"
+      ],
+      "desc": "Notre qualité supérieure, en sacs ou en palette complète.",
+      "specs": [
+        "SACS",
+        "PALETTE 66 SACS"
+      ],
+      "rel": 6,
+      "fmts": [
+        {
+          "l": "10 sacs",
+          "p": 55,
+          "pal": false
+        },
+        {
+          "l": "20 sacs",
+          "p": 109,
+          "pal": false
+        },
+        {
+          "l": "30 sacs",
+          "p": 162,
+          "pal": false
+        },
+        {
+          "l": "40 sacs",
+          "p": 215,
+          "pal": false
+        },
+        {
+          "l": "Palette 66 sacs",
+          "p": 359,
+          "pal": true
+        }
+      ]
+    },
+    "gc": {
+      "id": "gc",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés Confort",
+      "p3": "granule",
+      "icon": "",
+      "tx": "tx-granule",
+      "badge": "",
+      "app": [
+        "granule"
+      ],
+      "cond": [
+        "sacs",
+        "palette"
+      ],
+      "desc": "Le bon équilibre qualité / prix pour un usage quotidien.",
+      "specs": [
+        "SACS",
+        "PALETTE 70 SACS"
+      ],
+      "rel": 7,
+      "fmts": [
+        {
+          "l": "10 sacs",
+          "p": 52,
+          "pal": false
+        },
+        {
+          "l": "20 sacs",
+          "p": 103,
+          "pal": false
+        },
+        {
+          "l": "30 sacs",
+          "p": 153,
+          "pal": false
+        },
+        {
+          "l": "40 sacs",
+          "p": 203,
+          "pal": false
+        },
+        {
+          "l": "Palette 70 sacs",
+          "p": 349,
+          "pal": true
+        }
+      ]
+    },
+    "gv": {
+      "id": "gv",
+      "cat": "granule",
+      "catL": "Granulés",
+      "name": "Granulés en vrac",
+      "p3": "granule",
+      "icon": "",
+      "tx": "tx-granule",
+      "badge": "",
+      "app": [
+        "granule"
+      ],
+      "cond": [
+        "vrac"
+      ],
+      "desc": "Soufflés directement dans votre silo. Minimum 2 tonnes, soufflage offert dès 3 t.",
+      "specs": [
+        "MIN. 2 T",
+        "SOUFFLAGE"
+      ],
+      "rel": 8,
+      "fmts": [
+        {
+          "l": "1 tonne (min. 2 t)",
+          "p": 379,
+          "pal": false
+        }
+      ]
+    },
+    "af": {
+      "id": "af",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Allume-feux écologiques",
+      "p3": null,
+      "icon": "M12 3c3 3.5 6 6.5 6 11a6 6 0 0 1-12 0c0-2.4 1-4.2 2.5-5.6.3 2 1.3 3.1 2.6 3.6C10.3 9 10.8 6 12 3z",
+      "tx": "tx-acc",
+      "badge": "",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "sacs"
+      ],
+      "desc": "Allume-feux naturels pour un démarrage sans produit chimique.",
+      "specs": [
+        "NATURELS"
+      ],
+      "rel": 9,
+      "fmts": [
+        {
+          "l": "1 boîte",
+          "p": 8,
+          "pal": false
+        },
+        {
+          "l": "2 boîtes",
+          "p": 15,
+          "pal": false
+        },
+        {
+          "l": "3 boîtes",
+          "p": 21,
+          "pal": false
+        }
+      ]
+    },
+    "ch": {
+      "id": "ch",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Chariot à bûches",
+      "p3": null,
+      "icon": "M6 4v13h12M6 17l-2 3M18 17l2 3M9 8h8v6H9zM9 11h8",
+      "tx": "tx-acc",
+      "badge": "",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [],
+      "desc": "Pour transporter vos bûches de l'abri au foyer sans effort.",
+      "specs": [
+        "TRANSPORT"
+      ],
+      "rel": 10,
+      "fmts": [
+        {
+          "l": "L'unité",
+          "p": 89,
+          "pal": false
+        }
+      ]
+    },
+    "rb": {
+      "id": "rb",
+      "cat": "acc",
+      "catL": "Accessoires",
+      "name": "Range-bûches",
+      "p3": null,
+      "icon": "M4 4h16v16H4zM4 12h16M12 4v16",
+      "tx": "tx-acc",
+      "badge": "",
+      "app": [
+        "poele",
+        "insert",
+        "cheminee"
+      ],
+      "cond": [],
+      "desc": "Pour garder une réserve au sec, près du foyer.",
+      "specs": [
+        "STOCKAGE"
+      ],
+      "rel": 11,
+      "fmts": [
+        {
+          "l": "L'unité",
+          "p": 69,
+          "pal": false
+        }
+      ]
+    },
+    "pb": {
+      "id": "pb",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à bois fonte 8 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Flamme Verte 7★",
+      "app": [
+        "poele"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Fonte massive, double combustion, vitre claire et haut rendement 78 %.",
+      "specs": [
+        "FLAMME VERTE 7★",
+        "BÛCHES 40 CM",
+        "RENDEMENT 78 %"
+      ],
+      "rel": 12,
+      "fmts": [
+        {
+          "l": "8 kW (jusqu'à 90 m²)",
+          "p": 1290,
+          "pal": true
+        },
+        {
+          "l": "10 kW (jusqu'à 120 m²)",
+          "p": 1590,
+          "pal": true
+        }
+      ]
+    },
+    "pg": {
+      "id": "pg",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à granulés étanche 9 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-granule",
+      "badge": "Programmable",
+      "app": [
+        "granule"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Étanche RE2020, silencieux, programmation hebdomadaire et rendement 90 %.",
+      "specs": [
+        "ÉTANCHE RE2020",
+        "AUTONOMIE 30 H",
+        "RENDEMENT 90 %"
+      ],
+      "rel": 13,
+      "fmts": [
+        {
+          "l": "9 kW (jusqu'à 100 m²)",
+          "p": 1890,
+          "pal": true
+        },
+        {
+          "l": "12 kW (jusqu'à 140 m²)",
+          "p": 2290,
+          "pal": true
+        }
+      ]
+    },
+    "ic": {
+      "id": "ic",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Insert cheminée foyer fermé 10 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "",
+      "app": [
+        "insert",
+        "cheminee"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Transforme votre cheminée ouverte en chauffage performant à double combustion.",
+      "specs": [
+        "FOYER FERMÉ",
+        "BÛCHES 50 CM",
+        "RENDEMENT 76 %"
+      ],
+      "rel": 14,
+      "fmts": [
+        {
+          "l": "70 cm · 10 kW",
+          "p": 1490,
+          "pal": true
+        },
+        {
+          "l": "80 cm · 12 kW",
+          "p": 1790,
+          "pal": true
+        }
+      ]
+    },
+    "ps": {
+      "id": "ps",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle scandinave acier 7 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Étanche RE2020",
+      "app": [
+        "poele"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Cylindrique en acier noir mat : chauffe rapide, grande vitre verticale et bûches 33 cm.",
+      "specs": [
+        "ÉTANCHE RE2020",
+        "BÛCHES 33 CM",
+        "RENDEMENT 80 %"
+      ],
+      "rel": 15,
+      "fmts": [
+        {
+          "l": "7 kW (jusqu'à 80 m²)",
+          "p": 1450,
+          "pal": true
+        },
+        {
+          "l": "9 kW (jusqu'à 105 m²)",
+          "p": 1750,
+          "pal": true
+        }
+      ]
+    },
+    "pm": {
+      "id": "pm",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle à accumulation pierre ollaire 8 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Chaleur 12 h",
+      "app": [
+        "poele"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Habillage stéatite naturelle : restitue une chaleur douce par rayonnement jusqu'à 12 h.",
+      "specs": [
+        "PIERRE OLLAIRE",
+        "INERTIE 12 H",
+        "RENDEMENT 82 %"
+      ],
+      "rel": 16,
+      "fmts": [
+        {
+          "l": "8 kW (jusqu'à 95 m²)",
+          "p": 2190,
+          "pal": true
+        },
+        {
+          "l": "10 kW (jusqu'à 125 m²)",
+          "p": 2590,
+          "pal": true
+        }
+      ]
+    },
+    "pu": {
+      "id": "pu",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Poêle suspendu design 7 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Design",
+      "app": [
+        "poele"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Foyer aérien en acier noir mat avec double combustion et vision panoramique du feu.",
+      "specs": [
+        "SUSPENDU ACIER",
+        "BÛCHES 30 CM",
+        "RENDEMENT 79 %"
+      ],
+      "rel": 17,
+      "fmts": [
+        {
+          "l": "Mural · 7 kW",
+          "p": 2390,
+          "pal": true
+        },
+        {
+          "l": "Central pivotant · 9 kW",
+          "p": 2890,
+          "pal": true
+        }
+      ]
+    },
+    "cb": {
+      "id": "cb",
+      "cat": "poeles",
+      "catL": "Poêles & cheminées",
+      "name": "Cuisinière à bois fonte & four 9 kW",
+      "p3": null,
+      "icon": "",
+      "tx": "tx-bois",
+      "badge": "Four intégré",
+      "app": [
+        "poele"
+      ],
+      "cond": [
+        "palette"
+      ],
+      "desc": "Plaque de cuisson fonte polie, four avec thermomètre et foyer Flamme Verte 7★.",
+      "specs": [
+        "FLAMME VERTE 7★",
+        "FOUR + PLAQUE",
+        "BÛCHES 40 CM"
+      ],
+      "rel": 18,
+      "fmts": [
+        {
+          "l": "80 cm · 9 kW",
+          "p": 2150,
+          "pal": true
+        },
+        {
+          "l": "90 cm · 11 kW",
+          "p": 2590,
+          "pal": true
+        }
+      ]
+    }
+  },
+  "filtres": {
+    "cats": [
+      [
+        "bois",
+        "Bois de chauffage"
+      ],
+      [
+        "compresse",
+        "Bûches compressées"
+      ],
+      [
+        "granule",
+        "Granulés"
+      ],
+      [
+        "acc",
+        "Accessoires"
+      ],
+      [
+        "poeles",
+        "Poêles & cheminées"
+      ]
+    ],
+    "apps": [
+      [
+        "poele",
+        "Poêle à bois"
+      ],
+      [
+        "insert",
+        "Insert / foyer fermé"
+      ],
+      [
+        "cheminee",
+        "Cheminée ouverte"
+      ],
+      [
+        "granule",
+        "Poêle à granulés"
+      ]
+    ],
+    "conds": [
+      [
+        "palette",
+        "Palette"
+      ],
+      [
+        "sacs",
+        "Sacs & colis"
+      ],
+      [
+        "vrac",
+        "Vrac"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+/* Buche & bois — jetons & utilitaires.
+   Copie de css/tokens.css (pack de passation). Seuls changent : chemins des images (../img/),
+   import Google Fonts retiré (polices locales : fonts.css). Toute autre valeur reste celle du pack. */
+:root {
+  /* Couleurs */
+  --bb-creme: #F4EDE3;      /* fond principal */
+  --bb-papier: #FFFFFF;     /* cartes, panneaux */
+  --bb-encre: #1E0F08;      /* texte, filets, ombres */
+  --bb-brun: #3B2418;       /* texte secondaire */
+  --bb-brun-doux: #5E4434;  /* légendes */
+  --bb-rouge: #D2232A;      /* CTA principal, accents */
+  --bb-rouge-hover: #9E1419;
+  --bb-orange: #F07A2A;     /* sélection, offres, badges */
+  --bb-peche: #FCE3CF;      /* surlignage doux */
+  --bb-vert: #8FD694;       /* succès, « ajouté » */
+  --bb-vert-texte: #1E7A3C; /* « offerte » sur fond clair */
+  /* Palette thermomètre : froid = problème ou attente, chaud = action, achat, réussite */
+  --bb-givre: #DCE8F0;      /* erreurs, rupture, panier vide */
+  --bb-givre-fond: #E6EFF5;
+  --bb-givre-encre: #14324A;
+  --bb-givre-filet: #6E93AB;
+  --bb-cendre: #B9B2A8;     /* texte secondaire, bordures douces */
+  --bb-braise: #7A1E10;     /* confirmation, réussite chaude */
+
+  --bb-encre-fixe: #1E0F08;
+  --bb-creme-fixe: #F4EDE3;
+  --bb-lien: var(--bb-rouge);
+  --bb-lien-hover: var(--bb-rouge-hover);
+  --bb-lueur-braise: none;
+
+  /* Typographie */
+  --bb-font-display: 'Big Shoulders Display', Impact, sans-serif; /* 800–900, MAJUSCULES : titres, prix, boutons, menu */
+  --bb-font-texte: 'Inter', system-ui, sans-serif;
+  --bb-font-mono: 'IBM Plex Mono', ui-monospace, monospace;       /* étiquettes techniques */
+  --bb-font-pochoir: 'Big Shoulders Stencil', 'Big Shoulders Display', Impact, sans-serif; /* températures du thermomètre uniquement */
+  --bb-font-crayon: 'Gochi Hand', cursive; /* annotations « crayon de charpentier », 2 ou 3 par page maximum */
+  --bb-h1: clamp(56px, 7.15vw, 117px); /* line-height 1.02 */
+  --bb-h2: clamp(38px, 5vw, 79px);     /* line-height 1.02 */
+  --bb-h3: 29px;
+  --bb-corps: 16px;                   /* line-height 1.6 */
+  --bb-label: 12px;                   /* mono, uppercase, letter-spacing .08em */
+
+  /* Structure */
+  --bb-filet: 2px solid var(--bb-encre);
+  --bb-rayon: 0;                      /* aucun arrondi */
+  --bb-ombre-bouton: 6px 6px 0 var(--bb-encre);
+  --bb-ombre-cadre: 10px 10px 0 var(--bb-encre);
+  --bb-ombre-hero: 12px 12px 0 var(--bb-encre);
+  --bb-conteneur: 1440px;
+  --bb-marge: 40px;                   /* marge latérale : 40 / 24 / 16 px */
+  --bb-section: 96px;                 /* espacement vertical des sections : 96 / 64 / 48 px */
+  --bb-espace: 8px;                   /* multiples : 16 24 32 40 48 72 96 */
+  --bb-tactile: 44px;                 /* cible minimale */
+
+  /* Mouvement */
+  --bb-ease: cubic-bezier(.2, .8, .2, 1);
+  --bb-rapide: .15s;
+  --bb-moyen: .35s;
+  --bb-lent: .8s;
+}
+
+body { margin: 0; background: var(--bb-creme); background-image: var(--bb-lueur-braise); color: var(--bb-encre); font-family: var(--bb-font-texte); }
+a { color: var(--bb-lien); } a:hover { color: var(--bb-lien-hover); }
+
+/* Bouton à ombre franche qui « s'enfonce » au survol */
+.bb-btn { border: var(--bb-filet); box-shadow: var(--bb-ombre-bouton); font-family: var(--bb-font-display); font-weight: 600; text-transform: uppercase; min-height: 56px; padding: 0 24px; cursor: pointer; transition: transform var(--bb-rapide) ease, box-shadow var(--bb-rapide) ease; }
+.bb-btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--bb-encre); }
+.bb-btn--primaire { background: var(--bb-rouge); color: #fff; }
+.bb-btn--secondaire { background: var(--bb-papier); color: var(--bb-encre); }
+.bb-btn--offre { background: var(--bb-orange); color: var(--bb-encre); }
+
+/* Grand cadre produit : se soulève, l'image zoome */
+.bb-cadre { background: var(--bb-papier); border: var(--bb-filet); box-shadow: var(--bb-ombre-cadre); transition: transform .25s ease, box-shadow .25s ease; }
+.bb-cadre:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--bb-encre); }
+.bb-cadre .bb-cadre__img { transition: transform 1s var(--bb-ease); }
+.bb-cadre:hover .bb-cadre__img { transform: scale(1.08); }
+
+/* Étiquette technique */
+.bb-label { font-family: var(--bb-font-mono); font-size: var(--bb-label); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.bb-chip { border: var(--bb-filet); padding: 4px 8px; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; }
+
+/* Pastille de format (sélection) */
+.bb-pill { min-height: var(--bb-tactile); padding: 0 14px; border: var(--bb-filet); background: var(--bb-papier); font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.bb-pill[aria-checked="true"], .bb-pill[aria-pressed="true"] { background: var(--bb-encre); color: var(--bb-creme); }
+
+/* Textures produit (images de remplacement en attendant les photos) */
+.bb-tx-bois { background: #1E0C05 url(../img/textures/logend.svg) 0 0/120px auto repeat; }
+.bb-tx-compresse { background: #2A1209 url(../img/textures/pack.svg) 0 0/105px 75px repeat; }
+.bb-tx-granule { background: #2A1209 url(../img/textures/sac.svg) 0 0/125px 70px repeat; }
+.bb-tx-acc { background: var(--bb-orange); }
+
+/* Accordéon fluide (FAQ) : ouvrir = passer grid-template-rows à 1fr */
+.bb-acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--bb-ease); }
+.bb-acc[data-open="true"] { grid-template-rows: 1fr; }
+.bb-acc > div { overflow: hidden; }
+
+/* ====== Responsive ======
+   Points de rupture : 900px (tablette) et 640px (mobile).
+   Règles : marges via variables, grilles en minmax(min(Npx, 100%), 1fr),
+   titres en clamp() (minimum ≈ 60 % de la taille desktop), éléments collants libérés sur mobile. */
+@media (max-width: 900px) { :root { --bb-marge: 24px; --bb-section: 64px; } }
+@media (max-width: 640px) {
+  :root { --bb-marge: 16px; --bb-section: 48px; }
+  .bb-stk { position: static !important; }            /* bloc d'achat, filtres, récapitulatif */
+  .bb-m-hide { display: none !important; }
+  .bb-m-show { display: block !important; }
+  .bb-m-scroll { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; } /* barre des rayons, tri */
+  .bb-m-scroll::-webkit-scrollbar { display: none; }
+}
+.bb-m-show { display: none; }
+.bb-section { padding: var(--bb-section) var(--bb-marge); }
+.bb-grille { display: grid; gap: clamp(24px, 3vw, 40px); grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
+body { overflow-wrap: break-word; }
+
+/* Animations */
+@keyframes bb-lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes bb-fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes bb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes bb-spin { to { transform: rotate(360deg); } }
+@keyframes bb-pop { 0% { transform: scale(.5); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: none; opacity: 1; } }
+@keyframes bb-reveal { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: none; } }
+.bb-titre-ligne { display: block; overflow: hidden; }
+.bb-titre-ligne > span { display: block; animation: bb-lineUp .9s var(--bb-ease) both; }
+@supports (animation-timeline: view()) {
+  .bb-reveal { animation: bb-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Identité « du froid au feu » ---------- */
+.bb-givre { border: 2px solid var(--bb-givre-filet); background: var(--bb-givre-fond) url(../img/identite/givre.svg) right -60px top -40px / 360px auto no-repeat; color: var(--bb-givre-encre); }
+.bb-crayon { font-family: var(--bb-font-crayon); font-size: 24px; line-height: 1.1; transform: rotate(-4deg); display: inline-block; }
+.bb-thermo { position: relative; height: 30px; background: linear-gradient(90deg, var(--bb-givre), #EEF3F6); border-bottom: var(--bb-filet); overflow: hidden; }
+.bb-thermo__remplissage { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #9CC3DA 0, var(--bb-orange) 55vw, var(--bb-rouge) 100vw); background-size: 100vw 100%; transition: width .9s var(--bb-ease); }
+.bb-badge-peint { background: url(../img/identite/marque-orange.svg) center / 100% 100% no-repeat; padding: 10px 20px 12px; font-family: var(--bb-font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; transform: rotate(-4deg); }
+.bb-btn--primaire { position: relative; }
+.bb-btn--primaire::after { content: ''; position: absolute; right: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #FFF3D6 0 18%, var(--bb-orange) 40%, transparent 70%); opacity: 0; pointer-events: none; }
+.bb-btn--primaire:hover::after { animation: bb-etincelle .55s ease-out; }
+@keyframes bb-etincelle { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; transform: scale(1.4); } 100% { opacity: 0; transform: scale(.6) translate(10px, -14px); } }
+@media (prefers-reduced-motion: reduce) { .bb-btn--primaire:hover::after { animation: none; } .bb-thermo__remplissage { transition: none; } }

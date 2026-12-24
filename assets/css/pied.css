@@ -1,0 +1,29 @@
+/* Pied de page — Footer.dc.html, variante « chantierc ». */
+.ft { font-family: var(--bb-font-texte); position: relative; background-color: var(--bb-encre); color: #D8C6B4; overflow: hidden; }
+.ft-motif { position: absolute; inset: 0; pointer-events: none; background: url(../img/motifs/grain-creme.svg) center / cover no-repeat; }
+.ft-in { position: relative; max-width: 1360px; margin: 0 auto; padding: 72px 32px 0; display: flex; flex-direction: column; gap: 56px; }
+.ft-haut { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
+.ft-marque { flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 18px; }
+.ft-logo { height: 64px; width: auto; align-self: flex-start; }
+.ft-tampon { width: 112px; height: auto; transform: rotate(-12deg); opacity: .85; margin-top: 6px; }
+.ft-marque p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--bb-creme); }
+.ft-alertes { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.ft-alertes__champ { flex: 1 1 200px; display: flex; }
+.ft-alertes input { flex: 1; min-width: 0; height: 50px; border-radius: 0; border: 2px solid var(--bb-creme); background: transparent; color: var(--bb-creme); padding: 0 16px; font-size: 15px; }
+.ft-alertes input::placeholder { color: #D8C6B4; opacity: 1; }
+.ft-alertes button { height: 50px; border-radius: 0; border: 0; background: var(--bb-rouge); color: #FFFFFF; padding: 0 22px; font-weight: 700; cursor: pointer; }
+.ft-alertes button:hover { background: var(--bb-rouge-hover); }
+.ft-colonnes { flex: 2 1 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; font-size: 15px; }
+.ft-col { display: flex; flex-direction: column; gap: 12px; }
+.ft-col__titre { font-family: var(--bb-font-texte); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bb-orange); line-height: 1.6; }
+.ft-l { color: #D8C6B4; text-decoration: none; transition: color .2s ease, transform .2s ease; display: inline-block; align-self: flex-start; }
+.ft-l:hover { color: var(--bb-creme); transform: translateX(4px); }
+.ft-bas { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(244,237,227,.18); padding-top: 24px; }
+.ft-paiement { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.ft-paiement li { border: 1px solid rgba(244,237,227,.18); padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--bb-creme); }
+.ft-mentions { font-size: 13px; }
+.ft-legal { font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.ft-legal a, .ft-legal__btn { color: #D8C6B4; min-height: 44px; display: inline-flex; align-items: center; }
+.ft-legal__btn { background: transparent; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.ft-legal a:hover, .ft-legal__btn:hover { color: var(--bb-creme); }
+.ft-filigrane { position: relative; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(40px, 13vw, 200px); line-height: .8; letter-spacing: -0.03em; color: var(--bb-rouge); white-space: nowrap; text-transform: uppercase; margin-bottom: -0.12em; text-align: center; }
