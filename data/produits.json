@@ -28,7 +28,7 @@
             "Longueur": "25 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 299,
+          "prix_ttc": 239,
           "type_livraison": "bois"
         },
         {
@@ -37,7 +37,7 @@
             "Longueur": "25 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 209,
+          "prix_ttc": 167,
           "type_livraison": "bois"
         },
         {
@@ -46,7 +46,7 @@
             "Longueur": "30 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 285,
+          "prix_ttc": 228,
           "type_livraison": "bois"
         },
         {
@@ -55,7 +55,7 @@
             "Longueur": "30 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 199,
+          "prix_ttc": 159,
           "type_livraison": "bois"
         },
         {
@@ -64,7 +64,7 @@
             "Longueur": "40 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 269,
+          "prix_ttc": 215,
           "type_livraison": "bois"
         },
         {
@@ -73,7 +73,7 @@
             "Longueur": "40 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 189,
+          "prix_ttc": 151,
           "type_livraison": "bois"
         },
         {
@@ -82,7 +82,7 @@
             "Longueur": "50 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 259,
+          "prix_ttc": 207,
           "type_livraison": "bois"
         },
         {
@@ -91,7 +91,7 @@
             "Longueur": "50 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 185,
+          "prix_ttc": 148,
           "type_livraison": "bois"
         }
       ]
@@ -123,7 +123,7 @@
             "Longueur": "25 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 275,
+          "prix_ttc": 220,
           "type_livraison": "bois"
         },
         {
@@ -132,7 +132,7 @@
             "Longueur": "33 cm",
             "Volume": "ballot 1,7 m³"
           },
-          "prix_ttc": 219,
+          "prix_ttc": 175,
           "type_livraison": "bois"
         },
         {
@@ -141,7 +141,7 @@
             "Longueur": "33 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 255,
+          "prix_ttc": 204,
           "type_livraison": "bois"
         },
         {
@@ -150,7 +150,7 @@
             "Longueur": "40 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 239,
+          "prix_ttc": 191,
           "type_livraison": "bois"
         },
         {
@@ -159,7 +159,7 @@
             "Longueur": "50 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 229,
+          "prix_ttc": 183,
           "type_livraison": "bois"
         }
       ]
@@ -190,7 +190,7 @@
           "attributs": {
             "Conditionnement": "12 packs"
           },
-          "prix_ttc": 49,
+          "prix_ttc": 39,
           "type_livraison": "colis"
         },
         {
@@ -198,7 +198,7 @@
           "attributs": {
             "Conditionnement": "24 packs"
           },
-          "prix_ttc": 95,
+          "prix_ttc": 76,
           "type_livraison": "colis"
         },
         {
@@ -206,7 +206,7 @@
           "attributs": {
             "Conditionnement": "48 packs"
           },
-          "prix_ttc": 185,
+          "prix_ttc": 148,
           "type_livraison": "colis"
         },
         {
@@ -214,7 +214,7 @@
           "attributs": {
             "Conditionnement": "Palette 96 packs"
           },
-          "prix_ttc": 359,
+          "prix_ttc": 287,
           "type_livraison": "pal"
         }
       ]
@@ -243,7 +243,7 @@
           "attributs": {
             "Conditionnement": "10 paquets"
           },
-          "prix_ttc": 30,
+          "prix_ttc": 24,
           "type_livraison": "colis"
         }
       ]
@@ -273,7 +273,7 @@
           "attributs": {
             "Conditionnement": "10 cartons"
           },
-          "prix_ttc": 80,
+          "prix_ttc": 64,
           "type_livraison": "colis"
         }
       ]
@@ -302,7 +302,7 @@
           "attributs": {
             "Conditionnement": "10 sacs"
           },
-          "prix_ttc": 55,
+          "prix_ttc": 44,
           "type_livraison": "colis"
         },
         {
@@ -310,7 +310,7 @@
           "attributs": {
             "Conditionnement": "20 sacs"
           },
-          "prix_ttc": 109,
+          "prix_ttc": 87,
           "type_livraison": "colis"
         },
         {
@@ -318,7 +318,7 @@
           "attributs": {
             "Conditionnement": "30 sacs"
           },
-          "prix_ttc": 162,
+          "prix_ttc": 130,
           "type_livraison": "colis"
         },
         {
@@ -326,7 +326,7 @@
           "attributs": {
             "Conditionnement": "40 sacs"
           },
-          "prix_ttc": 215,
+          "prix_ttc": 172,
           "type_livraison": "colis"
         },
         {
@@ -334,7 +334,7 @@
           "attributs": {
             "Conditionnement": "Palette 66 sacs"
           },
-          "prix_ttc": 359,
+          "prix_ttc": 287,
           "type_livraison": "pal"
         }
       ]
@@ -363,7 +363,7 @@
           "attributs": {
             "Conditionnement": "10 sacs"
           },
-          "prix_ttc": 52,
+          "prix_ttc": 42,
           "type_livraison": "colis"
         },
         {
@@ -371,7 +371,7 @@
           "attributs": {
             "Conditionnement": "20 sacs"
           },
-          "prix_ttc": 103,
+          "prix_ttc": 82,
           "type_livraison": "colis"
         },
         {
@@ -379,7 +379,7 @@
           "attributs": {
             "Conditionnement": "30 sacs"
           },
-          "prix_ttc": 153,
+          "prix_ttc": 122,
           "type_livraison": "colis"
         },
         {
@@ -387,7 +387,7 @@
           "attributs": {
             "Conditionnement": "40 sacs"
           },
-          "prix_ttc": 203,
+          "prix_ttc": 162,
           "type_livraison": "colis"
         },
         {
@@ -395,7 +395,7 @@
           "attributs": {
             "Conditionnement": "Palette 70 sacs"
           },
-          "prix_ttc": 349,
+          "prix_ttc": 279,
           "type_livraison": "pal"
         }
       ]
@@ -423,7 +423,7 @@
           "attributs": {
             "Conditionnement": "1 tonne"
           },
-          "prix_ttc": 379,
+          "prix_ttc": 303,
           "type_livraison": "vrac"
         }
       ]
@@ -453,7 +453,7 @@
           "attributs": {
             "Conditionnement": "1 boîte"
           },
-          "prix_ttc": 8,
+          "prix_ttc": 6,
           "type_livraison": "colis"
         },
         {
@@ -461,7 +461,7 @@
           "attributs": {
             "Conditionnement": "2 boîtes"
           },
-          "prix_ttc": 15,
+          "prix_ttc": 12,
           "type_livraison": "colis"
         },
         {
@@ -469,7 +469,7 @@
           "attributs": {
             "Conditionnement": "3 boîtes"
           },
-          "prix_ttc": 21,
+          "prix_ttc": 17,
           "type_livraison": "colis"
         }
       ]
@@ -497,7 +497,7 @@
           "attributs": {
             "Conditionnement": "L'unité"
           },
-          "prix_ttc": 89,
+          "prix_ttc": 71,
           "type_livraison": "colis"
         }
       ]
@@ -525,7 +525,7 @@
           "attributs": {
             "Conditionnement": "L'unité"
           },
-          "prix_ttc": 69,
+          "prix_ttc": 55,
           "type_livraison": "colis"
         }
       ]
@@ -553,7 +553,7 @@
           "attributs": {
             "Conditionnement": "8 kW (jusqu'à 90 m²)"
           },
-          "prix_ttc": 1290,
+          "prix_ttc": 1032,
           "type_livraison": "pal"
         },
         {
@@ -561,7 +561,7 @@
           "attributs": {
             "Conditionnement": "10 kW (jusqu'à 120 m²)"
           },
-          "prix_ttc": 1590,
+          "prix_ttc": 1272,
           "type_livraison": "pal"
         }
       ]
@@ -589,7 +589,7 @@
           "attributs": {
             "Conditionnement": "9 kW (jusqu'à 100 m²)"
           },
-          "prix_ttc": 1890,
+          "prix_ttc": 1512,
           "type_livraison": "pal"
         },
         {
@@ -597,7 +597,7 @@
           "attributs": {
             "Conditionnement": "12 kW (jusqu'à 140 m²)"
           },
-          "prix_ttc": 2290,
+          "prix_ttc": 1832,
           "type_livraison": "pal"
         }
       ]
@@ -626,7 +626,7 @@
           "attributs": {
             "Conditionnement": "70 cm · 10 kW"
           },
-          "prix_ttc": 1490,
+          "prix_ttc": 1192,
           "type_livraison": "pal"
         },
         {
@@ -634,7 +634,7 @@
           "attributs": {
             "Conditionnement": "80 cm · 12 kW"
           },
-          "prix_ttc": 1790,
+          "prix_ttc": 1432,
           "type_livraison": "pal"
         }
       ]
@@ -662,7 +662,7 @@
           "attributs": {
             "Conditionnement": "7 kW (jusqu'à 80 m²)"
           },
-          "prix_ttc": 1450,
+          "prix_ttc": 1160,
           "type_livraison": "pal"
         },
         {
@@ -670,7 +670,7 @@
           "attributs": {
             "Conditionnement": "9 kW (jusqu'à 105 m²)"
           },
-          "prix_ttc": 1750,
+          "prix_ttc": 1400,
           "type_livraison": "pal"
         }
       ]
@@ -698,7 +698,7 @@
           "attributs": {
             "Conditionnement": "8 kW (jusqu'à 95 m²)"
           },
-          "prix_ttc": 2190,
+          "prix_ttc": 1752,
           "type_livraison": "pal"
         },
         {
@@ -706,7 +706,7 @@
           "attributs": {
             "Conditionnement": "10 kW (jusqu'à 125 m²)"
           },
-          "prix_ttc": 2590,
+          "prix_ttc": 2072,
           "type_livraison": "pal"
         }
       ]
@@ -734,7 +734,7 @@
           "attributs": {
             "Conditionnement": "Mural · 7 kW"
           },
-          "prix_ttc": 2390,
+          "prix_ttc": 1912,
           "type_livraison": "pal"
         },
         {
@@ -742,7 +742,7 @@
           "attributs": {
             "Conditionnement": "Central pivotant · 9 kW"
           },
-          "prix_ttc": 2890,
+          "prix_ttc": 2312,
           "type_livraison": "pal"
         }
       ]
@@ -770,7 +770,7 @@
           "attributs": {
             "Conditionnement": "80 cm · 9 kW"
           },
-          "prix_ttc": 2150,
+          "prix_ttc": 1720,
           "type_livraison": "pal"
         },
         {
@@ -778,7 +778,7 @@
           "attributs": {
             "Conditionnement": "90 cm · 11 kW"
           },
-          "prix_ttc": 2590,
+          "prix_ttc": 2072,
           "type_livraison": "pal"
         }
       ]

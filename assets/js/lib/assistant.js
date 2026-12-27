@@ -42,10 +42,10 @@ export function creerAssistant({ repondre }) {
     if (has('prix de livraison', 'cout', 'frais', 'tarif livraison', 'livraison prix')) { etat.mode = 'cp'; return dire('Donnez-moi votre code postal, je calcule vos frais de livraison.'); }
     if (/\bsec\b|extra|humid/.test(t)) return dire('Bois sec : humidité inférieure à 23 %, pour tous les foyers.\nBois extra sec : inférieure à 15 %, allumage instantané et rendement maximal.', [L('Bois extra sec', u.bes), L('Bois sec', u.bs)]);
     if (has('choisir', 'quel bois', 'combustible', 'conseil ', 'poele', 'insert', 'cheminee', 'granule')) {
-      if (has('granule')) return dire('Pour un poêle à granulés : Granulés Premium (dès 55 € les 10 sacs) ou Confort (dès 52 €). En palette, ça compte pour la livraison offerte.', [L('Voir les granulés', u.granules)]);
-      if (has('cheminee')) return dire('Pour une cheminée ouverte : Bois sec 50 cm, dès 229 € la palette de 2 m³.', [L('Voir le bois sec', u.bs)]);
-      if (has('insert')) return dire('Pour un insert : Bois extra sec 40 cm, 269 € la palette de 2 m³.', [L('Voir la fiche', u.bes)]);
-      if (has('poele')) return dire('Pour un poêle à bois : Bois extra sec 30 cm, 285 € la palette de 2 m³. Peu de place ? Les bûches compressées Confort se stockent en intérieur.', [L('Voir la fiche', u.bes), L('Bûches Confort', u.bc)]);
+      if (has('granule')) return dire('Pour un poêle à granulés : Granulés Premium (dès 44 € les 10 sacs) ou Confort (dès 42 €). En palette, ça compte pour la livraison offerte.', [L('Voir les granulés', u.granules)]);
+      if (has('cheminee')) return dire('Pour une cheminée ouverte : Bois sec 50 cm, dès 183 € la palette de 2 m³.', [L('Voir le bois sec', u.bs)]);
+      if (has('insert')) return dire('Pour un insert : Bois extra sec 40 cm, 215 € la palette de 2 m³.', [L('Voir la fiche', u.bes)]);
+      if (has('poele')) return dire('Pour un poêle à bois : Bois extra sec 30 cm, 228 € la palette de 2 m³. Peu de place ? Les bûches compressées Confort se stockent en intérieur.', [L('Voir la fiche', u.bes), L('Bûches Confort', u.bc)]);
       return dire('Quel est votre appareil ? Répondez « poêle », « insert », « cheminée » ou « granulés », ou faites notre questionnaire en 3 questions.', [L('Le questionnaire', u.quiz)]);
     }
     if (has('suivi', 'suivre', 'ma commande', 'ou en est')) return dire('Suivez votre commande avec votre numéro et votre e-mail.', [L('Mon espace client', u.compte), L('Suivi sans compte', u.aide + '#suivi')]);

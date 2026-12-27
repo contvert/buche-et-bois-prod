@@ -158,16 +158,16 @@ function bb_accueil_quiz(): array {
 		);
 	};
 	$recs = array(
-		'gp_palette'   => $r( 'gp', 'Granulés Premium', 'BB-GP-5', 'palette 66 sacs', 'bb-tx-granule', 'Pour un poêle à granulés en chauffage principal, la palette complète vous couvre et compte pour l\'offre livraison offerte.', 'Moins de place ? Granulés Premium en 10 sacs, 55 €.' ),
-		'gc_sacs'      => $r( 'gc', 'Granulés Confort', 'BB-GC-1', '10 sacs', 'bb-tx-granule', 'Des sacs faciles à ranger, à recommander au fil de la saison.', 'Usage intensif ? La palette de 70 sacs Confort est à 349 €.' ),
-		'bc_palette'   => $r( 'bc', 'Bûches Confort', 'BB-BC-4', 'palette 96 packs', 'bb-tx-compresse', 'Compactes et propres, les bûches compressées se stockent en intérieur et chauffent jour et nuit.', 'Pour tenir la nuit : Bûches de nuit, 30 € les 10 paquets.' ),
-		'bc_24'        => $r( 'bc', 'Bûches Confort', 'BB-BC-2', '24 packs', 'bb-tx-compresse', 'Un format compact pour des flambées régulières sans encombrer.', 'Pour une flamme vive : Bûches de jour premium, 80 €.' ),
-		'bs_50'        => $r( 'bs', 'Bois sec', 'BB-BS-50-20', '50 cm · 2 m³', 'bb-tx-bois', 'Les grandes bûches de 50 cm conviennent aux foyers ouverts, au meilleur prix au m³.', 'Allumage plus facile : Bois extra sec 50 cm · 2 m³, 259 €.' ),
-		'bs_ballot'    => $r( 'bs', 'Bois sec', 'BB-BS-33-17', '33 cm · ballot 1,7 m³', 'bb-tx-bois', 'Un ballot pour profiter de flambées sans surstocker.', 'Pensez aux allume-feux naturels : 8 € la boîte.' ),
+		'gp_palette'   => $r( 'gp', 'Granulés Premium', 'BB-GP-5', 'palette 66 sacs', 'bb-tx-granule', 'Pour un poêle à granulés en chauffage principal, la palette complète vous couvre et compte pour l\'offre livraison offerte.', 'Moins de place ? Granulés Premium en 10 sacs, 44 €.' ),
+		'gc_sacs'      => $r( 'gc', 'Granulés Confort', 'BB-GC-1', '10 sacs', 'bb-tx-granule', 'Des sacs faciles à ranger, à recommander au fil de la saison.', 'Usage intensif ? La palette de 70 sacs Confort est à 279 €.' ),
+		'bc_palette'   => $r( 'bc', 'Bûches Confort', 'BB-BC-4', 'palette 96 packs', 'bb-tx-compresse', 'Compactes et propres, les bûches compressées se stockent en intérieur et chauffent jour et nuit.', 'Pour tenir la nuit : Bûches de nuit, 24 € les 10 paquets.' ),
+		'bc_24'        => $r( 'bc', 'Bûches Confort', 'BB-BC-2', '24 packs', 'bb-tx-compresse', 'Un format compact pour des flambées régulières sans encombrer.', 'Pour une flamme vive : Bûches de jour premium, 64 €.' ),
+		'bs_50'        => $r( 'bs', 'Bois sec', 'BB-BS-50-20', '50 cm · 2 m³', 'bb-tx-bois', 'Les grandes bûches de 50 cm conviennent aux foyers ouverts, au meilleur prix au m³.', 'Allumage plus facile : Bois extra sec 50 cm · 2 m³, 207 €.' ),
+		'bs_ballot'    => $r( 'bs', 'Bois sec', 'BB-BS-33-17', '33 cm · ballot 1,7 m³', 'bb-tx-bois', 'Un ballot pour profiter de flambées sans surstocker.', 'Pensez aux allume-feux naturels : 6 € la boîte.' ),
 		'bes_40_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-40-20', '40 cm · 2 m³', 'bb-tx-bois', 'Un foyer fermé tire le meilleur d\'un bois à moins de 15 % d\'humidité : rendement maximal, vitre propre.', 'Vérifiez la profondeur de votre foyer : 30 cm existe aussi.' ),
 		'bes_40_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-40-13', '40 cm · 1,3 m³', 'bb-tx-bois', 'Un foyer fermé tire le meilleur d\'un bois à moins de 15 % d\'humidité : rendement maximal, vitre propre.', 'Vérifiez la profondeur de votre foyer : 30 cm existe aussi.' ),
-		'bes_30_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-20', '30 cm · 2 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 299 €.' ),
-		'bes_30_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-13', '30 cm · 1,3 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 299 €.' ),
+		'bes_30_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-20', '30 cm · 2 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 239 €.' ),
+		'bes_30_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-13', '30 cm · 1,3 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 239 €.' ),
 	);
 	return array(
 		'questions' => array_map(

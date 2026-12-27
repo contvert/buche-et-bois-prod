@@ -530,3 +530,244 @@ function bb_catalogue_sync_auto(): void {
 	}
 }
 add_action( 'init', 'bb_catalogue_sync_auto', 25 );
+
+const BB_PRIX_SYNC_VER = '2026-12-28-remise-20-v1';
+
+/**
+ * Remplace récursivement des chaînes dans une méta produit (chaîne ou tableau imbriqué).
+ *
+ * @param mixed                $valeur       Valeur de méta.
+ * @param array<string,string> $remplacements Table ancien => nouveau.
+ * @return mixed
+ */
+function bb_remplacer_chaines_meta( $valeur, array $remplacements ) {
+	if ( is_string( $valeur ) ) {
+		return strtr( $valeur, $remplacements );
+	}
+	if ( is_array( $valeur ) ) {
+		foreach ( $valeur as $cle => $element ) {
+			$valeur[ $cle ] = bb_remplacer_chaines_meta( $element, $remplacements );
+		}
+	}
+	return $valeur;
+}
+
+/**
+ * Applique une baisse directe de -20 % (arrondie à l'euro entier) sur tous les produits WooCommerce.
+ * Idempotent : s'exécute une seule fois par version BB_PRIX_SYNC_VER sans toucher aux frais de livraison.
+ */
+function bb_catalogue_sync_prix_remise_20(): void {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+	if ( BB_PRIX_SYNC_VER === get_option( 'bb_prix_sync_ver', '' ) ) {
+		return;
+	}
+	if ( get_transient( 'bb_prix_sync_lock' ) ) {
+		return;
+	}
+	set_transient( 'bb_prix_sync_lock', 1, 60 );
+
+	try {
+		$tarifs = array(
+			'BB-BES-25-13' => array( 167, '128 € / m³' ),
+			'BB-BES-25-20' => array( 239, '120 € / m³' ),
+			'BB-BES-30-13' => array( 159, '122 € / m³' ),
+			'BB-BES-30-20' => array( 228, '114 € / m³' ),
+			'BB-BES-40-13' => array( 151, '116 € / m³' ),
+			'BB-BES-40-20' => array( 215, '108 € / m³' ),
+			'BB-BES-50-13' => array( 148, '114 € / m³' ),
+			'BB-BES-50-20' => array( 207, '104 € / m³' ),
+			'BB-BS-25-20'  => array( 220, '110 € / m³' ),
+			'BB-BS-33-17'  => array( 175, '103 € / m³' ),
+			'BB-BS-33-20'  => array( 204, '102 € / m³' ),
+			'BB-BS-40-20'  => array( 191, '95,50 € / m³' ),
+			'BB-BS-50-20'  => array( 183, '91,50 € / m³' ),
+			'BB-BC-1'      => array( 39, '3,25 € / pack' ),
+			'BB-BC-2'      => array( 76, '3,17 € / pack' ),
+			'BB-BC-3'      => array( 148, '3,08 € / pack' ),
+			'BB-BC-4'      => array( 287, '2,99 € / pack' ),
+			'BB-BN-1'      => array( 24, '2,40 € / paquet' ),
+			'BB-BJ-1'      => array( 64, '6,40 € / carton' ),
+			'BB-GP-1'      => array( 44, '4,40 € / sac' ),
+			'BB-GP-2'      => array( 87, '4,35 € / sac' ),
+			'BB-GP-3'      => array( 130, '4,33 € / sac' ),
+			'BB-GP-4'      => array( 172, '4,30 € / sac' ),
+			'BB-GP-5'      => array( 287, '4,35 € / sac' ),
+			'BB-GC-1'      => array( 42, '4,20 € / sac' ),
+			'BB-GC-2'      => array( 82, '4,10 € / sac' ),
+			'BB-GC-3'      => array( 122, '4,07 € / sac' ),
+			'BB-GC-4'      => array( 162, '4,05 € / sac' ),
+			'BB-GC-5'      => array( 279, '3,99 € / sac' ),
+			'BB-GV-2T'     => array( 606, '303 € / t' ),
+			'BB-GV-3T'     => array( 909, '303 € / t' ),
+			'BB-GV-4T'     => array( 1212, '303 € / t' ),
+			'BB-GV-5T'     => array( 1515, '303 € / t' ),
+			'BB-GV-6T'     => array( 1818, '303 € / t' ),
+			'BB-AF-1'      => array( 6, '6 € / boîte' ),
+			'BB-AF-2'      => array( 12, '6,00 € / boîte' ),
+			'BB-AF-3'      => array( 17, '5,67 € / boîte' ),
+			'BB-CH-1'      => array( 71, '71 € / unité' ),
+			'BB-RB-1'      => array( 55, '55 € / unité' ),
+			'BB-PB-1'      => array( 1032, null ),
+			'BB-PB-2'      => array( 1272, null ),
+			'BB-PG-1'      => array( 1512, null ),
+			'BB-PG-2'      => array( 1832, null ),
+			'BB-IC-1'      => array( 1192, null ),
+			'BB-IC-2'      => array( 1432, null ),
+			'BB-PS-1'      => array( 1160, null ),
+			'BB-PS-2'      => array( 1400, null ),
+			'BB-PM-1'      => array( 1752, null ),
+			'BB-PM-2'      => array( 2072, null ),
+			'BB-PU-1'      => array( 1912, null ),
+			'BB-PU-2'      => array( 2312, null ),
+			'BB-CB-1'      => array( 1720, null ),
+			'BB-CB-2'      => array( 2072, null ),
+		);
+
+		$ids_traites = array();
+		$parents     = array();
+		$maj_options = array();
+
+		foreach ( $tarifs as $sku => $info ) {
+			$id = wc_get_product_id_by_sku( $sku );
+			if ( ! $id ) {
+				continue;
+			}
+			$item = wc_get_product( $id );
+			if ( ! $item instanceof WC_Product ) {
+				continue;
+			}
+			$prix = (int) $info[0];
+			$per  = $info[1];
+
+			$item->set_regular_price( (string) $prix );
+			$item->set_sale_price( '' );
+			$item->set_price( (string) $prix );
+			if ( null !== $per ) {
+				$item->update_meta_data( '_bb_prix_unitaire', $per );
+			}
+			$item->save();
+
+			$ids_traites[ (int) $id ] = true;
+			$maj_options[ (int) $id ] = array( 'price' => $prix, 'per' => $per );
+			if ( $item->is_type( 'variation' ) && $item->get_parent_id() ) {
+				$parents[ (int) $item->get_parent_id() ] = true;
+			}
+		}
+
+		// Filet de sécurité : tout autre produit simple ou variation publiée non listé dans $tarifs.
+		$produits = wc_get_products(
+			array(
+				'status' => 'publish',
+				'limit'  => -1,
+				'type'   => array( 'simple', 'variable' ),
+			)
+		);
+		foreach ( $produits as $produit ) {
+			if ( ! $produit instanceof WC_Product ) {
+				continue;
+			}
+			if ( $produit->is_type( 'variable' ) ) {
+				$parent_id = (int) $produit->get_id();
+				$parents[ $parent_id ] = true;
+				foreach ( $produit->get_children() as $var_id ) {
+					$var_id = (int) $var_id;
+					if ( isset( $ids_traites[ $var_id ] ) ) {
+						continue;
+					}
+					$var = wc_get_product( $var_id );
+					if ( ! $var instanceof WC_Product || 'publish' !== $var->get_status() ) {
+						continue;
+					}
+					$reg = $var->get_regular_price();
+					if ( '' === $reg || ! is_numeric( $reg ) || (float) $reg <= 0 ) {
+						continue;
+					}
+					$nouveau = (int) round( (float) $reg * 0.8 );
+					$var->set_regular_price( (string) $nouveau );
+					$var->set_sale_price( '' );
+					$var->set_price( (string) $nouveau );
+					$var->save();
+					$ids_traites[ $var_id ] = true;
+					$maj_options[ $var_id ] = array( 'price' => $nouveau, 'per' => null );
+				}
+			} elseif ( ! isset( $ids_traites[ (int) $produit->get_id() ] ) ) {
+				$reg = $produit->get_regular_price();
+				if ( '' !== $reg && is_numeric( $reg ) && (float) $reg > 0 ) {
+					$nouveau = (int) round( (float) $reg * 0.8 );
+					$produit->set_regular_price( (string) $nouveau );
+					$produit->set_sale_price( '' );
+					$produit->set_price( (string) $nouveau );
+					$produit->save();
+					$ids_traites[ (int) $produit->get_id() ] = true;
+				}
+			}
+		}
+
+		// Mettre à jour les libellés texte embarqués dans les métas produit (comparatifs, points, vrac).
+		$remplacements_meta = array(
+			'379 €'    => '303 €',
+			'114,50 €' => '91,50 €',
+			'dès 219 €' => 'dès 175 €',
+			'dès 185 €' => 'dès 148 €',
+			'Dès 52 €' => 'Dès 42 €',
+			'Dès 55 €' => 'Dès 44 €',
+			'349 €'    => '279 €',
+			'359 €'    => '287 €',
+			'· 80 €'   => '· 64 €',
+			'· 30 €'   => '· 24 €',
+		);
+
+		$gv_id = wc_get_product_id_by_sku( 'BB-GV' );
+		if ( $gv_id ) {
+			$a_partir = get_post_meta( $gv_id, '_bb_a_partir', true );
+			if ( '' !== $a_partir ) {
+				update_post_meta( $gv_id, '_bb_a_partir', '303 € / t' );
+			}
+		}
+
+		foreach ( array_keys( $parents ) as $parent_id ) {
+			foreach ( array( '_bb_etiquettes', '_bb_points', '_bb_specs', '_bb_comparatif' ) as $cle_meta ) {
+				$meta_val = get_post_meta( $parent_id, $cle_meta, true );
+				if ( '' !== $meta_val && array() !== $meta_val ) {
+					$maj_val = bb_remplacer_chaines_meta( $meta_val, $remplacements_meta );
+					if ( $maj_val !== $meta_val ) {
+						update_post_meta( $parent_id, $cle_meta, $maj_val );
+					}
+				}
+			}
+
+			$options = get_post_meta( $parent_id, '_bb_options', true );
+			if ( is_array( $options ) ) {
+				$modifie = false;
+				foreach ( $options as $ai => $axe ) {
+					if ( empty( $axe['opts'] ) || ! is_array( $axe['opts'] ) ) {
+						continue;
+					}
+					foreach ( $axe['opts'] as $oi => $opt ) {
+						$oid = isset( $opt['id'] ) ? (int) $opt['id'] : 0;
+						if ( $oid && isset( $maj_options[ $oid ] ) ) {
+							$options[ $ai ]['opts'][ $oi ]['price'] = $maj_options[ $oid ]['price'];
+							if ( null !== $maj_options[ $oid ]['per'] ) {
+								$options[ $ai ]['opts'][ $oi ]['per'] = $maj_options[ $oid ]['per'];
+							}
+							$modifie = true;
+						}
+					}
+				}
+				if ( $modifie ) {
+					update_post_meta( $parent_id, '_bb_options', $options );
+				}
+			}
+
+			WC_Product_Variable::sync( $parent_id );
+		}
+
+		wc_delete_product_transients();
+		update_option( 'bb_prix_sync_ver', BB_PRIX_SYNC_VER, true );
+	} finally {
+		delete_transient( 'bb_prix_sync_lock' );
+	}
+}
+add_action( 'init', 'bb_catalogue_sync_prix_remise_20', 26 );

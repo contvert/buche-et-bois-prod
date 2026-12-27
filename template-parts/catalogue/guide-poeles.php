@@ -161,9 +161,9 @@ $bb_faq_poeles = array(
 				<p class="po-calc__explication" data-po-msg>Pour 85 m² avec isolation correcte (2,5 m sous plafond). Règle d’or : préférez une puissance ajustée utilisée à plein régime plutôt qu’un appareil trop gros bridé au ralenti.</p>
 				<span class="po-calc__sub">Modèles compatibles dans notre gamme :</span>
 				<ul class="po-calc__recos" data-po-recos>
-					<li><a href="<?php echo esc_url( bb_url_produit( 'ps' ) ); ?>"><span>Poêle scandinave acier 7–9 kW</span><strong>dès 1 450 €</strong></a></li>
-					<li><a href="<?php echo esc_url( bb_url_produit( 'pb' ) ); ?>"><span>Poêle à bois fonte 8–10 kW</span><strong>dès 1 290 €</strong></a></li>
-					<li><a href="<?php echo esc_url( bb_url_produit( 'pm' ) ); ?>"><span>Poêle pierre ollaire 8–10 kW</span><strong>dès 2 190 €</strong></a></li>
+					<li><a href="<?php echo esc_url( bb_url_produit( 'ps' ) ); ?>"><span>Poêle scandinave acier 7–9 kW</span><strong>dès 1 160 €</strong></a></li>
+					<li><a href="<?php echo esc_url( bb_url_produit( 'pb' ) ); ?>"><span>Poêle à bois fonte 8–10 kW</span><strong>dès 1 032 €</strong></a></li>
+					<li><a href="<?php echo esc_url( bb_url_produit( 'pm' ) ); ?>"><span>Poêle pierre ollaire 8–10 kW</span><strong>dès 1 752 €</strong></a></li>
 				</ul>
 			</div>
 		</div>
