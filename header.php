@@ -18,7 +18,8 @@ $bb_messages = bb_messages_barre();
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3XXJB8K"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659961221"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -41,6 +42,8 @@ $bb_messages = bb_messages_barre();
     }
   })();
   gtag('js', new Date());
+
+  gtag('config', 'AW-18659961221');
 </script>
 <?php wp_head(); ?>
 </head>
