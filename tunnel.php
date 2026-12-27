@@ -14,31 +14,41 @@ $bb_etape = bb_tunnel_etape();
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659961221"></script>
+<!-- Google Consent Mode v2 (avant gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'granted'
+  });
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
     wait_for_update: 500
   });
   (function(){
     var m = document.cookie.match(/(?:^|;\s*)bb_consent=([^;]+)/);
-    if (m && /(?:^|&)v=1(?:&|$)/.test(m[1]) && /(?:^|&)audience=1(?:&|$)/.test(m[1])) {
+    if (m && /(?:^|&)v=1(?:&|$)/.test(m[1])) {
+      var st = /(?:^|&)audience=1(?:&|$)/.test(m[1]) ? 'granted' : 'denied';
       gtag('consent', 'update', {
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-        analytics_storage: 'granted'
+        ad_storage: st,
+        ad_user_data: st,
+        ad_personalization: st,
+        analytics_storage: st
       });
     }
   })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659961221"></script>
+<script>
   gtag('js', new Date());
-
   gtag('config', 'AW-18659961221');
 </script>
 <?php wp_head(); ?>

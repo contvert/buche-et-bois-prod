@@ -22,17 +22,6 @@
     return Boolean(consentement?.audience);
   }
 
-  function majConsentMode(consentement = window.bbConsent) {
-    if (!consentement?.choisi) return;
-    const etat = consentement.audience ? 'granted' : 'denied';
-    window.gtag('consent', 'update', {
-      ad_storage: etat,
-      ad_user_data: etat,
-      ad_personalization: etat,
-      analytics_storage: etat,
-    });
-  }
-
   function injecterScript(src, attrs = {}) {
     if (document.querySelector(`script[data-bb-ana="${cfg.fournisseur}"]`)) return;
     const s = document.createElement('script');
@@ -164,13 +153,11 @@
   });
 
   window.addEventListener('bb:consentement', e => {
-    majConsentMode(e.detail || window.bbConsent);
     if (!charge && peutCharger(e.detail || window.bbConsent)) {
       demarrerFournisseur();
     }
   });
 
-  majConsentMode();
   demarrerFournisseur();
   pousserEtapesInitiales();
   observerFormulairesLeads();

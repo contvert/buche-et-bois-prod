@@ -20,11 +20,26 @@ function lireConsentement() {
 	return { necessaires: true, audience: false, choisi: false };
 }
 
+function majGoogleConsent(audience) {
+	window.dataLayer = window.dataLayer || [];
+	if (typeof window.gtag !== 'function') {
+		window.gtag = function gtag() { window.dataLayer.push(arguments); };
+	}
+	const etat = audience ? 'granted' : 'denied';
+	window.gtag('consent', 'update', {
+		ad_storage: etat,
+		ad_user_data: etat,
+		ad_personalization: etat,
+		analytics_storage: etat,
+	});
+}
+
 function ecrireConsentement(audience) {
 	const etat = { necessaires: true, audience: Boolean(audience), choisi: true };
 	const sec = window.location.protocol === 'https:' ? '; Secure' : '';
 	document.cookie = `${NOM_COOKIE}=v=1&audience=${etat.audience ? '1' : '0'}; Max-Age=${DUREE_S}; Path=/; SameSite=Lax${sec}`;
 	window.bbConsent = etat;
+	majGoogleConsent(etat.audience);
 	window.dispatchEvent(new CustomEvent('bb:consentement', { detail: etat }));
 	return etat;
 }
