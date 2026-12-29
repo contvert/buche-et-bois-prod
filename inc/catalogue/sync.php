@@ -771,3 +771,111 @@ function bb_catalogue_sync_prix_remise_20(): void {
 	}
 }
 add_action( 'init', 'bb_catalogue_sync_prix_remise_20', 26 );
+
+const BB_TEL_SYNC_VER = '2026-12-29-tel-0695568092-v1';
+
+/**
+ * Remplace l'ancien numéro de téléphone (+33644657706 / 06 44 65 77 06) par +33695568092 en base WordPress/WooCommerce.
+ * Idempotent : s'exécute une seule fois par version BB_TEL_SYNC_VER.
+ */
+function bb_catalogue_sync_telephone_v1(): void {
+	if ( BB_TEL_SYNC_VER === get_option( 'bb_tel_sync_ver', '' ) ) {
+		return;
+	}
+	if ( get_transient( 'bb_tel_sync_lock' ) ) {
+		return;
+	}
+	set_transient( 'bb_tel_sync_lock', 1, 60 );
+
+	try {
+		$remplacements = array(
+			'+33644657706'     => '+33695568092',
+			'+33 6 44 65 77 06' => '+33 6 95 56 80 92',
+			'06 44 65 77 06'   => '06 95 56 80 92',
+			'33644657706'      => '33695568092',
+		);
+
+		// 1. Métas _bb_faq des produits WooCommerce publiés (ex. BB-GP et BB-GC).
+		if ( function_exists( 'wc_get_products' ) ) {
+			$produits = wc_get_products(
+				array(
+					'status' => 'publish',
+					'limit'  => -1,
+					'type'   => array( 'simple', 'variable' ),
+				)
+			);
+			foreach ( $produits as $produit ) {
+				if ( ! $produit instanceof WC_Product ) {
+					continue;
+				}
+				$pid = (int) $produit->get_id();
+				$faq = get_post_meta( $pid, '_bb_faq', true );
+				if ( '' !== $faq && array() !== $faq ) {
+					$maj_faq = bb_remplacer_chaines_meta( $faq, $remplacements );
+					if ( $maj_faq !== $faq ) {
+						update_post_meta( $pid, '_bb_faq', $maj_faq );
+					}
+				}
+			}
+		}
+
+		// 2. Options d'e-mails WooCommerce.
+		$options_emails = array(
+			'woocommerce_customer_processing_order_settings',
+			'woocommerce_customer_completed_order_settings',
+			'woocommerce_customer_on_hold_order_settings',
+			'woocommerce_customer_invoice_settings',
+			'woocommerce_customer_refunded_order_settings',
+			'woocommerce_customer_new_account_settings',
+			'woocommerce_new_order_settings',
+			'woocommerce_cancelled_order_settings',
+			'woocommerce_failed_order_settings',
+		);
+		foreach ( $options_emails as $opt_nom ) {
+			$opt_val = get_option( $opt_nom );
+			if ( is_array( $opt_val ) ) {
+				$maj_opt = bb_remplacer_chaines_meta( $opt_val, $remplacements );
+				if ( $maj_opt !== $opt_val ) {
+					update_option( $opt_nom, $maj_opt );
+				}
+			}
+		}
+
+		// 3. Contenu des pages et articles publiés.
+		$contenus = get_posts(
+			array(
+				'post_type'        => array( 'page', 'post' ),
+				'post_status'      => 'publish',
+				'numberposts'      => -1,
+				'suppress_filters' => true,
+			)
+		);
+		foreach ( $contenus as $post_obj ) {
+			if ( ! $post_obj instanceof WP_Post ) {
+				continue;
+			}
+			$texte = (string) $post_obj->post_content;
+			if ( false !== strpos( $texte, '644657706' ) || false !== strpos( $texte, '06 44 65 77 06' ) ) {
+				$maj_texte = strtr( $texte, $remplacements );
+				if ( $maj_texte !== $texte ) {
+					wp_update_post(
+						wp_slash(
+							array(
+								'ID'           => (int) $post_obj->ID,
+								'post_content' => $maj_texte,
+							)
+						)
+					);
+				}
+			}
+		}
+
+		if ( function_exists( 'wc_delete_product_transients' ) ) {
+			wc_delete_product_transients();
+		}
+		update_option( 'bb_tel_sync_ver', BB_TEL_SYNC_VER, true );
+	} finally {
+		delete_transient( 'bb_tel_sync_lock' );
+	}
+}
+add_action( 'init', 'bb_catalogue_sync_telephone_v1', 27 );

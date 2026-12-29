@@ -443,7 +443,7 @@ add_action(
 	'wp_head',
 	static function () {
 		$accueil = home_url( '/' );
-		$tel     = bb_contact( 'telephone' ) ?: '+33 6 44 65 77 06';
+		$tel     = bb_contact( 'telephone' ) ?: '+33 6 95 56 80 92';
 		$mail    = bb_contact( 'email' ) ?: 'info@buche-et-bois.fr';
 		$photo   = bb_image_scene( 'og-buche-et-bois', 'jpg' ) ?: bb_asset( 'img/logo.png' );
 		$horaire = array(
