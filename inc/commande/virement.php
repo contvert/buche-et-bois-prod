@@ -19,6 +19,44 @@ const BB_VIREMENT_TYPES      = array(
 
 const BB_META_PREUVE_VIREMENT_LE   = '_bb_preuve_virement_le';
 const BB_META_PREUVE_VIREMENT_NOTE = '_bb_preuve_virement_note';
+const BB_VIREMENT_RIB_VER          = '2026-12-31-rib-sepa-v1';
+
+/**
+ * Synchronise le RIB SEPA (titulaire, IBAN, BIC) dans les options WooCommerce BACS.
+ * Idempotent : s'exécute une seule fois par version BB_VIREMENT_RIB_VER.
+ */
+function bb_virement_sync_rib_sepa_v1(): void {
+	if ( BB_VIREMENT_RIB_VER === get_option( 'bb_virement_rib_ver', '' ) ) {
+		return;
+	}
+
+	update_option(
+		'woocommerce_bacs_accounts',
+		array(
+			array(
+				'account_name'   => 'Buche et Bois',
+				'account_number' => '',
+				'bank_name'      => '',
+				'sort_code'      => '',
+				'iban'           => 'IE39PPSE99038004562826',
+				'bic'            => 'PPSEIE22XXX',
+			),
+		)
+	);
+
+	$bacs = get_option( 'woocommerce_bacs_settings', array() );
+	if ( ! is_array( $bacs ) ) {
+		$bacs = array();
+	}
+	$bacs['enabled'] = 'yes';
+	if ( empty( $bacs['title'] ) ) {
+		$bacs['title'] = 'Virement SEPA';
+	}
+	update_option( 'woocommerce_bacs_settings', $bacs );
+
+	update_option( 'bb_virement_rib_ver', BB_VIREMENT_RIB_VER, true );
+}
+add_action( 'init', 'bb_virement_sync_rib_sepa_v1', 25 );
 
 /**
  * La commande relève-t-elle du virement bancaire (BACS) ?
