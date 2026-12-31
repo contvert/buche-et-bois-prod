@@ -26,7 +26,7 @@ $bb_diapos = array();
 if ( $bb_noel ) {
 	$bb_diapos[] = array( 'noel', 'Livré avant Noël', 'offre de Noël' );
 }
-$bb_diapos[] = array( 'offerte', '3 palettes = livraison offerte', 'livraison offerte' );
+$bb_diapos[] = array( 'offerte', 'Livraison unique 20 € · 3 à 5 jours max', 'livraison unique 20 €' );
 $bb_diapos[] = array( 'quiz', 'Le bon bois en 3 questions', 'trouver son combustible' );
 $bb_total    = count( $bb_diapos );
 $bb_titre    = static fn( int $i ): string => 0 === $i ? 'h1' : 'h2';
@@ -99,21 +99,21 @@ $bb_btn_ico  = static fn( string $d ): string => '<svg aria-hidden="true" width=
 					<div aria-hidden="true" class="bb-pt bb-pt-grain-b bb-pt-drift"></div>
 					<div class="ac-diapo__in">
 						<div class="ac-diapo__texte">
-							<span class="ac-in bb-etiq" style="--d: 0s">Toute la saison</span>
+							<span class="ac-in bb-etiq" style="--d: 0s">Offre directe · Prix en baisse</span>
 							<<?php echo esc_html( $bb_h ); ?> class="ac-titre">
-								<span class="ac-ligne"><span class="ac-rise" style="animation-delay: .05s">3 palettes</span></span>
-								<span class="ac-ligne"><span class="ac-rise ac-contour-encre" style="animation-delay: .15s">= livraison</span></span>
-								<span class="ac-ligne"><span class="ac-rise" style="animation-delay: .25s">offerte.</span></span>
+								<span class="ac-ligne"><span class="ac-rise" style="animation-delay: .05s">Livraison 20 €</span></span>
+								<span class="ac-ligne"><span class="ac-rise ac-contour-encre" style="animation-delay: .15s">partout en</span></span>
+								<span class="ac-ligne"><span class="ac-rise" style="animation-delay: .25s">3 à 5 jours max.</span></span>
 							</<?php echo esc_html( $bb_h ); ?>>
-							<p class="ac-in ac-chapo" style="--d: .35s">Et une boîte d'allume-feux naturels en cadeau. En dessous, la livraison ne dépasse jamais 35 €.</p>
+							<p class="ac-in ac-chapo" style="--d: .35s">Tarif unique en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison et garantie Satisfait ou remboursé.</p>
 							<div class="ac-in ac-actions" style="--d: .45s">
-								<a href="<?php echo esc_url( bb_url( 'catalogue' ) ); ?>" class="bb-hb bb-gros-btn bb-gros-btn--encre">Composer ma commande →</a>
+								<a href="<?php echo esc_url( bb_url( 'catalogue' ) ); ?>" class="bb-hb bb-gros-btn bb-gros-btn--encre">Voir les prix →</a>
 							</div>
 						</div>
 						<div class="ac-diapo__visuel ac-diapo__visuel--palettes bb-m-hide" aria-hidden="true">
-							<?php foreach ( array( 1, 2, 3 ) as $bb_k => $bb_n ) : ?>
-								<div class="ac-anim ac-pal ac-pal--hero" style="animation-delay: <?php echo esc_attr( number_format( $bb_k * 0.7, 1 ) ); ?>s"><?php echo (int) $bb_n; ?><span>PALETTE</span></div>
-							<?php endforeach; ?>
+							<div class="ac-anim ac-pal ac-pal--hero">20 €<span>TARIF FIXE</span></div>
+							<div class="ac-anim ac-pal ac-pal--hero" style="animation-delay: 0.7s">3–5 J<span>DÉLAI MAX</span></div>
+							<div class="ac-anim ac-pal ac-pal--hero" style="animation-delay: 1.4s">3D<span>SÉCURISÉ</span></div>
 						</div>
 					</div>
 				</div>

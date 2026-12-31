@@ -21,7 +21,7 @@
 /* Étapes */
 .tu-etapes-nav { border-bottom: var(--bb-filet); background: var(--bb-papier); }
 .tu-etapes-nav__in { max-width: 1360px; margin: 0 auto; padding: 0 var(--bb-marge); position: relative; }
-.tu-etapes-nav__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tu-etapes-nav__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tu-etape { width: 100%; min-height: 64px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--bb-encre); text-decoration: none; cursor: default; }
 .tu-etape.est-faite:not([disabled]), a.tu-etape { cursor: pointer; }
 .tu-etape[disabled]:not(.est-faite):not([aria-current]) { opacity: .5; }
@@ -275,10 +275,20 @@ form.checkout.est-validation-en-cours .blockUI.blockOverlay { opacity: 0 !import
 .tu-merci .wc-bacs-bank-details-heading, .tu-merci .wc-bacs-bank-details-account-name { margin: 0 0 8px; font-family: var(--bb-font-display); text-transform: uppercase; font-size: 24px; }
 .tu-merci .wc-bacs-bank-details { list-style: none; margin: 0; }
 
-/* Boutons de paiement rapide Stripe (Apple Pay / Google Pay / Link) à l'étape Paiement */
+/* Boutons de paiement rapide Stripe (Apple Pay / Google Pay / Link) */
 .tu-express:empty { display: none; }
 .tu-express #wc-stripe-express-checkout-element { margin: 0 !important; }
 .tu-express #wc-stripe-express-checkout-button-separator { margin: 18px 0 !important; font-family: var(--bb-font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--bb-encre); text-transform: uppercase; }
+
+/* Bandeau réassurance & moyens de paiement (panier + commande) */
+.tu-reassurance { border: var(--bb-filet); background: var(--bb-papier); padding: 14px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px 16px; font-size: 13px; font-weight: 600; }
+.tu-reassurance a { color: var(--bb-encre); font-weight: 800; }
+.tu-recap__garanties { list-style: none; margin: 0; padding: 14px 20px; border-top: var(--bb-filet); background: var(--bb-papier); display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.tu-recap__garanties a { color: var(--bb-encre); font-weight: 800; }
+.tu-paiement-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tu-moyens-badges { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.tu-moyens-badges li { border: var(--bb-filet); background: var(--bb-papier); padding: 4px 8px; font-family: var(--bb-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.tu-compte .create-account[hidden] { display: none; }
 
 /* Pied minimal */
 .tu-pied { border-top: var(--bb-filet); padding: 20px var(--bb-marge); font-size: 13px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center; }

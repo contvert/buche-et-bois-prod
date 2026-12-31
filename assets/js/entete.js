@@ -265,10 +265,6 @@ function majPanier({ panier, ajout }) {
   }
   const sousTotal = montant(panier.totals?.total_items, minor) + montant(panier.totals?.total_items_tax, minor);
   $$('[data-bb-total]').forEach(el => { el.textContent = eur(sousTotal); });
-  const reste = 3 - pal;
-  $$('[data-bb-pal-msg]').forEach(el => { el.textContent = pal >= 3 ? 'Livraison offerte + allume-feux offerts' : 'Encore ' + reste + ' palette' + (reste > 1 ? 's' : '') + ' pour la livraison offerte'; });
-  $$('[data-bb-pal-n]').forEach(el => { el.textContent = Math.min(pal, 3); });
-  $$('[data-bb-pal-jauge]').forEach(el => { el.style.width = Math.min(100, Math.round(pal / 3 * 100)) + '%'; });
 
   // Ajout : bandeau vert, bûche qui tombe, compteur qui rebondit, ouverture du panneau
   if (ajout) {

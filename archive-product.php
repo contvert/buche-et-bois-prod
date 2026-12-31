@@ -56,7 +56,7 @@ get_header();
 				<?php elseif ( $bb_que_poeles ) : ?>
 					Poêles à bois fonte, scandinaves acier, pierre ollaire, suspendus, granulés étanches, inserts et cuisinières — livrés sur palette en France &amp; Belgique. Vente appareil seul (nous ne réalisons pas l’installation).
 				<?php else : ?>
-					Prix TTC, formats visibles, ajout direct au panier. Livraison calculée selon votre code postal, offerte dès 3 palettes.
+					Prix TTC, formats visibles, ajout direct au panier. Livraison unique 20 € partout, livrée en 3 à 5 jours max.
 				<?php endif; ?>
 			</p>
 		</div>

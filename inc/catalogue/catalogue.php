@@ -33,10 +33,11 @@ function bb_carte( WC_Product $produit ): array {
 		$v = wc_get_product( (int) $f['id'] );
 		if ( $v && $v->is_purchasable() && '' !== $v->get_price() ) {
 			$formats[] = array(
-				'id'      => $v->get_id(),
-				'libelle' => (string) $f['libelle'],
-				'prix'    => (float) wc_get_price_including_tax( $v ),
-				'palette' => bb_est_palette( $v ),
+				'id'         => $v->get_id(),
+				'libelle'    => (string) $f['libelle'],
+				'prix'       => (float) wc_get_price_including_tax( $v ),
+				'prix_barre' => bb_prix_barre( $v ),
+				'palette'    => bb_est_palette( $v ),
 			);
 		}
 	}

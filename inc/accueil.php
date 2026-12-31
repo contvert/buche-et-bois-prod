@@ -39,14 +39,14 @@ function bb_accueil_etoiles(): array {
  * @return array<int, array{0:string,1:string}>
  */
 function bb_accueil_bandeau(): array {
-	$vrac2 = bb_prix_sku( 'BB-GV-2T' );
+	$vrac1 = bb_prix_sku( 'BB-GV-1T' );
 	$liste = array(
 		array( 'Extra sec 30 cm · 2 m³', bb_prix_sku( 'BB-BES-30-20' ) ),
 		array( 'Sec 33 cm · 1,7 m³', bb_prix_sku( 'BB-BS-33-17' ) ),
 		array( 'Granulés Premium · palette', bb_prix_sku( 'BB-GP-5' ) ),
-		array( 'Bûches de nuit · 10 paquets', bb_prix_sku( 'BB-BN-1' ) ),
-		array( 'Allume-feux · la boîte', bb_prix_sku( 'BB-AF-1' ) ),
-		array( 'Granulés en vrac · la tonne', null !== $vrac2 ? $vrac2 / 2 : null ),
+		array( 'Granulés Confort · palette', bb_prix_sku( 'BB-GC-5' ) ),
+		array( 'Granulés en vrac · 1 tonne', $vrac1 ),
+		array( 'Livraison unique France & Belgique', 20.0 ),
 	);
 	$sortie = array();
 	foreach ( $liste as list( $libelle, $prix ) ) {
@@ -158,16 +158,16 @@ function bb_accueil_quiz(): array {
 		);
 	};
 	$recs = array(
-		'gp_palette'   => $r( 'gp', 'Granulés Premium', 'BB-GP-5', 'palette 66 sacs', 'bb-tx-granule', 'Pour un poêle à granulés en chauffage principal, la palette complète vous couvre et compte pour l\'offre livraison offerte.', 'Moins de place ? Granulés Premium en 10 sacs, 44 €.' ),
-		'gc_sacs'      => $r( 'gc', 'Granulés Confort', 'BB-GC-1', '10 sacs', 'bb-tx-granule', 'Des sacs faciles à ranger, à recommander au fil de la saison.', 'Usage intensif ? La palette de 70 sacs Confort est à 279 €.' ),
+		'gp_palette'   => $r( 'gp', 'Granulés Premium', 'BB-GP-5', 'palette 66 sacs', 'bb-tx-granule', 'Pour un poêle à granulés en chauffage principal, la palette complète offre le meilleur prix au sac (3,79 € / sac).', 'Moins de place ? Granulés Premium en 10 sacs, 47 €.' ),
+		'gc_sacs'      => $r( 'gc', 'Granulés Confort', 'BB-GC-1', '10 sacs', 'bb-tx-granule', 'Des sacs faciles à ranger, à recommander au fil de la saison.', 'Usage intensif ? La palette de 70 sacs Confort est à 250 €.' ),
 		'bc_palette'   => $r( 'bc', 'Bûches Confort', 'BB-BC-4', 'palette 96 packs', 'bb-tx-compresse', 'Compactes et propres, les bûches compressées se stockent en intérieur et chauffent jour et nuit.', 'Pour tenir la nuit : Bûches de nuit, 24 € les 10 paquets.' ),
 		'bc_24'        => $r( 'bc', 'Bûches Confort', 'BB-BC-2', '24 packs', 'bb-tx-compresse', 'Un format compact pour des flambées régulières sans encombrer.', 'Pour une flamme vive : Bûches de jour premium, 64 €.' ),
-		'bs_50'        => $r( 'bs', 'Bois sec', 'BB-BS-50-20', '50 cm · 2 m³', 'bb-tx-bois', 'Les grandes bûches de 50 cm conviennent aux foyers ouverts, au meilleur prix au m³.', 'Allumage plus facile : Bois extra sec 50 cm · 2 m³, 207 €.' ),
+		'bs_50'        => $r( 'bs', 'Bois sec', 'BB-BS-50-20', '50 cm · 2 m³', 'bb-tx-bois', 'Les grandes bûches de 50 cm conviennent aux foyers ouverts, au meilleur prix au m³.', 'Allumage plus facile : Bois extra sec 50 cm · 2 m³, 148 €.' ),
 		'bs_ballot'    => $r( 'bs', 'Bois sec', 'BB-BS-33-17', '33 cm · ballot 1,7 m³', 'bb-tx-bois', 'Un ballot pour profiter de flambées sans surstocker.', 'Pensez aux allume-feux naturels : 6 € la boîte.' ),
 		'bes_40_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-40-20', '40 cm · 2 m³', 'bb-tx-bois', 'Un foyer fermé tire le meilleur d\'un bois à moins de 15 % d\'humidité : rendement maximal, vitre propre.', 'Vérifiez la profondeur de votre foyer : 30 cm existe aussi.' ),
 		'bes_40_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-40-13', '40 cm · 1,3 m³', 'bb-tx-bois', 'Un foyer fermé tire le meilleur d\'un bois à moins de 15 % d\'humidité : rendement maximal, vitre propre.', 'Vérifiez la profondeur de votre foyer : 30 cm existe aussi.' ),
-		'bes_30_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-20', '30 cm · 2 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 239 €.' ),
-		'bes_30_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-13', '30 cm · 1,3 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 239 €.' ),
+		'bes_30_20'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-20', '30 cm · 2 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 178 €.' ),
+		'bes_30_13'    => $r( 'bes', 'Bois extra sec', 'BB-BES-30-13', '30 cm · 1,3 m³', 'bb-tx-bois', 'Le format le plus courant pour les poêles : allumage instantané et chaleur maximale.', 'Petit poêle ? Le 25 cm existe en 2 m³ à 178 €.' ),
 	);
 	return array(
 		'questions' => array_map(
@@ -185,20 +185,19 @@ function bb_accueil_quiz(): array {
  * Grille des zones de l'accueil : libellés de la maquette, tarifs lus dans data/livraison.json.
  */
 function bb_accueil_zones(): array {
-	$libelles = array(
-		1 => array( 'Zone 1', 'Moins de 20 km', 'sous 48 h' ),
-		2 => array( 'Zone 2', 'De 20 à 35 km', '48 à 72 h' ),
-		3 => array( 'Zone 3', 'Départements voisins', '3 à 7 jours' ),
-		4 => array( 'Zone 4', 'Partout ailleurs', '7 à 15 jours' ),
-	);
-	$zones = array();
-	foreach ( $libelles as $num => list( $n, $nom, $delai ) ) {
-		$z = bb_livraison()->zone( $num );
-		if ( $z ) {
-			$zones[ $num ] = array( 'n' => $n, 'name' => $nom, 'delay' => $delai, 'p1' => $z['p1'], 'p2' => $z['p2'] );
-		}
+	$z = bb_livraison()->zone( 1 );
+	if ( ! $z ) {
+		return array();
 	}
-	return $zones;
+	return array(
+		1 => array(
+			'n'     => 'Tarif unique',
+			'name'  => 'France métropolitaine (hors Corse) & Belgique',
+			'delay' => $z['delai'],
+			'p1'    => $z['p1'],
+			'p2'    => $z['p2'],
+		),
+	);
 }
 
 /* Feuilles de style et module propres à l'accueil. */

@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="ft-bas">
 			<?php // Pas de logos Visa / Mastercard / CB tant que les fichiers officiels ne sont pas fournis : libellés texte. ?>
 			<ul class="ft-paiement" aria-label="Moyens de paiement acceptés">
-				<?php foreach ( array( 'Visa', 'Mastercard', 'CB', 'Virement SEPA' ) as $bb_moyen ) : ?>
+				<?php foreach ( array( 'Visa', 'Mastercard', 'CB 3D Secure', 'Apple Pay', 'Google Pay', 'PayPal', '3x / 4x sans frais', 'Virement SEPA' ) as $bb_moyen ) : ?>
 					<li><?php echo esc_html( $bb_moyen ); ?></li>
 				<?php endforeach; ?>
 			</ul>

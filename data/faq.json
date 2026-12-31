@@ -2,7 +2,12 @@
   {
     "theme": "Livraison",
     "question": "Quels sont les délais de livraison ?",
-    "reponse": "Bois de chauffage et bûches compressées : 5 à 10 jours ouvrés. Granulés en sacs : 7 à 12 jours ouvrés. Vrac : environ 3 à 4 semaines. Vous êtes contacté 48 h avant pour fixer un créneau."
+    "reponse": "Délai garanti : livré en 3 à 5 jours maximum pour toutes vos commandes (bois, bûches compressées, granulés en sacs ou en vrac), avec prise de RDV téléphonique avant livraison."
+  },
+  {
+    "theme": "Livraison",
+    "question": "Combien coûte la livraison ?",
+    "reponse": "Tarif unique de 20 € TTC partout en France métropolitaine (hors Corse) et en Belgique (tarif fixe, sans livraison gratuite)."
   },
   {
     "theme": "Livraison",
@@ -12,12 +17,12 @@
   {
     "theme": "Livraison",
     "question": "Quelles conditions d'accès pour le camion ?",
-    "reponse": "Un accès dégagé, stable et plat, d'une largeur minimale de 3 m et hauteur libre de 3,80 m. Accès difficile : livraison confort au chariot élévateur."
+    "reponse": "Un accès dégagé, stable et plat, d'une largeur minimale de 3 m et hauteur libre de 3,80 m. Accès difficile : livraison confort au chariot élévateur (+20 €)."
   },
   {
     "theme": "Commande & paiement",
     "question": "Quels moyens de paiement acceptez-vous ?",
-    "reponse": "Carte bancaire (Visa, Mastercard, Maestro, American Express, 3D Secure) et virement SEPA."
+    "reponse": "Carte bancaire 3D Secure (Stripe : Visa, Mastercard, Amex), Apple Pay, Google Pay, PayPal, paiement en 3x / 4x sans frais (selon disponibilité) et virement SEPA."
   },
   {
     "theme": "Commande & paiement",
@@ -52,12 +57,12 @@
   {
     "theme": "Garantie & SAV",
     "question": "Que faire si ma palette est abîmée ?",
-    "reponse": "Photos immédiates, réserves sur le bon de livraison avant de signer, puis SAV sous 48 h."
+    "reponse": "Photos immédiates, réserves sur le bon de livraison avant de signer, puis contact SAV : garantie Satisfait ou remboursé."
   },
   {
     "theme": "Garantie & SAV",
-    "question": "Combien de temps dure la garantie ?",
-    "reponse": "Conformité à la livraison : 48 heures après réception. Réponse sous 48 h ouvrées."
+    "question": "Quelle garantie proposez-vous ?",
+    "reponse": "Garantie Satisfait ou remboursé. Réponse de notre équipe sous 48 h ouvrées."
   },
   {
     "theme": "Retours",
@@ -67,6 +72,6 @@
   {
     "theme": "Retours",
     "question": "Comment suis-je remboursé ?",
-    "reponse": "Échange, avoir ou remboursement partiel. Remboursement sous 7 à 10 jours ouvrés sur le moyen de paiement d'origine."
+    "reponse": "Échange, avoir ou remboursement sous 7 à 10 jours ouvrés sur le moyen de paiement d'origine."
   }
 ]

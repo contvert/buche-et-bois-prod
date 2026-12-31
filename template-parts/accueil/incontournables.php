@@ -34,11 +34,13 @@ defined( 'ABSPATH' ) || exit;
 						<div class="ac-carte__specs"><?php foreach ( $bb_p['specs'] as $bb_s ) : ?><span class="bb-spec"><?php echo esc_html( $bb_s ); ?></span><?php endforeach; ?></div>
 						<div role="radiogroup" aria-label="<?php echo esc_attr( 'Format de ' . $bb_p['name'] ); ?>" class="ac-carte__fmts">
 							<?php foreach ( $bb_p['fmts'] as $bb_i => $bb_f ) : ?>
-								<button type="button" role="radio" class="bb-pill" aria-checked="<?php echo 0 === $bb_i ? 'true' : 'false'; ?>" tabindex="<?php echo 0 === $bb_i ? '0' : '-1'; ?>" data-id="<?php echo (int) $bb_f['id']; ?>" data-prix="<?php echo esc_attr( bb_eur( (float) $bb_f['prix'] ) ); ?>" data-libelle="<?php echo esc_attr( $bb_f['libelle'] ); ?>"><?php echo esc_html( $bb_f['libelle'] ); ?></button>
+								<?php $bb_fb = ! empty( $bb_f['prix_barre'] ) && (float) $bb_f['prix_barre'] > (float) $bb_f['prix'] ? bb_eur( (float) $bb_f['prix_barre'] ) : ''; ?>
+								<button type="button" role="radio" class="bb-pill" aria-checked="<?php echo 0 === $bb_i ? 'true' : 'false'; ?>" tabindex="<?php echo 0 === $bb_i ? '0' : '-1'; ?>" data-id="<?php echo (int) $bb_f['id']; ?>" data-prix="<?php echo esc_attr( bb_eur( (float) $bb_f['prix'] ) ); ?>" data-prix-barre="<?php echo esc_attr( $bb_fb ); ?>" data-libelle="<?php echo esc_attr( $bb_f['libelle'] ); ?>"><?php echo esc_html( $bb_f['libelle'] ); ?></button>
 							<?php endforeach; ?>
 						</div>
 						<div class="ac-carte__achat">
-							<div><span class="ac-carte__prix" data-bb-prix><?php echo esc_html( bb_eur( (float) $bb_f0['prix'] ) ); ?></span><span class="ac-carte__fmt">TTC · <span data-bb-fmt><?php echo esc_html( $bb_f0['libelle'] ); ?></span></span></div>
+							<?php $bb_f0b = ! empty( $bb_f0['prix_barre'] ) && (float) $bb_f0['prix_barre'] > (float) $bb_f0['prix'] ? bb_eur( (float) $bb_f0['prix_barre'] ) : ''; ?>
+							<div><div class="ac-carte__prix-wrap"><del class="ac-carte__prix-barre" data-bb-prix-barre<?php echo '' !== $bb_f0b ? '' : ' hidden'; ?>><?php echo esc_html( $bb_f0b ); ?></del><span class="ac-carte__prix" data-bb-prix><?php echo esc_html( bb_eur( (float) $bb_f0['prix'] ) ); ?></span></div><span class="ac-carte__fmt">TTC · <span data-bb-fmt><?php echo esc_html( $bb_f0['libelle'] ); ?></span></span></div>
 							<button type="button" class="bb-hb bb-gros-btn bb-gros-btn--58 bb-gros-btn--rouge" data-bb-ajout data-nom="<?php echo esc_attr( $bb_p['name'] ); ?>">Ajouter au panier</button>
 						</div>
 					</div>
@@ -52,14 +54,14 @@ defined( 'ABSPATH' ) || exit;
 	<div aria-hidden="true" class="bb-pt bb-pt-hatch-c"></div>
 	<div class="bb-sec__in ac-offre__in">
 		<div class="bb-rv ac-offre__texte">
-			<?php if ( function_exists( 'bb_marque' ) ) { echo bb_marque( 'offerte', array( 'libelle' => 'Offre 3 palettes', 'classe' => 'ac-offre__marque' ) ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<p class="ac-offre__titre">3 palettes =<br>livraison offerte<br><span class="ac-contour-encre">+ allume-feux offerts</span></p>
-			<p class="ac-offre__sous">Les sacs et colis ajoutés à une palette voyagent sans frais. Sinon, la livraison ne dépasse jamais 35 €.</p>
+			<span class="bb-etiq ac-offre__marque">Tarif unique France &amp; Belgique</span>
+			<p class="ac-offre__titre">Livraison 20 €<br>partout en<br><span class="ac-contour-encre">3 à 5 jours max</span></p>
+			<p class="ac-offre__sous">Tarif fixe sans surprise en France métropolitaine (hors Corse) et Belgique · Prise de RDV téléphonique avant livraison · Garantie Satisfait ou remboursé.</p>
 		</div>
 		<div class="bb-rv ac-offre__pals" aria-hidden="true">
-			<?php foreach ( array( 1, 2, 3 ) as $bb_k => $bb_n ) : ?>
-				<div class="ac-anim ac-pal ac-pal--offre" style="animation-delay: <?php echo esc_attr( number_format( $bb_k * 0.7, 1 ) ); ?>s"><?php echo (int) $bb_n; ?><span>PALETTE</span></div>
-			<?php endforeach; ?>
+			<div class="ac-anim ac-pal ac-pal--offre">20 €<span>PARTOUT</span></div>
+			<div class="ac-anim ac-pal ac-pal--offre" style="animation-delay: 0.7s">3–5 J<span>DÉLAI MAX</span></div>
+			<div class="ac-anim ac-pal ac-pal--offre" style="animation-delay: 1.4s">100 %<span>GARANTI</span></div>
 		</div>
 	</div>
 </section>

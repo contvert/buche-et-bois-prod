@@ -35,19 +35,21 @@
           "opts": [
             {
               "label": "1,3 m³",
-              "price": 167,
+              "price": 128,
+              "regular_price": 209,
               "note": "Appoint, petit stockage",
               "pal": true,
               "unit": "la palette",
-              "per": "128 € / m³"
+              "per": "98 € / m³"
             },
             {
               "label": "2 m³",
-              "price": 239,
-              "note": "Le plus avantageux : −7 % au m³",
+              "price": 178,
+              "regular_price": 299,
+              "note": "Le plus avantageux : −10 % au m³",
               "pal": true,
               "unit": "la palette",
-              "per": "120 € / m³"
+              "per": "89 € / m³"
             }
           ]
         },
@@ -58,19 +60,21 @@
           "opts": [
             {
               "label": "1,3 m³",
-              "price": 159,
+              "price": 118,
+              "regular_price": 199,
               "note": "Appoint, petit stockage",
               "pal": true,
               "unit": "la palette",
-              "per": "122 € / m³"
+              "per": "91 € / m³"
             },
             {
               "label": "2 m³",
-              "price": 228,
+              "price": 168,
+              "regular_price": 285,
               "note": "Le plus avantageux : −7 % au m³",
               "pal": true,
               "unit": "la palette",
-              "per": "114 € / m³"
+              "per": "84 € / m³"
             }
           ]
         },
@@ -81,19 +85,21 @@
           "opts": [
             {
               "label": "1,3 m³",
-              "price": 151,
+              "price": 114,
+              "regular_price": 189,
               "note": "Appoint, petit stockage",
               "pal": true,
               "unit": "la palette",
-              "per": "116 € / m³"
+              "per": "88 € / m³"
             },
             {
               "label": "2 m³",
-              "price": 215,
-              "note": "Le plus avantageux : −7 % au m³",
+              "price": 158,
+              "regular_price": 269,
+              "note": "Le plus avantageux : −10 % au m³",
               "pal": true,
               "unit": "la palette",
-              "per": "108 € / m³"
+              "per": "79 € / m³"
             }
           ]
         },
@@ -104,19 +110,21 @@
           "opts": [
             {
               "label": "1,3 m³",
-              "price": 148,
+              "price": 108,
+              "regular_price": 185,
               "note": "Appoint, petit stockage",
               "pal": true,
               "unit": "la palette",
-              "per": "114 € / m³"
+              "per": "83 € / m³"
             },
             {
               "label": "2 m³",
-              "price": 207,
-              "note": "Le plus avantageux : −9 % au m³",
+              "price": 148,
+              "regular_price": 259,
+              "note": "Le plus avantageux : −11 % au m³",
               "pal": true,
               "unit": "la palette",
-              "per": "104 € / m³"
+              "per": "74 € / m³"
             }
           ]
         }
@@ -185,27 +193,27 @@
         "rows": [
           [
             "25 cm",
-            "167 €",
-            "239 €",
-            "−7 %"
+            "128 €",
+            "178 €",
+            "−10 %"
           ],
           [
             "30 cm",
-            "159 €",
-            "228 €",
+            "118 €",
+            "168 €",
             "−7 %"
           ],
           [
             "40 cm",
-            "151 €",
-            "215 €",
-            "−7 %"
+            "114 €",
+            "158 €",
+            "−10 %"
           ],
           [
             "50 cm",
+            "108 €",
             "148 €",
-            "207 €",
-            "−9 %"
+            "−11 %"
           ]
         ]
       },
@@ -224,18 +232,18 @@
           "id": "bs",
           "k": "Bois sec",
           "v": "< 23 %",
-          "d": "Tous foyers · dès 175 €"
+          "d": "Tous foyers · dès 98 €"
         },
         {
           "id": "bes",
           "k": "Bois extra sec",
           "v": "< 15 %",
-          "d": "Rendement maximal · dès 148 €"
+          "d": "Rendement maximal · dès 108 €"
         }
       ],
       "liv": {
-        "t": "De 15 à 35 €, offerte dès 3 palettes",
-        "d": "Délai selon votre zone, de 48 h à 15 jours. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -260,7 +268,7 @@
         "bn",
         "bc"
       ],
-      "from": "dès 148 €"
+      "from": "dès 108 €"
     },
     "bs": {
       "id": "bs",
@@ -296,11 +304,12 @@
           "opts": [
             {
               "label": "Palette 2 m³",
-              "price": 220,
+              "price": 138,
+              "regular_price": 275,
               "note": "Livré sur palette filmée",
               "pal": true,
               "unit": "la palette",
-              "per": "110 € / m³"
+              "per": "69 € / m³"
             }
           ]
         },
@@ -311,19 +320,21 @@
           "opts": [
             {
               "label": "Ballot 1,7 m³",
-              "price": 175,
+              "price": 98,
+              "regular_price": 219,
               "note": "Le plus petit budget",
               "pal": true,
               "unit": "le ballot",
-              "per": "103 € / m³"
+              "per": "57,65 € / m³"
             },
             {
               "label": "Palette 2 m³",
-              "price": 204,
+              "price": 128,
+              "regular_price": 255,
               "note": "Livré sur palette filmée",
               "pal": true,
               "unit": "la palette",
-              "per": "102 € / m³"
+              "per": "64 € / m³"
             }
           ]
         },
@@ -334,11 +345,12 @@
           "opts": [
             {
               "label": "Palette 2 m³",
-              "price": 191,
+              "price": 118,
+              "regular_price": 239,
               "note": "Livré sur palette filmée",
               "pal": true,
               "unit": "la palette",
-              "per": "95,50 € / m³"
+              "per": "59 € / m³"
             }
           ]
         },
@@ -349,11 +361,12 @@
           "opts": [
             {
               "label": "Palette 2 m³",
-              "price": 183,
+              "price": 108,
+              "regular_price": 229,
               "note": "Le meilleur prix au m³",
               "pal": true,
               "unit": "la palette",
-              "per": "91,50 € / m³"
+              "per": "54 € / m³"
             }
           ]
         }
@@ -371,7 +384,7 @@
         ],
         [
           "Petit prix au m³",
-          "Dès 91,50 € le m³ en 50 cm, le plus économique de la gamme."
+          "Dès 54 € le m³ en 50 cm, le plus économique de la gamme."
         ],
         [
           "Ballot pratique",
@@ -419,32 +432,32 @@
           [
             "25 cm",
             "Palette 2 m³",
-            "220 €",
-            "110 €"
+            "138 €",
+            "69 €"
           ],
           [
             "33 cm",
             "Ballot 1,7 m³",
-            "175 €",
-            "103 €"
+            "98 €",
+            "57,65 €"
           ],
           [
             "33 cm",
             "Palette 2 m³",
-            "204 €",
-            "102 €"
+            "128 €",
+            "64 €"
           ],
           [
             "40 cm",
             "Palette 2 m³",
-            "191 €",
-            "95,50 €"
+            "118 €",
+            "59 €"
           ],
           [
             "50 cm",
             "Palette 2 m³",
-            "183 €",
-            "91,50 €"
+            "108 €",
+            "54 €"
           ]
         ]
       },
@@ -460,18 +473,18 @@
           "id": "bs",
           "k": "Bois sec",
           "v": "< 23 %",
-          "d": "Tous foyers · dès 175 €"
+          "d": "Tous foyers · dès 98 €"
         },
         {
           "id": "bes",
           "k": "Bois extra sec",
           "v": "< 15 %",
-          "d": "Rendement maximal · dès 148 €"
+          "d": "Rendement maximal · dès 108 €"
         }
       ],
       "liv": {
-        "t": "De 15 à 35 €, offerte dès 3 palettes",
-        "d": "Délai selon votre zone, de 48 h à 15 jours. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -492,7 +505,7 @@
         "bes",
         "bn"
       ],
-      "from": "dès 175 €"
+      "from": "dès 98 €"
     },
     "bc": {
       "id": "bc",
@@ -536,27 +549,27 @@
             },
             {
               "label": "24 packs",
-              "price": 76,
+              "price": 79,
               "note": "Livré en colis",
               "pal": false,
               "unit": "le lot",
-              "per": "3,17 € / pack"
+              "per": "3,29 € / pack"
             },
             {
               "label": "48 packs",
-              "price": 148,
+              "price": 155,
               "note": "Livré en colis",
               "pal": false,
               "unit": "le lot",
-              "per": "3,08 € / pack"
+              "per": "3,23 € / pack"
             },
             {
               "label": "Palette 96 packs",
-              "price": 287,
-              "note": "Compte pour la livraison offerte",
+              "price": 329,
+              "note": "Palette complète · livraison unique 20 €",
               "pal": true,
               "unit": "le lot",
-              "per": "2,99 € / pack"
+              "per": "3,43 € / pack"
             }
           ]
         }
@@ -627,20 +640,20 @@
           ],
           [
             "24 packs",
-            "76 €",
-            "3,17 € / pack",
+            "79 €",
+            "3,29 € / pack",
             "Colis"
           ],
           [
             "48 packs",
-            "148 €",
-            "3,08 € / pack",
+            "155 €",
+            "3,23 € / pack",
             "Colis"
           ],
           [
             "Palette 96 packs",
-            "287 €",
-            "2,99 € / pack",
+            "329 €",
+            "3,43 € / pack",
             "Palette"
           ]
         ]
@@ -656,18 +669,18 @@
           "id": "bj",
           "k": "Bûches de jour",
           "v": "Flamme vive",
-          "d": "Monter vite en température · 64 €"
+          "d": "Monter vite en température · 65 €"
         },
         {
           "id": "bn",
           "k": "Bûches de nuit",
           "v": "Braise longue",
-          "d": "Garder la chaleur la nuit · 24 €"
+          "d": "Garder la chaleur la nuit · 25 €"
         }
       ],
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -677,10 +690,6 @@
         [
           "Puis-je les mélanger avec du bois ?",
           "Oui, elles se combinent très bien avec des bûches classiques."
-        ],
-        [
-          "La palette compte-t-elle pour la livraison offerte ?",
-          "Oui : la palette de 96 packs compte comme une palette dans l'offre « 3 palettes = livraison offerte »."
         ]
       ],
       "xs": [
@@ -724,11 +733,11 @@
           "opts": [
             {
               "label": "10 paquets",
-              "price": 24,
+              "price": 25,
               "note": "Livré en colis",
               "pal": false,
               "unit": "le lot",
-              "per": "2,40 € / paquet"
+              "per": "2,50 € / paquet"
             }
           ]
         }
@@ -781,8 +790,8 @@
         "rows": [
           [
             "10 paquets",
-            "24 €",
-            "2,40 € / paquet",
+            "25 €",
+            "2,50 € / paquet",
             "Colis"
           ]
         ]
@@ -795,18 +804,18 @@
           "id": "bj",
           "k": "Bûches de jour",
           "v": "Flamme vive",
-          "d": "Monter vite en température · 64 €"
+          "d": "Monter vite en température · 65 €"
         },
         {
           "id": "bn",
           "k": "Bûches de nuit",
           "v": "Braise longue",
-          "d": "Garder la chaleur la nuit · 24 €"
+          "d": "Garder la chaleur la nuit · 25 €"
         }
       ],
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -823,7 +832,7 @@
         "bj",
         "af"
       ],
-      "from": "dès 24 €"
+      "from": "dès 25 €"
     },
     "bj": {
       "id": "bj",
@@ -859,11 +868,11 @@
           "opts": [
             {
               "label": "10 cartons",
-              "price": 64,
+              "price": 65,
               "note": "Livré en colis",
               "pal": false,
               "unit": "le lot",
-              "per": "6,40 € / carton"
+              "per": "6,50 € / carton"
             }
           ]
         }
@@ -916,8 +925,8 @@
         "rows": [
           [
             "10 cartons",
-            "64 €",
-            "6,40 € / carton",
+            "65 €",
+            "6,50 € / carton",
             "Colis"
           ]
         ]
@@ -930,18 +939,18 @@
           "id": "bj",
           "k": "Bûches de jour",
           "v": "Flamme vive",
-          "d": "Monter vite en température · 64 €"
+          "d": "Monter vite en température · 65 €"
         },
         {
           "id": "bn",
           "k": "Bûches de nuit",
           "v": "Braise longue",
-          "d": "Garder la chaleur la nuit · 24 €"
+          "d": "Garder la chaleur la nuit · 25 €"
         }
       ],
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -958,7 +967,7 @@
         "af",
         "bc"
       ],
-      "from": "dès 64 €"
+      "from": "dès 65 €"
     },
     "gp": {
       "id": "gp",
@@ -994,43 +1003,48 @@
           "opts": [
             {
               "label": "10 sacs",
-              "price": 44,
-              "note": "Livré en colis",
+              "price": 47,
+              "regular_price": 55,
+              "note": "150 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,40 € / sac"
+              "per": "4,70 € / sac"
             },
             {
               "label": "20 sacs",
-              "price": 87,
-              "note": "Livré en colis",
+              "price": 93,
+              "regular_price": 109,
+              "note": "300 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,35 € / sac"
+              "per": "4,65 € / sac"
             },
             {
               "label": "30 sacs",
-              "price": 130,
-              "note": "Livré en colis",
+              "price": 138,
+              "regular_price": 162,
+              "note": "450 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,33 € / sac"
+              "per": "4,60 € / sac"
             },
             {
               "label": "40 sacs",
-              "price": 172,
-              "note": "Livré en colis",
+              "price": 183,
+              "regular_price": 215,
+              "note": "600 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,30 € / sac"
+              "per": "4,58 € / sac"
             },
             {
               "label": "Palette 66 sacs",
-              "price": 287,
-              "note": "Compte pour la livraison offerte",
+              "price": 250,
+              "regular_price": 359,
+              "note": "990 kg · meilleur prix au sac",
               "pal": true,
-              "unit": "le lot",
-              "per": "4,35 € / sac"
+              "unit": "la palette",
+              "per": "3,79 € / sac"
             }
           ]
         }
@@ -1051,8 +1065,8 @@
           "De 10 sacs pour démarrer à la palette de 66 sacs pour la saison."
         ],
         [
-          "Livraison offerte",
-          "La palette compte dans l'offre 3 palettes = livraison offerte."
+          "Livraison rapide",
+          "Tarif unique 20 € partout, livré en 3 à 5 jours max."
         ]
       ],
       "specs": [
@@ -1087,32 +1101,32 @@
         "rows": [
           [
             "10 sacs",
-            "44 €",
-            "4,40 € / sac",
+            "47 €",
+            "4,70 € / sac",
             "Colis"
           ],
           [
             "20 sacs",
-            "87 €",
-            "4,35 € / sac",
+            "93 €",
+            "4,65 € / sac",
             "Colis"
           ],
           [
             "30 sacs",
-            "130 €",
-            "4,33 € / sac",
+            "138 €",
+            "4,60 € / sac",
             "Colis"
           ],
           [
             "40 sacs",
-            "172 €",
-            "4,30 € / sac",
+            "183 €",
+            "4,58 € / sac",
             "Colis"
           ],
           [
             "Palette 66 sacs",
-            "287 €",
-            "4,35 € / sac",
+            "250 €",
+            "3,79 € / sac",
             "Palette"
           ]
         ]
@@ -1128,19 +1142,19 @@
         {
           "id": "gc",
           "k": "Granulés Confort",
-          "v": "Dès 42 €",
-          "d": "Équilibre qualité / prix · palette 70 sacs 279 €"
+          "v": "Dès 44 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 250 €"
         },
         {
           "id": "gp",
           "k": "Granulés Premium",
-          "v": "Dès 44 €",
-          "d": "Notre qualité supérieure · palette 66 sacs 287 €"
+          "v": "Dès 47 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 250 €"
         }
       ],
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -1161,7 +1175,7 @@
         "gv",
         "af"
       ],
-      "from": "dès 44 €"
+      "from": "dès 47 €"
     },
     "gc": {
       "id": "gc",
@@ -1197,43 +1211,48 @@
           "opts": [
             {
               "label": "10 sacs",
-              "price": 42,
-              "note": "Livré en colis",
+              "price": 44,
+              "regular_price": 52,
+              "note": "150 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,20 € / sac"
+              "per": "4,40 € / sac"
             },
             {
               "label": "20 sacs",
-              "price": 82,
-              "note": "Livré en colis",
+              "price": 88,
+              "regular_price": 103,
+              "note": "300 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,10 € / sac"
+              "per": "4,40 € / sac"
             },
             {
               "label": "30 sacs",
-              "price": 122,
-              "note": "Livré en colis",
+              "price": 130,
+              "regular_price": 153,
+              "note": "450 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,07 € / sac"
+              "per": "4,33 € / sac"
             },
             {
               "label": "40 sacs",
-              "price": 162,
-              "note": "Livré en colis",
+              "price": 173,
+              "regular_price": 203,
+              "note": "600 kg · sacs de 15 kg",
               "pal": false,
               "unit": "le lot",
-              "per": "4,05 € / sac"
+              "per": "4,33 € / sac"
             },
             {
               "label": "Palette 70 sacs",
-              "price": 279,
-              "note": "Compte pour la livraison offerte",
+              "price": 250,
+              "regular_price": 349,
+              "note": "1 050 kg · meilleur prix au sac",
               "pal": true,
-              "unit": "le lot",
-              "per": "3,99 € / sac"
+              "unit": "la palette",
+              "per": "3,57 € / sac"
             }
           ]
         }
@@ -1254,8 +1273,8 @@
           "De 10 sacs à la palette de 70 sacs."
         ],
         [
-          "Livraison offerte",
-          "La palette compte dans l'offre 3 palettes = livraison offerte."
+          "Livraison rapide",
+          "Tarif unique 20 € partout, livré en 3 à 5 jours max."
         ]
       ],
       "specs": [
@@ -1290,32 +1309,32 @@
         "rows": [
           [
             "10 sacs",
-            "42 €",
-            "4,20 € / sac",
+            "44 €",
+            "4,40 € / sac",
             "Colis"
           ],
           [
             "20 sacs",
-            "82 €",
-            "4,10 € / sac",
+            "88 €",
+            "4,40 € / sac",
             "Colis"
           ],
           [
             "30 sacs",
-            "122 €",
-            "4,07 € / sac",
+            "130 €",
+            "4,33 € / sac",
             "Colis"
           ],
           [
             "40 sacs",
-            "162 €",
-            "4,05 € / sac",
+            "173 €",
+            "4,33 € / sac",
             "Colis"
           ],
           [
             "Palette 70 sacs",
-            "279 €",
-            "3,99 € / sac",
+            "250 €",
+            "3,57 € / sac",
             "Palette"
           ]
         ]
@@ -1331,19 +1350,19 @@
         {
           "id": "gc",
           "k": "Granulés Confort",
-          "v": "Dès 42 €",
-          "d": "Équilibre qualité / prix · palette 70 sacs 279 €"
+          "v": "Dès 44 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 250 €"
         },
         {
           "id": "gp",
           "k": "Granulés Premium",
-          "v": "Dès 44 €",
-          "d": "Notre qualité supérieure · palette 66 sacs 287 €"
+          "v": "Dès 47 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 250 €"
         }
       ],
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -1360,7 +1379,7 @@
         "gv",
         "af"
       ],
-      "from": "dès 42 €"
+      "from": "dès 44 €"
     },
     "gv": {
       "id": "gv",
@@ -1377,10 +1396,11 @@
       "dim": false,
       "vrac": true,
       "noQty": true,
-      "desc": "Soufflés directement dans votre silo par camion souffleur. Minimum 2 tonnes, soufflage offert dès 3 tonnes.",
+      "desc": "Soufflés directement dans votre silo par camion souffleur. Livraison unique 20 €, délai garanti 3 à 5 jours max.",
       "tags": [
-        "MIN. 2 TONNES",
-        "303 € / TONNE"
+        "1 À 3 TONNES",
+        "CAMION SOUFFLEUR",
+        "LIVRAISON 20 €"
       ],
       "ax1": "",
       "ax2": "Quantité livrée",
@@ -1395,51 +1415,38 @@
           "note": "",
           "opts": [
             {
+              "label": "1 tonne",
+              "price": 300,
+              "regular_price": 379,
+              "note": "Camion souffleur · 300 € / t",
+              "pal": false,
+              "unit": "1 tonne",
+              "per": "300 € / t"
+            },
+            {
               "label": "2 tonnes",
-              "price": 606,
-              "note": "Minimum de commande · soufflage 35 €",
+              "price": 500,
+              "regular_price": 758,
+              "note": "Le meilleur prix à la tonne",
               "pal": false,
               "unit": "les 2 t",
-              "per": "303 € / t"
+              "per": "250 € / t"
             },
             {
               "label": "3 tonnes",
-              "price": 909,
-              "note": "Soufflage offert",
+              "price": 800,
+              "regular_price": 1137,
+              "note": "Idéal saison complète",
               "pal": false,
               "unit": "les 3 t",
-              "per": "303 € / t"
-            },
-            {
-              "label": "4 tonnes",
-              "price": 1212,
-              "note": "Soufflage offert",
-              "pal": false,
-              "unit": "les 4 t",
-              "per": "303 € / t"
-            },
-            {
-              "label": "5 tonnes",
-              "price": 1515,
-              "note": "Soufflage offert",
-              "pal": false,
-              "unit": "les 5 t",
-              "per": "303 € / t"
-            },
-            {
-              "label": "6 tonnes",
-              "price": 1818,
-              "note": "Soufflage offert",
-              "pal": false,
-              "unit": "les 6 t",
-              "per": "303 € / t"
+              "per": "266,67 € / t"
             }
           ]
         }
       ],
       "def": [
         0,
-        1
+        0
       ],
       "whyA": "Pourquoi",
       "whyB": "le vrac ?",
@@ -1449,113 +1456,95 @@
           "Le camion souffle les granulés directement dans votre silo."
         ],
         [
-          "Prix à la tonne",
-          "303 € la tonne, sans emballage."
+          "Tarifs dégressifs",
+          "300 € la tonne, 500 € les 2 tonnes, 800 € les 3 tonnes."
         ],
         [
-          "Soufflage offert",
-          "Dès 3 tonnes, le soufflage (35 €) est offert."
+          "Livraison rapide",
+          "Tarif unique 20 € partout, livré en 3 à 5 jours max."
         ]
       ],
       "specs": [
         [
           "Livraison",
-          "Camion souffleur, directement dans votre silo"
+          "Camion souffleur, tarif unique 20 €"
         ],
         [
-          "Minimum",
-          "2 tonnes"
+          "Formats",
+          "1 tonne, 2 tonnes ou 3 tonnes"
         ],
         [
-          "Prix",
-          "303 € la tonne"
-        ],
-        [
-          "Soufflage",
-          "35 €, offert dès 3 tonnes"
-        ],
-        [
-          "Délai",
-          "Environ 3 à 4 semaines"
+          "Délai garanti",
+          "3 à 5 jours max"
         ],
         [
           "Accès",
           "Jusqu'à 30 m de tuyau entre le camion souffleur et le silo"
+        ],
+        [
+          "Garantie",
+          "Satisfait ou remboursé"
         ]
       ],
       "grid": {
         "heads": [
           "Quantité",
-          "Granulés",
-          "Soufflage",
-          "Total TTC"
+          "Prix TTC",
+          "Prix / tonne",
+          "Livraison"
         ],
         "rows": [
           [
-            "2 t",
-            "606 €",
-            "35 €",
-            "641 €"
+            "1 tonne",
+            "300 €",
+            "300 € / t",
+            "20 €"
           ],
           [
-            "3 t",
-            "909 €",
-            "Offert",
-            "909 €"
+            "2 tonnes",
+            "500 €",
+            "250 € / t",
+            "20 €"
           ],
           [
-            "4 t",
-            "1 212 €",
-            "Offert",
-            "1 212 €"
-          ],
-          [
-            "5 t",
-            "1 515 €",
-            "Offert",
-            "1 515 €"
-          ],
-          [
-            "6 t",
-            "1 818 €",
-            "Offert",
-            "1 818 €"
+            "3 tonnes",
+            "800 €",
+            "266,67 € / t",
+            "20 €"
           ]
         ]
       },
       "gridSel": {
         "0:0": 0,
         "0:1": 1,
-        "0:2": 2,
-        "0:3": 3,
-        "0:4": 4
+        "0:2": 2
       },
       "cmp": [
         {
           "id": "gc",
           "k": "Granulés Confort",
-          "v": "Dès 42 €",
-          "d": "Équilibre qualité / prix · palette 70 sacs 279 €"
+          "v": "Dès 44 €",
+          "d": "Équilibre qualité / prix · palette 70 sacs 250 €"
         },
         {
           "id": "gp",
           "k": "Granulés Premium",
-          "v": "Dès 44 €",
-          "d": "Notre qualité supérieure · palette 66 sacs 287 €"
+          "v": "Dès 47 €",
+          "d": "Notre qualité supérieure · palette 66 sacs 250 €"
         }
       ],
       "liv": {
-        "t": "Soufflage 35 €, offert dès 3 t",
-        "d": "Livraison par camion souffleur sous 3 à 4 semaines environ. On vous appelle pour vérifier l'accès au silo."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
           "Mon silo est-il accessible ?",
-          "Le camion doit pouvoir s'approcher du silo. Appelez-nous avant de commander : on vérifie l'accès avec vous."
+          "Le camion doit pouvoir s'approcher du silo (jusqu'à 30 m de tuyau). Nous vous appelons avant la livraison pour confirmer l'accès et le créneau."
         ],
         [
-          "Pourquoi un minimum de 2 tonnes ?",
-          "Le camion souffleur se déplace pour une livraison importante ; en dessous, les sacs sont plus adaptés."
+          "Quel est le délai de livraison ?",
+          "Livré en 3 à 5 jours maximum au tarif unique de 20 € partout en France métropolitaine (hors Corse) et Belgique."
         ]
       ],
       "xs": [
@@ -1563,7 +1552,7 @@
         "gc",
         "af"
       ],
-      "from": "303 € / t"
+      "from": "dès 300 €"
     },
     "af": {
       "id": "af",
@@ -1640,7 +1629,7 @@
         ],
         [
           "Offerts dès 3 palettes",
-          "Une boîte offerte avec toute commande de 3 palettes."
+          "Livraison unique 20 € partout, livré en 3 à 5 jours max."
         ]
       ],
       "specs": [
@@ -1692,8 +1681,8 @@
       },
       "cmp": null,
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -1786,8 +1775,8 @@
       },
       "cmp": null,
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -1884,8 +1873,8 @@
       },
       "cmp": null,
       "liv": {
-        "t": "Colis de 10 à 35 €, offerts avec une palette",
-        "d": "Ajoutés à une commande palette, vos colis voyagent sans frais. Appel 48 h avant pour fixer le créneau."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2043,8 +2032,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette sanglée, appel 48 h avant",
-        "d": "Livraison de 15 à 35 €, offerte dès 3 palettes (ou avec votre bois de chauffage sur la même tournée)."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2202,8 +2191,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette sanglée, appel 48 h avant",
-        "d": "Ajoutez directement 2 palettes de Granulés Premium pour bénéficier de la livraison offerte dès 3 palettes."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2361,8 +2350,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette sanglée, appel 48 h avant",
-        "d": "Livraison de 15 à 35 €, offerte dès 3 palettes ou groupée avec votre bois sec / extra sec."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2520,8 +2509,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette sanglée, appel 48 h avant",
-        "d": "Ajoutez 2 palettes de Bois extra sec 30 cm pour profiter de la livraison offerte dès 3 palettes."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2675,8 +2664,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette sanglée, appel 48 h avant",
-        "d": "Vérifiez la portance de votre plancher avant la pose par votre artisan RGE."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2830,8 +2819,8 @@
         }
       ],
       "liv": {
-        "t": "Livré sur palette bois sécurisée, appel 48 h avant",
-        "d": "Faites valider la reprise de charge au plafond ou au mur par votre installateur RGE avant la pose."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [
@@ -2985,8 +2974,8 @@
         }
       ],
       "liv": {
-        "t": "Livrée sur palette renforcée, appel 48 h avant",
-        "d": "Livraison option chariot élévateur disponible pour faciliter l'approche."
+        "t": "Livraison unique : 20 € partout",
+        "d": "Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison."
       },
       "faq": [
         [

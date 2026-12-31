@@ -2,10 +2,9 @@
 /**
  * Livraison : branchement du calcul (BB_Livraison_Calcul) sur WooCommerce.
  *
- * - Méthode de livraison « bb_livraison » (zone WooCommerce « France métropolitaine & Belgique ») :
- *   livraison palette / colis + forfait soufflage du vrac.
- * - Options confort / rangement / express : frais WooCommerce (woocommerce_cart_calculate_fees),
- *   choisies à la commande (champ classique ou Store API, espace « bb-livraison »).
+ * - Méthode de livraison « bb_livraison » (France métropolitaine hors Corse & Belgique) :
+ *   tarif unique 20 € partout, délai garanti 3 à 5 jours max, sans livraison gratuite.
+ * - Option confort (chariot élévateur) : frais WooCommerce (+20 €), choisie au panier ou si accès difficile.
  * - Corse et outre-mer : aucun tarif, message clair, commande bloquée.
  *
  * @package buche-et-bois
@@ -68,26 +67,72 @@ function bb_livraison_options(): array {
 	$brut = ( function_exists( 'WC' ) && WC()->session ) ? (array) WC()->session->get( BB_SESSION_OPTIONS, array() ) : array();
 	return array(
 		'confort'   => ! empty( $brut['confort'] ),
-		'rangement' => ! empty( $brut['rangement'] ),
-		'express'   => ! empty( $brut['express'] ),
+		'rangement' => false,
+		'express'   => false,
 	);
 }
 
 /**
- * Enregistre les options choisies (valeurs booléennes uniquement).
+ * Réinitialise le cache de livraison WooCommerce pour garantir un recalcul immédiat du Total TTC.
+ */
+function bb_livraison_reinitialiser_cache(): void {
+	if ( ! function_exists( 'WC' ) ) {
+		return;
+	}
+	if ( WC()->shipping() ) {
+		WC()->shipping()->reset_shipping();
+	}
+	if ( WC()->session ) {
+		$paquets = WC()->cart ? WC()->cart->get_shipping_packages() : array();
+		foreach ( array_keys( $paquets ) as $cle ) {
+			WC()->session->__unset( 'shipping_for_package_' . $cle );
+		}
+	}
+}
+
+/**
+ * Enregistre les options choisies (valeurs booléennes uniquement) et force le recalcul.
  */
 function bb_livraison_enregistrer_options( array $valeurs ): void {
 	if ( ! function_exists( 'WC' ) || ! WC()->session ) {
 		return;
 	}
 	$options = bb_livraison_options();
-	foreach ( array_keys( $options ) as $cle ) {
-		if ( array_key_exists( $cle, $valeurs ) ) {
-			$options[ $cle ] = rest_sanitize_boolean( $valeurs[ $cle ] );
-		}
+	if ( array_key_exists( 'confort', $valeurs ) ) {
+		$options['confort'] = rest_sanitize_boolean( $valeurs['confort'] );
 	}
 	WC()->session->set( BB_SESSION_OPTIONS, $options );
+	bb_livraison_reinitialiser_cache();
+	if ( WC()->cart ) {
+		WC()->cart->calculate_shipping();
+		WC()->cart->calculate_totals();
+	}
 }
+
+/**
+ * Assure un pays par défaut (« FR ») sur le client WooCommerce pour que la livraison 20 €
+ * soit immédiatement appliquée dès le premier affichage du panier.
+ */
+function bb_livraison_assurer_pays_defaut(): void {
+	if ( is_admin() || ! function_exists( 'WC' ) || ! WC()->customer ) {
+		return;
+	}
+	if ( '' === (string) WC()->customer->get_shipping_country() ) {
+		$pays = (string) WC()->customer->get_billing_country();
+		WC()->customer->set_shipping_country( $pays ? $pays : 'FR' );
+	}
+	if ( '' === (string) WC()->customer->get_billing_country() ) {
+		WC()->customer->set_billing_country( 'FR' );
+	}
+}
+add_action( 'woocommerce_cart_loaded_from_session', 'bb_livraison_assurer_pays_defaut', 5 );
+add_action( 'woocommerce_before_calculate_totals', 'bb_livraison_assurer_pays_defaut', 1 );
+
+/* Recalcul immédiat des frais de livraison lors des mises à jour du panier ou de l'adresse (Store API et classique). */
+add_action( 'woocommerce_store_api_cart_update_customer_from_request', 'bb_livraison_reinitialiser_cache', 20 );
+add_action( 'woocommerce_after_cart_item_quantity_update', 'bb_livraison_reinitialiser_cache', 20 );
+add_action( 'woocommerce_cart_item_removed', 'bb_livraison_reinitialiser_cache', 20 );
+add_action( 'woocommerce_add_to_cart', 'bb_livraison_reinitialiser_cache', 20 );
 
 /**
  * Destination de livraison du client : [code postal, belgique ?, pays].
@@ -97,10 +142,13 @@ function bb_livraison_enregistrer_options( array $valeurs ): void {
 function bb_livraison_destination(): array {
 	$client = ( function_exists( 'WC' ) && WC()->customer ) ? WC()->customer : null;
 	if ( ! $client ) {
-		return array( '', false, '' );
+		return array( '', false, 'FR' );
 	}
 	$pays = (string) ( $client->get_shipping_country() ? $client->get_shipping_country() : $client->get_billing_country() );
-	$cp   = (string) ( $client->get_shipping_postcode() ? $client->get_shipping_postcode() : $client->get_billing_postcode() );
+	if ( '' === $pays ) {
+		$pays = 'FR';
+	}
+	$cp = (string) ( $client->get_shipping_postcode() ? $client->get_shipping_postcode() : $client->get_billing_postcode() );
 	return array( $cp, 'BE' === $pays, $pays );
 }
 
@@ -144,32 +192,64 @@ add_filter(
 	}
 );
 
-/* Message clair quand aucune livraison n'est possible (Corse, outre-mer, code postal manquant). */
+/* Filet de sécurité : garantit toujours le tarif unique 20 € même si les zones WooCommerce en base diffèrent. */
+add_filter(
+	'woocommerce_package_rates',
+	static function ( array $tarifs, array $package ): array {
+		$destination = $package['destination'] ?? array();
+		$pays        = (string) ( $destination['country'] ?? '' );
+		if ( '' === $pays ) {
+			$pays = 'FR';
+		}
+		$cp = (string) ( $destination['postcode'] ?? '' );
+		if ( ! in_array( $pays, array( 'FR', 'BE' ), true ) ) {
+			return $tarifs;
+		}
+		$res = bb_livraison()->calculer(
+			array(
+				'codePostal' => $cp,
+				'belgique'   => 'BE' === $pays,
+				'lignes'     => bb_livraison_lignes( (array) ( $package['contents'] ?? array() ) ),
+				'options'    => array(),
+			)
+		);
+		if ( null === $res['zone'] ) {
+			return array(); // Corse / outre-mer : aucun tarif.
+		}
+		$cout = (float) $res['postes']['livraison'];
+		if ( empty( $tarifs ) && $cout > 0 && class_exists( 'WC_Shipping_Rate' ) ) {
+			$tarifs['bb_livraison:0'] = new WC_Shipping_Rate(
+				'bb_livraison:0',
+				'Livraison (3 à 5 jours max)',
+				$cout,
+				array(),
+				'bb_livraison'
+			);
+		}
+		return $tarifs;
+	},
+	20,
+	2
+);
+
+/* Message clair quand aucune livraison n'est possible (Corse, outre-mer). */
 function bb_livraison_message_indisponible( string $html ): string {
 	list( $cp, $belgique ) = bb_livraison_destination();
 	$motif                 = bb_livraison()->motif_refus( $cp, $belgique );
 	if ( in_array( $motif, array( 'corse', 'outre-mer' ), true ) ) {
 		return '<p class="bb-givre bb-livraison-refus">' . esc_html( BB_Livraison_Calcul::MESSAGE_NON_DESSERVI ) . '</p>';
 	}
-	if ( 'cp' === $motif ) {
-		return '<p class="bb-livraison-refus">' . esc_html__( 'Saisissez votre code postal pour voir votre prix de livraison.', 'buche-et-bois' ) . '</p>';
-	}
 	return $html;
 }
 add_filter( 'woocommerce_no_shipping_available_html', 'bb_livraison_message_indisponible' );
 add_filter( 'woocommerce_cart_no_shipping_available_html', 'bb_livraison_message_indisponible' );
 
-/* Dev local : WooCommerce accepte tout code postal (format pays ignoré). */
-if ( 'local' === wp_get_environment_type() ) {
-	add_filter( 'woocommerce_validate_postcode', '__return_true', 99 );
-}
-
-/* Commande refusée pour une destination non desservie (validation serveur, en plus de l'absence de tarif). */
+/* Commande refusée pour une destination non desservie (Corse / outre-mer). */
 add_action(
 	'woocommerce_after_checkout_validation',
 	static function ( array $donnees, WP_Error $erreurs ) {
-		$pays = (string) ( $donnees['ship_to_different_address'] ? ( $donnees['shipping_country'] ?? '' ) : ( $donnees['billing_country'] ?? '' ) );
-		$cp   = (string) ( $donnees['ship_to_different_address'] ? ( $donnees['shipping_postcode'] ?? '' ) : ( $donnees['billing_postcode'] ?? '' ) );
+		$pays = (string) ( ! empty( $donnees['ship_to_different_address'] ) ? ( $donnees['shipping_country'] ?? '' ) : ( $donnees['billing_country'] ?? '' ) );
+		$cp   = (string) ( ! empty( $donnees['ship_to_different_address'] ) ? ( $donnees['shipping_postcode'] ?? '' ) : ( $donnees['billing_postcode'] ?? '' ) );
 		if ( in_array( bb_livraison()->motif_refus( $cp, 'BE' === $pays ), array( 'corse', 'outre-mer' ), true ) ) {
 			$erreurs->add( 'bb_livraison', BB_Livraison_Calcul::MESSAGE_NON_DESSERVI );
 		}
@@ -191,21 +271,14 @@ add_action(
 		}
 		$postes = $res['postes'];
 		if ( null !== $postes['confort'] ) {
-			$panier->add_fee( $postes['confort'] > 0 ? 'Option confort' : 'Option confort (offerte dès 5 palettes)', $postes['confort'], false );
-		}
-		if ( null !== $postes['rangement'] ) {
-			$panier->add_fee( 'Rangement', $postes['rangement'], false );
-		}
-		if ( null !== $postes['express'] ) {
-			$panier->add_fee( 'Express 24 h', $postes['express'], false );
+			$panier->add_fee( 'Option confort (chariot élévateur)', (float) $postes['confort'], false );
 		}
 	}
 );
 
 /*
- * Choix des options, formulaire de commande : champs cachés bb_confort / bb_rangement / bb_express,
- * envoyés avec le marqueur bb_options (les options se choisissent à l'étape 1 ; commande.js les
- * reporte ici et les modifie si l'accès est « difficile »). Sans le marqueur, la session reste inchangée.
+ * Choix des options, formulaire de commande : champ caché bb_confort,
+ * envoyé avec le marqueur bb_options.
  */
 function bb_livraison_options_du_formulaire( array $champs ): void {
 	if ( empty( $champs['bb_options'] ) ) {
@@ -213,9 +286,7 @@ function bb_livraison_options_du_formulaire( array $champs ): void {
 	}
 	bb_livraison_enregistrer_options(
 		array(
-			'confort'   => ! empty( $champs['bb_confort'] ),
-			'rangement' => ! empty( $champs['bb_rangement'] ),
-			'express'   => ! empty( $champs['bb_express'] ),
+			'confort' => ! empty( $champs['bb_confort'] ),
 		)
 	);
 }
@@ -234,7 +305,7 @@ add_action(
 	}
 );
 
-/* Choix des options, Store API : POST /wc/store/v1/cart/extensions { namespace: "bb-livraison", data: { confort, rangement, express } }. */
+/* Choix des options, Store API : POST /wc/store/v1/cart/extensions { namespace: "bb-livraison", data: { confort } }. */
 add_action(
 	'woocommerce_init',
 	static function () {
@@ -252,15 +323,13 @@ add_action(
 );
 
 /**
- * Options de livraison telles que présentées à l'étape 1 du tunnel (textes de la maquette ChantierCCommande).
+ * Options de livraison présentées au panier.
  *
  * @return array<string, array{0:string,1:string,2:string}>
  */
 function bb_livraison_options_textes(): array {
 	return array(
-		'confort'   => array( 'Livraison confort', 'Chariot élévateur, palette posée jusqu’à ~15 m. Offerte dès 5 palettes.', '+20 €' ),
-		'rangement' => array( 'Rangement du bois', 'Dans votre abri (zones 1 et 2).', '+20 €/pal.' ),
-		'express'   => array( 'Express sous 24 h', 'Zones 1 et 2, selon le stock.', '+20 €' ),
+		'confort' => array( 'Livraison confort (facultative)', 'Chariot élévateur, palette posée jusqu’à ~15 m.', '+20 €' ),
 	);
 }
 
@@ -279,13 +348,12 @@ function bb_livraison_sur_commande( WC_Order $commande ): void {
 	$commande->update_meta_data(
 		'_bb_livraison',
 		array(
-			'zone'       => $res['zone'],
-			'nom'        => $res['nom'],
-			'delai'      => $res['delai'],
-			'delai_vrac' => $res['delai_vrac'] ?? '',
-			'palettes'   => $res['palettes'],
-			'options'    => bb_livraison_options(),
-			'detail'     => $res['detail'],
+			'zone'     => $res['zone'],
+			'nom'      => $res['nom'],
+			'delai'    => $res['delai'],
+			'palettes' => $res['palettes'],
+			'options'  => bb_livraison_options(),
+			'detail'   => $res['detail'],
 		)
 	);
 }
@@ -306,7 +374,7 @@ add_action(
  * Résumé de la livraison du panier pour le front (Store API, extension « bb »).
  */
 function bb_livraison_resume(): array {
-	$res = bb_livraison_panier();
+	$res       = bb_livraison_panier();
 	list( $cp ) = bb_livraison_destination();
 	if ( ! $res ) {
 		return array( 'zone' => null, 'code_postal' => $cp );
@@ -316,7 +384,7 @@ function bb_livraison_resume(): array {
 		'code_postal' => $cp,
 		'nom'         => $res['nom'] ?? '',
 		'delai'       => $res['delai'] ?? '',
-		'delai_vrac'  => $res['delai_vrac'] ?? '',
+		'delai_vrac'  => '',
 		'frais'       => $res['frais'],
 		'detail'      => $res['detail'],
 		'cadeaux'     => $res['cadeaux'],

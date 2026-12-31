@@ -1,10 +1,10 @@
-// Fiche produit (ChantierCProduit.dc.html) : galerie (3D, gros plan, schéma, livraison), options sur
-// 1 ou 2 niveaux, prix unitaire, quantité, progression vers 3 palettes, estimation au code postal,
-// tableau des prix, ventes croisées, barre d'achat fixe.
-import { config, eur, reduireAnimations } from './lib/config.js';
+// Fiche produit : galerie, options sur 1 ou 2 niveaux, prix barrés + nouveaux prix, prix unitaire,
+// quantité, vérification d'éligibilité code postal (tarif unique 20 € / 3 à 5 jours max), tableau des prix,
+// ventes croisées, barre d'achat fixe.
+import { eur, reduireAnimations } from './lib/config.js';
 import { initialiserAccordeons } from './lib/accordeon.js';
 import { ajouterDepuisBouton } from './lib/ajout.js';
-import { zonePour, motifRefus } from './lib/livraison.js';
+import { motifRefus } from './lib/livraison.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -14,12 +14,10 @@ if (racine) {
   const F = JSON.parse($('[data-bb-fiche-donnees]', racine).textContent);
   initialiserAccordeons(racine);
 
-  const deux = F.a1.length > 1;
   const etat = {
     ai: Math.min(F.def[0] ?? 0, F.a1.length - 1),
     oi: 0,
     qte: 1,
-    palettesPanier: Number($('[data-bb-objectif]', racine).dataset.palettes || 0)
   };
   etat.oi = Math.min(F.def[1] ?? 0, F.a1[etat.ai].opts.length - 1);
 
@@ -32,10 +30,6 @@ if (racine) {
   const fmtL = () => (axe().label ? axe().label + ' · ' : '') + opt().label;
   const rejouer = (el, c) => { if (reduireAnimations()) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
 
-  // Libellés des zones propres à la fiche (maquette) ; tarifs : data/livraison.json.
-  const LIB_ZONES = { 1: ['Zone 1 – moins de 20 km', 'sous 48 h'], 2: ['Zone 2 – 20 à 35 km', '48 à 72 h'], 3: ['Zone 3 – départements voisins', '3 à 7 jours'], 4: ['Autres départements', '7 à 15 jours'] };
-  const tarifs = config().livraison?.zones || {};
-
   /* ---------- Options ---------- */
   function dessinerOptions() {
     const zone = $('[data-bb-axe2]', racine);
@@ -46,9 +40,21 @@ if (racine) {
       b.className = 'fp-opt';
       b.setAttribute('role', 'radio');
       b.dataset.i = i;
-      b.innerHTML = '<span class="fp-opt__l"><strong></strong><strong class="fp-opt__p"></strong></span><span class="fp-opt__n"></span>';
+      const aBarre = o.regular_price != null && o.price != null && Number(o.regular_price) > Number(o.price);
+      b.innerHTML = '<span class="fp-opt__l"><strong></strong><span class="fp-opt__prix"></span></span><span class="fp-opt__n"></span>';
       b.querySelector('strong').textContent = o.label;
-      b.querySelector('.fp-opt__p').textContent = o.price != null ? eur(o.price) : '[PRIX]';
+      const prixWrap = b.querySelector('.fp-opt__prix');
+      if (aBarre) {
+        const del = document.createElement('del');
+        del.className = 'fp-opt__barre';
+        del.textContent = eur(o.regular_price);
+        prixWrap.appendChild(del);
+        prixWrap.appendChild(document.createTextNode(' '));
+      }
+      const pStrong = document.createElement('strong');
+      pStrong.className = 'fp-opt__p';
+      pStrong.textContent = o.price != null ? eur(o.price) : '[PRIX]';
+      prixWrap.appendChild(pStrong);
       b.querySelector('.fp-opt__n').textContent = o.note;
       zone.appendChild(b);
     });
@@ -57,12 +63,19 @@ if (racine) {
   function rendre({ animerPrix = false } = {}) {
     const o = opt();
     const achat = o.price != null && o.stock !== false;
+    const aBarre = o.regular_price != null && o.price != null && Number(o.regular_price) > Number(o.price);
     const qte = F.noQty ? 1 : etat.qte;
     const mots = o.pal ? ['palette', 'palettes'] : F.qw;
     const mot = qte > 1 ? mots[1] : mots[0];
 
     $$('[data-bb-axe1] [role="radio"]', racine).forEach((b, i) => { b.setAttribute('aria-checked', String(i === etat.ai)); b.tabIndex = i === etat.ai ? 0 : -1; });
     $$('[data-bb-axe2] [role="radio"]', racine).forEach((b, i) => { b.setAttribute('aria-checked', String(i === etat.oi)); b.tabIndex = i === etat.oi ? 0 : -1; });
+
+    const prixBarre = $('[data-bb-prix-barre]', racine);
+    if (prixBarre) {
+      prixBarre.textContent = aBarre ? eur(o.regular_price) : '';
+      prixBarre.hidden = !aBarre;
+    }
 
     const prix = $('[data-bb-prix]', racine);
     prix.textContent = o.price != null ? eur(o.price) : 'Sur devis';
@@ -78,8 +91,6 @@ if (racine) {
     }
     const dernieresEl = $('[data-bb-dernieres]', racine);
     if (dernieresEl) dernieresEl.hidden = !o.stock_bas;
-    const marquePalEl = $('[data-bb-marque-pal]', racine);
-    if (marquePalEl) marquePalEl.hidden = !o.pal;
 
     $('[data-bb-acheter]', racine).hidden = !achat;
     $('[data-bb-devis]', racine).hidden = achat;
@@ -89,6 +100,11 @@ if (racine) {
     $$('[data-bb-ligne]', racine).forEach(el => { el.textContent = ligne; });
 
     // Barre fixe
+    const barreBarre = $('[data-bb-barre-barre]', racine);
+    if (barreBarre) {
+      barreBarre.textContent = (achat && aBarre) ? eur(o.regular_price * qte) : '';
+      barreBarre.hidden = !(achat && aBarre);
+    }
     $('[data-bb-barre-prix]', racine).textContent = ligne;
     $('[data-bb-barre-sel]', racine).textContent = fmtL() + (achat && !F.noQty ? ' · ' + qte + ' ' + mot : '');
     $('[data-bb-barre-ajout]', racine).hidden = !achat;
@@ -102,7 +118,7 @@ if (racine) {
       $('[data-bb-schema]', racine).setAttribute('aria-label', 'Schéma : ' + fmtL());
     }
     const lv = $('[data-bb-livvue-t]', racine);
-    if (lv && !F.vrac) lv.textContent = o.pal ? 'Appel 48 h avant. Palette devant chez vous.' : 'Appel 48 h avant. Colis devant chez vous.';
+    if (lv && !F.vrac) lv.textContent = o.pal ? 'Prise de RDV téléphonique. Palette devant chez vous.' : 'Prise de RDV téléphonique. Colis devant chez vous.';
 
     // Tableau de tous les prix : ligne de l'option choisie
     const sel = F.gridSel[etat.ai + ':' + etat.oi];
@@ -112,44 +128,38 @@ if (racine) {
       if (actif) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
     });
 
-    // Progression vers 3 palettes (panier + ce choix)
-    const total = etat.palettesPanier + (o.pal ? qte : 0);
-    const reste = Math.max(0, 3 - total);
-    $('[data-bb-but]', racine).textContent = reste ? `Plus que ${reste} palette${reste > 1 ? 's' : ''} pour la livraison offerte` : 'Livraison offerte + allume-feux offerts';
-    $('[data-bb-but-n]', racine).textContent = Math.min(total, 3);
-    $('[data-bb-but-jauge]', racine).style.width = Math.min(100, Math.round(total / 3 * 100)) + '%';
-
-    estimer(total);
+    estimer();
   }
 
-  /* ---------- Estimation au code postal (règles de la maquette, tarifs de livraison.json) ---------- */
+  /* ---------- Vérification code postal (tarif unique 20 €, 3 à 5 jours max) ---------- */
   const champCp = $('[data-bb-cp]', racine);
-  function estimer(total) {
+  function estimer() {
+    if (!champCp) return;
     const cp = champCp.value;
-    const o = opt();
-    const motif = cp.length >= 2 ? motifRefus(cp) : 'cp';
-    const z = cp.length >= 2 && !motif ? zonePour(cp) : null;
-    $('[data-bb-refus]', racine).hidden = !(motif === 'corse' || motif === 'outre-mer');
+    const motif = cp.length >= 2 ? motifRefus(cp) : '';
+    const refuse = motif === 'corse' || motif === 'outre-mer';
+    const refusEl = $('[data-bb-refus]', racine);
+    if (refusEl) refusEl.hidden = !refuse;
     const boite = $('[data-bb-zone]', racine);
-    boite.hidden = !z;
-    if (!z) return;
-    const T = tarifs[z] || {};
-    let envoi = '', offert = false, delai = LIB_ZONES[z][1];
-    if (F.vrac) { offert = (o.tonnes || parseInt(o.label, 10)) >= 3; envoi = offert ? 'Soufflage offert' : 'Soufflage 35 €'; delai = 'environ 3 à 4 semaines'; }
-    else if (total >= 3) { offert = true; envoi = 'Livraison offerte'; }
-    else if (total >= 1) { envoi = 'Livraison ' + eur(total === 2 ? T.deux_palettes : T.une_palette) + (o.pal ? '' : ' (colis offert)'); }
-    else { envoi = 'Livraison colis ' + eur(T.colis_seuls); }
-    $('[data-bb-zone-nom]', racine).textContent = LIB_ZONES[z][0] + ' · ' + delai;
-    const e = $('[data-bb-envoi]', racine);
-    e.textContent = envoi;
-    e.classList.toggle('est-offert', offert);
+    if (boite) {
+      boite.hidden = refuse;
+      if (!refuse) {
+        $('[data-bb-zone-nom]', racine).textContent = 'France métropolitaine (hors Corse) & Belgique · 3 à 5 jours max';
+        $('[data-bb-envoi]', racine).textContent = 'Livraison unique 20 €';
+      }
+    }
   }
-  champCp.addEventListener('input', () => {
-    champCp.value = champCp.value.replace(/\D/g, '').slice(0, 5);
-    try { if (champCp.value.length === 5) { localStorage.setItem('bb_cp', champCp.value); document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp: champCp.value } })); } } catch { /* rien */ }
-    rendre();
+  champCp?.addEventListener('input', () => {
+    champCp.value = champCp.value.toUpperCase().replace(/[^0-9AB]/g, '').slice(0, 5);
+    try {
+      if (/^\d{5}$/.test(champCp.value)) {
+        localStorage.setItem('bb_cp', champCp.value);
+        document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp: champCp.value } }));
+      }
+    } catch { /* rien */ }
+    estimer();
   });
-  try { const memo = localStorage.getItem('bb_cp'); if (memo) champCp.value = memo; } catch { /* rien */ }
+  try { const memo = localStorage.getItem('bb_cp'); if (champCp && memo) champCp.value = memo; } catch { /* rien */ }
 
   /* ---------- Groupes de boutons radio (clic + flèches) ---------- */
   function groupeRadio(conteneur, choisir) {
@@ -182,12 +192,6 @@ if (racine) {
     if (o.price != null) ajouterDepuisBouton(b, o.id, F.noQty ? 1 : etat.qte, F.nom);
   }));
   $$('[data-bb-xs]', racine).forEach(b => b.addEventListener('click', () => ajouterDepuisBouton(b, b.dataset.bbXs, 1, b.dataset.nom)));
-
-  // Le panier change : la progression vers 3 palettes suit.
-  document.addEventListener('bb:panier', e => {
-    const p = e.detail?.panier?.extensions?.bb?.palettes;
-    if (typeof p === 'number') { etat.palettesPanier = p; rendre(); }
-  });
 
   /* ---------- Galerie : onglets des vues ---------- */
   const onglets = $$('[data-bb-onglet-vue]', racine);

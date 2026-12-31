@@ -1,17 +1,16 @@
 <?php
 /**
- * Calcul des frais de livraison — portage PHP fidèle de js/livraison.js (pack de passation).
+ * Calcul des frais de livraison — tarif unique 20 € partout en France métropolitaine (hors Corse) & Belgique.
  *
  * Classe pure : aucune dépendance à WordPress ni à WooCommerce, pour être testée seule (PHPUnit)
  * et comparée ligne à ligne avec la version JavaScript (tools/comparer-livraison.mjs).
  * Le prix facturé fait foi côté serveur ; la version JS ne sert qu'à l'affichage instantané.
  *
- * Lignes : [ [ 'prix' => 285, 'quantite' => 2, 'type' => 'bois'|'pal'|'colis'|'vrac' ], … ]
- *   - bois  : palette de bois (compte comme palette, et pour l'option rangement)
- *   - pal   : autre palette (compressées, granulés)
- *   - colis : sac, carton, colis
- *   - vrac  : granulés en vrac, quantite = tonnes
- * Options : [ 'confort' => bool, 'rangement' => bool, 'express' => bool ]
+ * Règles commerciales :
+ * - Tarif fixe unique : 20 € partout (France métropolitaine hors Corse & Belgique), sans livraison gratuite.
+ * - Délai garanti : 3 à 5 jours max.
+ * - Aucune erreur de zone par code postal (seules la Corse 20/2A/2B et l'outre-mer 97/98 sont refusées).
+ * - Option confort (chariot élévateur) : +20 € sur les palettes.
  *
  * @package buche-et-bois
  */
@@ -23,21 +22,21 @@ defined( 'ABSPATH' ) || defined( 'BB_TESTS' ) || exit;
  */
 final class BB_Livraison_Calcul {
 
-	/** Message quand la zone est inconnue ou non desservie (texte de js/livraison.js). */
-	public const ERREUR_ZONE = 'Code postal requis ou zone non livrée';
+	/** Tarif unique de livraison (TTC, en euros). */
+	public const TARIF_UNIQUE = 20.0;
 
-	/** Texte affiché pour la Corse et l'outre-mer (assistant NavC). */
-	public const MESSAGE_NON_DESSERVI = 'Désolé, nous ne livrons pas la Corse. Nous livrons toute la France métropolitaine et la Belgique.';
+	/** Délai garanti de livraison. */
+	public const DELAI_UNIQUE = '3 à 5 jours max';
 
-	/** Délai indicatif des granulés en vrac (fiche produit, FAQ). */
-	public const DELAI_VRAC = 'environ 3 à 4 semaines';
+	/** Message quand la destination n'est pas desservie (Corse / outre-mer). */
+	public const ERREUR_ZONE = 'Zone non livrée (Corse et outre-mer non desservis)';
 
-	/** @var string[] */
-	private array $zone1;
-	/** @var string[] */
-	private array $zone2;
-	/** @var string[] */
-	private array $zone3;
+	/** Texte affiché pour la Corse et l'outre-mer. */
+	public const MESSAGE_NON_DESSERVI = 'Désolé, nous ne livrons pas la Corse ni l’outre-mer. Nous livrons toute la France métropolitaine et la Belgique au tarif unique de 20 €.';
+
+	/** Délai indicatif (aligné sur le délai garanti). */
+	public const DELAI_VRAC = '3 à 5 jours max';
+
 	/** @var array<int, array{nom:string,delai:string,p1:float,p2:float,colis:float,proche:bool}> */
 	private array $zones = array();
 
@@ -45,17 +44,25 @@ final class BB_Livraison_Calcul {
 	 * @param array $donnees Contenu de data/livraison.json.
 	 */
 	public function __construct( array $donnees ) {
-		$this->zone1 = array_map( 'strval', $donnees['zone1_codes_postaux'] ?? array() );
-		$this->zone2 = array_map( 'strval', $donnees['zone2_codes_postaux'] ?? array() );
-		$this->zone3 = array_map( 'strval', $donnees['zone3_departements'] ?? array() );
+		$tarif = isset( $donnees['tarif_unique'] ) ? (float) $donnees['tarif_unique'] : self::TARIF_UNIQUE;
 		foreach ( ( $donnees['zones'] ?? array() ) as $num => $z ) {
 			$this->zones[ (int) $num ] = array(
-				'nom'    => (string) $z['nom'],
-				'delai'  => (string) $z['delai'],
-				'p1'     => (float) $z['une_palette'],
-				'p2'     => (float) $z['deux_palettes'],
-				'colis'  => (float) $z['colis_seuls'],
-				'proche' => (bool) $z['proche'],
+				'nom'    => (string) ( $z['nom'] ?? 'France métropolitaine (hors Corse) & Belgique – tarif unique' ),
+				'delai'  => (string) ( $z['delai'] ?? self::DELAI_UNIQUE ),
+				'p1'     => isset( $z['une_palette'] ) ? (float) $z['une_palette'] : $tarif,
+				'p2'     => isset( $z['deux_palettes'] ) ? (float) $z['deux_palettes'] : $tarif,
+				'colis'  => isset( $z['colis_seuls'] ) ? (float) $z['colis_seuls'] : $tarif,
+				'proche' => ! empty( $z['proche'] ),
+			);
+		}
+		if ( ! isset( $this->zones[1] ) ) {
+			$this->zones[1] = array(
+				'nom'    => 'France métropolitaine (hors Corse) & Belgique – tarif unique',
+				'delai'  => self::DELAI_UNIQUE,
+				'p1'     => $tarif,
+				'p2'     => $tarif,
+				'colis'  => $tarif,
+				'proche' => false,
 			);
 		}
 	}
@@ -64,13 +71,13 @@ final class BB_Livraison_Calcul {
 	 * Crée le calcul à partir d'un fichier JSON.
 	 */
 	public static function depuis_fichier( string $chemin ): self {
-		$json = is_readable( $chemin ) ? (string) file_get_contents( $chemin ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$json    = is_readable( $chemin ) ? (string) file_get_contents( $chemin ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$donnees = json_decode( $json, true );
 		return new self( is_array( $donnees ) ? $donnees : array() );
 	}
 
 	/**
-	 * Données d'une zone (1 à 4), ou null.
+	 * Données d'une zone (zone unique = 1), ou null.
 	 *
 	 * @return array{nom:string,delai:string,p1:float,p2:float,colis:float,proche:bool}|null
 	 */
@@ -79,26 +86,28 @@ final class BB_Livraison_Calcul {
 	}
 
 	/**
-	 * Raison pour laquelle un code postal n'est pas desservi : 'cp' (absent ou invalide), 'corse', 'outre-mer', ou '' s'il l'est.
+	 * Raison pour laquelle un code postal n'est pas desservi : 'corse', 'outre-mer', ou '' s'il l'est.
+	 * Un code postal vide ou incomplet n'est jamais bloquant (tarif unique 20 € par défaut).
 	 */
 	public function motif_refus( string $code_postal, bool $belgique = false ): string {
 		if ( $belgique ) {
 			return '';
 		}
 		$brut = strtoupper( trim( $code_postal ) );
-		// Les départements corses s'écrivent 2A / 2B ; les codes postaux, eux, commencent par 20.
+		if ( '' === $brut ) {
+			return '';
+		}
 		if ( 0 === strpos( $brut, '2A' ) || 0 === strpos( $brut, '2B' ) ) {
 			return 'corse';
 		}
 		$cp = (string) preg_replace( '/\D/', '', $brut );
 		if ( strlen( $cp ) < 2 ) {
-			return 'cp';
+			return '';
 		}
 		$dep = substr( $cp, 0, 2 );
 		if ( '20' === $dep ) {
 			return 'corse';
 		}
-		// Outre-mer (97x, 98x) : hors France métropolitaine, non desservi (règle du prompt, absente de js/livraison.js).
 		if ( '97' === $dep || '98' === $dep ) {
 			return 'outre-mer';
 		}
@@ -106,33 +115,21 @@ final class BB_Livraison_Calcul {
 	}
 
 	/**
-	 * Zone de livraison (1 à 4) d'un code postal, ou null si non desservi. Équivalent de zonePour().
+	 * Zone unique (1) pour toute la France métropolitaine (hors Corse) et la Belgique,
+	 * ou null uniquement pour la Corse et l'outre-mer.
 	 */
 	public function zone_pour( string $code_postal, bool $belgique = false ): ?int {
 		if ( $belgique ) {
-			return 4;
+			return 1;
 		}
 		if ( '' !== $this->motif_refus( $code_postal, false ) ) {
 			return null;
 		}
-		$cp = (string) preg_replace( '/\D/', '', $code_postal );
-		if ( 5 === strlen( $cp ) && in_array( $cp, $this->zone1, true ) ) {
-			return 1;
-		}
-		if ( 5 === strlen( $cp ) && in_array( $cp, $this->zone2, true ) ) {
-			return 2;
-		}
-		if ( in_array( substr( $cp, 0, 2 ), $this->zone3, true ) ) {
-			return 3;
-		}
-		return 4;
+		return 1;
 	}
 
 	/**
-	 * Calcule les frais. Équivalent de calculer() : mêmes clés, mêmes libellés, même ordre du détail.
-	 *
-	 * Clés ajoutées par rapport à la version JS (ignorées par la comparaison) :
-	 * motif (raison d'un refus), message, postes (montants par poste), delai_vrac.
+	 * Calcule les frais (tarif unique 20 € partout, sans livraison gratuite).
 	 *
 	 * @param array{codePostal?:string,belgique?:bool,lignes?:array,options?:array} $entree Entrée.
 	 */
@@ -188,62 +185,28 @@ final class BB_Livraison_Calcul {
 				'detail'   => $detail,
 				'cadeaux'  => $cadeaux,
 				'erreurs'  => array( self::ERREUR_ZONE ),
-				'motif'    => $motif ? $motif : 'cp',
-				'message'  => in_array( $motif, array( 'corse', 'outre-mer' ), true ) ? self::MESSAGE_NON_DESSERVI : '',
+				'motif'    => $motif ? $motif : 'corse',
+				'message'  => self::MESSAGE_NON_DESSERVI,
 			);
 		}
 
-		$zone = $this->zones[ $z ];
+		$zone        = $this->zones[ $z ];
+		$a_des_items = ( $palettes > 0 || $colis > 0 || $tonnes > 0 );
 
-		if ( $palettes >= 3 ) {
-			$detail[]  = array( 'Livraison', 0 );
-			$cadeaux[] = 'Livraison offerte';
-			$cadeaux[] = "1 boîte d'allume-feux";
-		} elseif ( 2 === $palettes ) {
-			$detail[]            = array( 'Livraison (2 palettes)', $zone['p2'] );
-			$frais              += $zone['p2'];
-			$postes['livraison'] = $zone['p2'];
-		} elseif ( 1 === $palettes ) {
-			$detail[]            = array( 'Livraison (1 palette)', $zone['p1'] );
-			$frais              += $zone['p1'];
-			$postes['livraison'] = $zone['p1'];
-		} elseif ( $colis > 0 ) {
-			$detail[]            = array( 'Livraison (colis)', $zone['colis'] );
-			$frais              += $zone['colis'];
-			$postes['livraison'] = $zone['colis'];
-		}
-
-		if ( $tonnes > 0 ) {
-			if ( $tonnes < 2 ) {
-				$erreurs[] = 'Vrac : minimum 2 tonnes';
-			}
-			if ( $tonnes >= 3 ) {
-				$detail[] = array( 'Forfait soufflage', 0 );
-			} else {
-				$detail[]            = array( 'Forfait soufflage', 35 );
-				$frais              += 35;
-				$postes['soufflage'] = 35.0;
-			}
+		if ( $a_des_items ) {
+			$tarif               = (float) $zone['p1'];
+			$detail[]            = array( 'Livraison (tarif unique)', $tarif );
+			$frais              += $tarif;
+			$postes['livraison'] = $tarif;
 		}
 
 		if ( ! empty( $options['confort'] ) && $palettes > 0 ) {
-			$p                 = $palettes >= 5 ? 0 : 20;
-			$detail[]          = array( 'Option confort', $p );
-			$frais            += $p;
-			$postes['confort'] = (float) $p;
-		}
-		if ( ! empty( $options['rangement'] ) && $zone['proche'] && $bois > 0 ) {
-			$detail[]            = array( 'Rangement', 20 * $bois );
-			$frais              += 20 * $bois;
-			$postes['rangement'] = (float) ( 20 * $bois );
-		}
-		if ( ! empty( $options['express'] ) && $zone['proche'] ) {
-			$detail[]          = array( 'Express 24 h', 20 );
-			$frais            += 20;
-			$postes['express'] = 20.0;
+			$detail[]          = array( 'Option confort', 20.0 );
+			$frais            += 20.0;
+			$postes['confort'] = 20.0;
 		}
 
-		$resultat = array(
+		return array(
 			'zone'                      => $z,
 			'nom'                       => $zone['nom'],
 			'delai'                     => $zone['delai'],
@@ -261,9 +224,5 @@ final class BB_Livraison_Calcul {
 			'optionsProchesDisponibles' => $zone['proche'],
 			'postes'                    => $postes,
 		);
-		if ( $tonnes > 0 ) {
-			$resultat['delai_vrac'] = self::DELAI_VRAC;
-		}
-		return $resultat;
 	}
 }

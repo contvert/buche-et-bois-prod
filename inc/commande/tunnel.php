@@ -29,8 +29,8 @@ const BB_CRENEAUX = array(
 	'indifferent' => array( 'Indifférent', 'Le premier disponible' ),
 );
 
-/** Libellés des étapes. */
-const BB_ETAPES = array( 'Panier', 'Coordonnées', 'Livraison', 'Paiement', 'Confirmation' );
+/** Libellés des étapes du tunnel simplifié. */
+const BB_ETAPES = array( 'Panier', 'Commande & paiement', 'Confirmation' );
 
 /**
  * Sommes-nous dans le tunnel ? (panier, commande, commande reçue)
@@ -40,14 +40,11 @@ function bb_dans_tunnel(): bool {
 }
 
 /**
- * Étape côté serveur : 0 panier, 1 coordonnées (début de la page commande), 4 confirmation.
+ * Étape côté serveur : 0 panier, 1 commande & paiement, 2 confirmation.
  */
 function bb_tunnel_etape(): int {
 	if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
-		return 4;
-	}
-	if ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-pay' ) ) {
-		return 3;
+		return 2;
 	}
 	return is_cart() ? 0 : 1;
 }
@@ -97,14 +94,38 @@ add_action(
  * @return array{lignes:array,palettes:int,rows:array,total:float,total_l:string,zone:?int,message:string}
  */
 function bb_tunnel_recap(): array {
-	$vide = array( 'lignes' => array(), 'palettes' => 0, 'rows' => array(), 'total' => 0.0, 'total_l' => bb_eur( 0 ), 'zone' => null, 'message' => '' );
+	$vide = array(
+		'lignes'         => array(),
+		'palettes'       => 0,
+		'rows'           => array(),
+		'coupons'        => array(),
+		'coupons_actifs' => function_exists( 'wc_coupons_enabled' ) && wc_coupons_enabled(),
+		'total'          => 0.0,
+		'total_l'        => bb_eur( 0 ),
+		'zone'           => 1,
+		'nom_zone'       => 'France métropolitaine (hors Corse) & Belgique – tarif unique',
+		'delai'          => BB_Livraison_Calcul::DELAI_UNIQUE,
+		'proche'         => false,
+		'message'        => '',
+		'options'        => bb_livraison_options(),
+	);
 	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return $vide;
 	}
-	$panier   = WC()->cart;
+
+	static $recalcul_en_cours = false;
+	$panier = WC()->cart;
+	if ( ! $recalcul_en_cours ) {
+		$recalcul_en_cours = true;
+		bb_livraison_assurer_pays_defaut();
+		bb_livraison_reinitialiser_cache();
+		$panier->calculate_shipping();
+		$panier->calculate_totals();
+		$recalcul_en_cours = false;
+	}
+
 	$lignes   = array();
 	$produits = 0.0;
-	$colis    = 0;
 	foreach ( $panier->get_cart() as $cle => $l ) {
 		if ( ! empty( $l['bb_offert'] ) ) {
 			continue;
@@ -112,10 +133,7 @@ function bb_tunnel_recap(): array {
 		$p         = $l['data'];
 		$total     = (float) $l['line_subtotal'] + (float) $l['line_subtotal_tax'];
 		$produits += $total;
-		if ( ! bb_est_palette( $p ) && 'vrac' !== bb_type_livraison( $p ) ) {
-			$colis += (int) $l['quantity'];
-		}
-		$lignes[] = array(
+		$lignes[]  = array(
 			'cle'     => $cle,
 			'id'      => $p->get_id(),
 			'name'    => bb_nom_court( bb_parent( $p ) ),
@@ -133,53 +151,38 @@ function bb_tunnel_recap(): array {
 	$ok       = 'ok';
 	$rows     = array( array( 'a' => 'Produits', 'b' => bb_eur( $produits ), 'st' => '' ) );
 
+	$frais_liv = 0.0;
 	if ( ! $res || null === $res['zone'] ) {
 		$message = $res['message'] ?? '';
-		$rows[]  = array( 'a' => 'Livraison', 'b' => $message ? 'non livrée' : 'code postal requis', 'st' => $message ? 'givre' : 'mu' );
+		$rows[]  = array( 'a' => 'Livraison', 'b' => $message ? 'non livrée' : bb_eur( BB_Livraison_Calcul::TARIF_UNIQUE ), 'st' => $message ? 'givre' : '' );
 	} else {
 		$p = $res['postes'];
-		if ( $palettes >= 3 ) {
-			$rows[] = array( 'a' => 'Livraison (' . $palettes . ' palettes)', 'b' => 'OFFERTE', 'st' => $ok );
-			$rows[] = array( 'a' => 'Boîte d\'allume-feux', 'b' => 'OFFERTE', 'st' => $ok );
-		} elseif ( $p['livraison'] > 0 ) {
-			$lib    = 2 === $palettes ? 'Livraison (2 palettes)' : ( 1 === $palettes ? 'Livraison (1 palette)' : 'Livraison (colis)' );
-			$rows[] = array( 'a' => $lib, 'b' => bb_eur( $p['livraison'] ), 'st' => '' );
-		}
-		if ( $palettes > 0 && $colis > 0 ) {
-			$rows[] = array( 'a' => 'Colis ajoutés à la palette', 'b' => 'sans frais', 'st' => $ok );
-		}
-		foreach ( $res['detail'] as list( $poste, $montant ) ) {
-			if ( 'Forfait soufflage' === $poste ) {
-				$rows[] = array( 'a' => 'Forfait soufflage', 'b' => $montant > 0 ? bb_eur( $montant ) : 'OFFERT', 'st' => $montant > 0 ? '' : $ok );
-			}
+		if ( ! empty( $lignes ) && $p['livraison'] > 0 ) {
+			$frais_liv = (float) $p['livraison'];
+			$rows[]    = array( 'a' => 'Livraison (3 à 5 jours max)', 'b' => bb_eur( $frais_liv ), 'st' => '' );
 		}
 		if ( null !== $p['confort'] ) {
-			$rows[] = array( 'a' => 'Option confort', 'b' => $p['confort'] > 0 ? bb_eur( $p['confort'] ) : 'OFFERTE', 'st' => $p['confort'] > 0 ? '' : $ok );
-		}
-		if ( null !== $p['rangement'] ) {
-			$rows[] = array( 'a' => 'Rangement (' . (int) ( $p['rangement'] / 20 ) . ' pal.)', 'b' => bb_eur( $p['rangement'] ), 'st' => '' );
-		}
-		if ( null !== $p['express'] ) {
-			$rows[] = array( 'a' => 'Express 24 h', 'b' => bb_eur( $p['express'] ), 'st' => '' );
+			$frais_liv += (float) $p['confort'];
+			$rows[]     = array( 'a' => 'Option confort', 'b' => bb_eur( (float) $p['confort'] ), 'st' => '' );
 		}
 	}
 
-	// Le total est celui de WooCommerce (produits + livraison + frais − remises), recalculé si besoin.
-	if ( ! did_action( 'woocommerce_after_calculate_totals' ) ) {
-		$panier->calculate_totals();
-	}
-	$coupons = array();
+	$coupons    = array();
+	$remise_tot = 0.0;
 	foreach ( $panier->get_applied_coupons() as $code ) {
-		$remise = (float) $panier->get_coupon_discount_amount( $code, false );
-		$remise_l = $remise > 0 ? '−' . bb_eur( $remise ) : 'Appliqué';
-		$rows[]   = array( 'a' => 'Remise (' . strtoupper( $code ) . ')', 'b' => $remise_l, 'st' => $ok );
-		$coupons[] = array(
+		$remise      = (float) $panier->get_coupon_discount_amount( $code, false );
+		$remise_tot += $remise;
+		$remise_l    = $remise > 0 ? '−' . bb_eur( $remise ) : 'Appliqué';
+		$rows[]      = array( 'a' => 'Remise (' . strtoupper( $code ) . ')', 'b' => $remise_l, 'st' => $ok );
+		$coupons[]   = array(
 			'code'      => strtoupper( $code ),
 			'code_brut' => $code,
 			'remise_l'  => $remise_l,
 		);
 	}
-	$total = (float) $panier->get_total( 'edit' );
+	$total_wc = (float) $panier->get_total( 'edit' );
+	$attendu  = max( 0.0, $produits + $frais_liv - $remise_tot );
+	$total    = ( ! empty( $lignes ) && abs( $total_wc - $attendu ) > 0.01 && empty( $res['message'] ) ) ? $attendu : $total_wc;
 	return array(
 		'lignes'         => $lignes,
 		'palettes'       => $palettes,
@@ -188,10 +191,10 @@ function bb_tunnel_recap(): array {
 		'coupons_actifs' => function_exists( 'wc_coupons_enabled' ) && wc_coupons_enabled(),
 		'total'          => $total,
 		'total_l'        => bb_eur( $total ),
-		'zone'           => $res['zone'] ?? null,
+		'zone'           => $res['zone'] ?? 1,
 		'nom_zone'       => $res ? ( $res['nom'] ?? '' ) : '',
-		'delai'          => $res ? ( ! empty( $res['delai_vrac'] ) ? $res['delai_vrac'] : ( $res['delai'] ?? '' ) ) : '',
-		'proche'         => (bool) ( $res['proche'] ?? false ),
+		'delai'          => $res ? ( $res['delai'] ?? BB_Livraison_Calcul::DELAI_UNIQUE ) : BB_Livraison_Calcul::DELAI_UNIQUE,
+		'proche'         => false,
 		'message'        => $res['message'] ?? '',
 		'options'        => bb_livraison_options(),
 	);
@@ -286,37 +289,16 @@ add_filter(
 	}
 );
 
-/* Champs propres : accès camion et créneau préféré (validés sur une liste fermée). */
-add_action(
-	'woocommerce_checkout_process',
-	static function () {
-		// Nonce de commande vérifié par WooCommerce.
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$acces   = sanitize_key( (string) wp_unslash( $_POST['bb_acces'] ?? '' ) );
-		$creneau = sanitize_key( (string) wp_unslash( $_POST['bb_creneau'] ?? '' ) );
-		// phpcs:enable
-		if ( ! isset( BB_ACCES[ $acces ] ) ) {
-			wc_add_notice( 'Merci d’indiquer l’accès pour le camion.', 'error', array( 'id' => 'bb_acces' ) );
-		}
-		if ( ! isset( BB_CRENEAUX[ $creneau ] ) ) {
-			wc_add_notice( 'Merci d’indiquer votre préférence de créneau.', 'error', array( 'id' => 'bb_creneau' ) );
-		}
-	}
-);
-
+/* Champs propres : accès camion et créneau préféré (valeurs par défaut tolérantes). */
 add_action(
 	'woocommerce_checkout_create_order',
 	static function ( WC_Order $commande ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$acces   = sanitize_key( (string) wp_unslash( $_POST['bb_acces'] ?? '' ) );
-		$creneau = sanitize_key( (string) wp_unslash( $_POST['bb_creneau'] ?? '' ) );
+		$acces   = sanitize_key( (string) wp_unslash( $_POST['bb_acces'] ?? 'facile' ) );
+		$creneau = sanitize_key( (string) wp_unslash( $_POST['bb_creneau'] ?? 'indifferent' ) );
 		// phpcs:enable
-		if ( isset( BB_ACCES[ $acces ] ) ) {
-			$commande->update_meta_data( '_bb_acces', $acces );
-		}
-		if ( isset( BB_CRENEAUX[ $creneau ] ) ) {
-			$commande->update_meta_data( '_bb_creneau', $creneau );
-		}
+		$commande->update_meta_data( '_bb_acces', isset( BB_ACCES[ $acces ] ) ? $acces : 'facile' );
+		$commande->update_meta_data( '_bb_creneau', isset( BB_CRENEAUX[ $creneau ] ) ? $creneau : 'indifferent' );
 	}
 );
 
@@ -331,7 +313,7 @@ function bb_commande_infos_livraison( WC_Order $commande ): array {
 	$creneau = (string) $commande->get_meta( '_bb_creneau' );
 	$liv     = (array) $commande->get_meta( '_bb_livraison' );
 	if ( ! empty( $liv['nom'] ) ) {
-		$infos['Zone'] = $liv['nom'] . ' · ' . ( ! empty( $liv['delai_vrac'] ) ? $liv['delai_vrac'] : $liv['delai'] );
+		$infos['Livraison'] = $liv['nom'] . ' · ' . ( $liv['delai'] ?? BB_Livraison_Calcul::DELAI_UNIQUE );
 	}
 	if ( isset( BB_ACCES[ $acces ] ) ) {
 		$infos['Accès camion'] = BB_ACCES[ $acces ][0] . ' (' . BB_ACCES[ $acces ][1] . ')';
@@ -341,7 +323,7 @@ function bb_commande_infos_livraison( WC_Order $commande ): array {
 	}
 	$options = array_keys( array_filter( (array) ( $liv['options'] ?? array() ) ) );
 	if ( $options ) {
-		$infos['Options'] = implode( ', ', array_map( static fn( $o ) => array( 'confort' => 'Livraison confort', 'rangement' => 'Rangement', 'express' => 'Express 24 h' )[ $o ] ?? $o, $options ) );
+		$infos['Options'] = implode( ', ', array_map( static fn( $o ) => array( 'confort' => 'Livraison confort' )[ $o ] ?? $o, $options ) );
 	}
 	return $infos;
 }
@@ -369,15 +351,21 @@ add_filter(
 	3
 );
 
-/* Bouton final : « Payer 593 € » (maquette). */
+/* Bouton final : « Payer XXX € ». */
 add_filter(
 	'woocommerce_order_button_text',
 	static function (): string {
-		return ( function_exists( 'WC' ) && WC()->cart ) ? 'Payer ' . bb_eur( (float) WC()->cart->get_total( 'edit' ) ) : 'Payer';
+		if ( function_exists( 'WC' ) && WC()->cart ) {
+			$recap = bb_tunnel_recap();
+			if ( $recap['total'] > 0 ) {
+				return 'Payer ' . bb_eur( (float) $recap['total'] );
+			}
+		}
+		return 'Payer';
 	}
 );
 
-/* Le paiement s'affiche à l'étape 4, pas dans le récapitulatif. */
+/* Le paiement s'affiche dans la colonne principale, pas dans le récapitulatif. */
 remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20 );
 
 /* Confirmation : le récapitulatif de la maquette remplace le tableau de détails par défaut. */

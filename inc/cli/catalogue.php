@@ -531,7 +531,15 @@ class BB_CLI_Catalogue {
 					$variation->set_sku( $sku_v );
 				}
 				$variation->set_attributes( $attrs );
-				$variation->set_regular_price( (string) $opt['price'] );
+				$prix_barre = isset( $opt['regular_price'] ) && null !== $opt['regular_price'] ? (float) $opt['regular_price'] : null;
+				if ( null !== $prix_barre && $prix_barre > (float) $opt['price'] ) {
+					$variation->set_regular_price( (string) $prix_barre );
+					$variation->set_sale_price( (string) $opt['price'] );
+				} else {
+					$variation->set_regular_price( (string) $opt['price'] );
+					$variation->set_sale_price( '' );
+				}
+				$variation->set_price( (string) $opt['price'] );
 				$variation->set_status( 'publish' );
 				$variation->set_stock_status( 'instock' );
 				$variation->set_menu_order( $index );

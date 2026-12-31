@@ -141,6 +141,12 @@ add_filter(
 	static function ( $settings ) {
 		if ( is_array( $settings ) ) {
 			$settings['adaptive_pricing'] = 'no';
+			if ( ! isset( $settings['payment_request'] ) || '' === $settings['payment_request'] ) {
+				$settings['payment_request'] = 'yes';
+			}
+			if ( empty( $settings['payment_request_button_locations'] ) ) {
+				$settings['payment_request_button_locations'] = array( 'product', 'cart', 'checkout' );
+			}
 		}
 		return $settings;
 	}

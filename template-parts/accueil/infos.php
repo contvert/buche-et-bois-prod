@@ -22,16 +22,16 @@ $bb_guides = array(
 	array( 'Combustible', 'Sec ou extra sec ?', 'bb-g-graindark', 'sec-extra-sec' ),
 );
 $bb_faq = array(
-	array( 'Quels sont les délais de livraison ?', 'Bois et bûches compressées : 5 à 10 jours ouvrés. Granulés en sacs : 7 à 12 jours ouvrés. Vrac : environ 3 à 4 semaines. On vous appelle 48 h avant pour fixer un créneau.' ),
-	array( 'Où livrez-vous ?', 'Toute la France métropolitaine (hors Corse) et la Belgique, en bordure de propriété.' ),
+	array( 'Quels sont les délais et frais de livraison ?', 'Tarif unique de 20 € partout en France métropolitaine (hors Corse) et en Belgique. Délai garanti : livré en 3 à 5 jours maximum, avec prise de RDV téléphonique avant livraison.' ),
+	array( 'Où livrez-vous ?', 'Toute la France métropolitaine (hors Corse) et la Belgique, au tarif fixe unique de 20 €.' ),
 	array( 'Sec ou extra sec ?', 'Sec : humidité inférieure à 23 %, pour tous les foyers. Extra sec : inférieure à 15 %, allumage instantané et rendement maximal.' ),
-	array( 'Ma palette est abîmée, que faire ?', 'Photos, réserves sur le bon de livraison avant de signer, puis contact SAV sous 48 h.' ),
+	array( 'Quelle garantie proposez-vous ?', 'Garantie Satisfait ou remboursé. En cas de non-conformité ou dommage à la réception, contactez notre conseiller au ' . bb_contact( 'telephone_affiche' ) . '.' ),
 );
 $bb_reassurance = array(
-	array( 'Livraison ≤ 35 €', 'Offerte dès 3 palettes', 'M2 7h11v9H2zM13 10h4l4 3v3h-8M6 19.5a1.8 1.8 0 1 0 0-.1M17 19.5a1.8 1.8 0 1 0 0-.1' ),
-	array( 'Paiement sécurisé', '3D Secure · CB ou virement', 'M4 10h16v11H4zM8 10V7a4 4 0 0 1 8 0v3' ),
-	array( 'Garantie 48 h', 'Conformité à la réception', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' ),
-	array( 'Un humain au bout du fil', bb_contact( 'telephone_affiche' ), 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z' ),
+	array( 'Livraison unique 20 €', 'Livré en 3 à 5 jours max · FR & BE', 'M2 7h11v9H2zM13 10h4l4 3v3h-8M6 19.5a1.8 1.8 0 1 0 0-.1M17 19.5a1.8 1.8 0 1 0 0-.1' ),
+	array( 'Satisfait ou remboursé', 'Garantie à la réception', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' ),
+	array( 'Paiement 3D Secure', 'CB, Apple/Google Pay, PayPal, SEPA', 'M4 10h16v11H4zM8 10V7a4 4 0 0 1 8 0v3' ),
+	array( 'Prise de RDV téléphonique', bb_contact( 'telephone_affiche' ), 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z' ),
 );
 ?>
 <section id="livraison" class="bb-sec" data-bb-estimation>
@@ -55,13 +55,13 @@ $bb_reassurance = array(
 					<span class="ac-zone__k"><?php echo esc_html( $bb_z['n'] . ' · ' . $bb_z['delay'] ); ?></span>
 					<strong class="ac-zone__nom"><?php echo esc_html( $bb_z['name'] ); ?></strong>
 					<span class="ac-zone__prix"><?php echo esc_html( bb_eur( $bb_z['p1'] ) ); ?></span>
-					<span class="ac-zone__det">1 palette · 2 palettes <?php echo esc_html( bb_eur( $bb_z['p2'] ) ); ?> · 3+ offerte</span>
+					<span class="ac-zone__det">Tarif fixe unique partout · France métropolitaine (hors Corse) &amp; Belgique</span>
 				</div>
 			<?php endforeach; ?>
 		</div>
 		<div class="bb-rv ac-liv__modes">
-			<div class="ac-mode"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D2232A" stroke-width="2" stroke-linecap="square"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg><div><strong>Livraison classique</strong><p>Palette déposée au pied du camion. On vous appelle 48 h avant pour fixer le créneau.</p></div></div>
-			<div class="ac-mode ac-mode--orange"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E0F08" stroke-width="2" stroke-linecap="square"><path d="M4 20V6h6l3 6v8M13 16h7M18 4v12M18 16v4M4 20h9"></path></svg><div><strong>Livraison confort · +20 €</strong><p>Chariot élévateur pour les accès difficiles, jusqu'à ~15 m. Offerte dès 5 palettes.</p></div></div>
+			<div class="ac-mode"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D2232A" stroke-width="2" stroke-linecap="square"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg><div><strong>Livraison unique · 20 €</strong><p>Livré en 3 à 5 jours maximum partout en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison.</p></div></div>
+			<div class="ac-mode ac-mode--orange"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E0F08" stroke-width="2" stroke-linecap="square"><path d="M4 20V6h6l3 6v8M13 16h7M18 4v12M18 16v4M4 20h9"></path></svg><div><strong>Livraison confort · +20 €</strong><p>Chariot élévateur pour les accès difficiles, palette posée jusqu'à ~15 m.</p></div></div>
 		</div>
 		<a href="<?php echo esc_url( bb_url( 'livraison' ) ); ?>" class="bb-lien-fort ac-seul">Tarifs complets, options et délais →</a>
 	</div>

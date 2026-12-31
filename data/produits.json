@@ -28,8 +28,9 @@
             "Longueur": "25 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 239,
-          "type_livraison": "bois"
+          "prix_ttc": 178,
+          "type_livraison": "bois",
+          "prix_barre": 299
         },
         {
           "sku": "BB-BES-25-13",
@@ -37,8 +38,9 @@
             "Longueur": "25 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 167,
-          "type_livraison": "bois"
+          "prix_ttc": 128,
+          "type_livraison": "bois",
+          "prix_barre": 209
         },
         {
           "sku": "BB-BES-30-20",
@@ -46,8 +48,9 @@
             "Longueur": "30 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 228,
-          "type_livraison": "bois"
+          "prix_ttc": 168,
+          "type_livraison": "bois",
+          "prix_barre": 285
         },
         {
           "sku": "BB-BES-30-13",
@@ -55,8 +58,9 @@
             "Longueur": "30 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 159,
-          "type_livraison": "bois"
+          "prix_ttc": 118,
+          "type_livraison": "bois",
+          "prix_barre": 199
         },
         {
           "sku": "BB-BES-40-20",
@@ -64,8 +68,9 @@
             "Longueur": "40 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 215,
-          "type_livraison": "bois"
+          "prix_ttc": 158,
+          "type_livraison": "bois",
+          "prix_barre": 269
         },
         {
           "sku": "BB-BES-40-13",
@@ -73,8 +78,9 @@
             "Longueur": "40 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 151,
-          "type_livraison": "bois"
+          "prix_ttc": 114,
+          "type_livraison": "bois",
+          "prix_barre": 189
         },
         {
           "sku": "BB-BES-50-20",
@@ -82,8 +88,9 @@
             "Longueur": "50 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 207,
-          "type_livraison": "bois"
+          "prix_ttc": 148,
+          "type_livraison": "bois",
+          "prix_barre": 259
         },
         {
           "sku": "BB-BES-50-13",
@@ -91,8 +98,9 @@
             "Longueur": "50 cm",
             "Volume": "1,3 m³"
           },
-          "prix_ttc": 148,
-          "type_livraison": "bois"
+          "prix_ttc": 108,
+          "type_livraison": "bois",
+          "prix_barre": 185
         }
       ]
     },
@@ -123,8 +131,9 @@
             "Longueur": "25 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 220,
-          "type_livraison": "bois"
+          "prix_ttc": 138,
+          "type_livraison": "bois",
+          "prix_barre": 275
         },
         {
           "sku": "BB-BS-33-17",
@@ -132,8 +141,9 @@
             "Longueur": "33 cm",
             "Volume": "ballot 1,7 m³"
           },
-          "prix_ttc": 175,
-          "type_livraison": "bois"
+          "prix_ttc": 98,
+          "type_livraison": "bois",
+          "prix_barre": 219
         },
         {
           "sku": "BB-BS-33-20",
@@ -141,8 +151,9 @@
             "Longueur": "33 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 204,
-          "type_livraison": "bois"
+          "prix_ttc": 128,
+          "type_livraison": "bois",
+          "prix_barre": 255
         },
         {
           "sku": "BB-BS-40-20",
@@ -150,8 +161,9 @@
             "Longueur": "40 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 191,
-          "type_livraison": "bois"
+          "prix_ttc": 118,
+          "type_livraison": "bois",
+          "prix_barre": 239
         },
         {
           "sku": "BB-BS-50-20",
@@ -159,8 +171,9 @@
             "Longueur": "50 cm",
             "Volume": "2 m³"
           },
-          "prix_ttc": 183,
-          "type_livraison": "bois"
+          "prix_ttc": 108,
+          "type_livraison": "bois",
+          "prix_barre": 229
         }
       ]
     },
@@ -198,7 +211,7 @@
           "attributs": {
             "Conditionnement": "24 packs"
           },
-          "prix_ttc": 76,
+          "prix_ttc": 79,
           "type_livraison": "colis"
         },
         {
@@ -206,7 +219,7 @@
           "attributs": {
             "Conditionnement": "48 packs"
           },
-          "prix_ttc": 148,
+          "prix_ttc": 155,
           "type_livraison": "colis"
         },
         {
@@ -214,7 +227,7 @@
           "attributs": {
             "Conditionnement": "Palette 96 packs"
           },
-          "prix_ttc": 287,
+          "prix_ttc": 329,
           "type_livraison": "pal"
         }
       ]
@@ -243,7 +256,7 @@
           "attributs": {
             "Conditionnement": "10 paquets"
           },
-          "prix_ttc": 24,
+          "prix_ttc": 25,
           "type_livraison": "colis"
         }
       ]
@@ -273,7 +286,7 @@
           "attributs": {
             "Conditionnement": "10 cartons"
           },
-          "prix_ttc": 64,
+          "prix_ttc": 65,
           "type_livraison": "colis"
         }
       ]
@@ -302,40 +315,45 @@
           "attributs": {
             "Conditionnement": "10 sacs"
           },
-          "prix_ttc": 44,
-          "type_livraison": "colis"
+          "prix_ttc": 47,
+          "type_livraison": "colis",
+          "prix_barre": 55
         },
         {
           "sku": "BB-GP-2",
           "attributs": {
             "Conditionnement": "20 sacs"
           },
-          "prix_ttc": 87,
-          "type_livraison": "colis"
+          "prix_ttc": 93,
+          "type_livraison": "colis",
+          "prix_barre": 109
         },
         {
           "sku": "BB-GP-3",
           "attributs": {
             "Conditionnement": "30 sacs"
           },
-          "prix_ttc": 130,
-          "type_livraison": "colis"
+          "prix_ttc": 138,
+          "type_livraison": "colis",
+          "prix_barre": 162
         },
         {
           "sku": "BB-GP-4",
           "attributs": {
             "Conditionnement": "40 sacs"
           },
-          "prix_ttc": 172,
-          "type_livraison": "colis"
+          "prix_ttc": 183,
+          "type_livraison": "colis",
+          "prix_barre": 215
         },
         {
           "sku": "BB-GP-5",
           "attributs": {
             "Conditionnement": "Palette 66 sacs"
           },
-          "prix_ttc": 287,
-          "type_livraison": "pal"
+          "prix_ttc": 250,
+          "type_livraison": "pal",
+          "prix_barre": 359
         }
       ]
     },
@@ -363,40 +381,45 @@
           "attributs": {
             "Conditionnement": "10 sacs"
           },
-          "prix_ttc": 42,
-          "type_livraison": "colis"
+          "prix_ttc": 44,
+          "type_livraison": "colis",
+          "prix_barre": 52
         },
         {
           "sku": "BB-GC-2",
           "attributs": {
             "Conditionnement": "20 sacs"
           },
-          "prix_ttc": 82,
-          "type_livraison": "colis"
+          "prix_ttc": 88,
+          "type_livraison": "colis",
+          "prix_barre": 103
         },
         {
           "sku": "BB-GC-3",
           "attributs": {
             "Conditionnement": "30 sacs"
           },
-          "prix_ttc": 122,
-          "type_livraison": "colis"
+          "prix_ttc": 130,
+          "type_livraison": "colis",
+          "prix_barre": 153
         },
         {
           "sku": "BB-GC-4",
           "attributs": {
             "Conditionnement": "40 sacs"
           },
-          "prix_ttc": 162,
-          "type_livraison": "colis"
+          "prix_ttc": 173,
+          "type_livraison": "colis",
+          "prix_barre": 203
         },
         {
           "sku": "BB-GC-5",
           "attributs": {
             "Conditionnement": "Palette 70 sacs"
           },
-          "prix_ttc": 279,
-          "type_livraison": "pal"
+          "prix_ttc": 250,
+          "type_livraison": "pal",
+          "prix_barre": 349
         }
       ]
     },
@@ -413,17 +436,36 @@
         "vrac"
       ],
       "badge": "",
-      "description_courte": "Soufflés dans votre silo. Minimum 2 tonnes, soufflage offert dès 3 t.",
+      "description_courte": "Soufflés dans votre silo par camion souffleur. Livraison unique 20 €, délai garanti 3 à 5 jours max.",
       "attributs": [
         "Conditionnement"
       ],
       "variantes": [
         {
-          "sku": "BB-GV-1",
+          "sku": "BB-GV-1T",
           "attributs": {
             "Conditionnement": "1 tonne"
           },
-          "prix_ttc": 303,
+          "prix_ttc": 300,
+          "prix_barre": 379,
+          "type_livraison": "vrac"
+        },
+        {
+          "sku": "BB-GV-2T",
+          "attributs": {
+            "Conditionnement": "2 tonnes"
+          },
+          "prix_ttc": 500,
+          "prix_barre": 758,
+          "type_livraison": "vrac"
+        },
+        {
+          "sku": "BB-GV-3T",
+          "attributs": {
+            "Conditionnement": "3 tonnes"
+          },
+          "prix_ttc": 800,
+          "prix_barre": 1137,
           "type_livraison": "vrac"
         }
       ]

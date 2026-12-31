@@ -2,8 +2,9 @@
 /**
  * Méthode de livraison WooCommerce « Livraison Buche & bois ».
  *
- * Tarif = livraison palette / colis + forfait soufflage (vrac), selon BB_Livraison_Calcul.
- * Les options (confort, rangement, express) sont des frais séparés (voir livraison.php).
+ * Tarif unique : 20 € partout en France métropolitaine (hors Corse) & Belgique,
+ * livré en 3 à 5 jours maximum (tarif fixe, sans livraison gratuite).
+ * L'option confort est un frais séparé (voir livraison.php).
  *
  * @package buche-et-bois
  */
@@ -19,20 +20,20 @@ class BB_Methode_Livraison extends WC_Shipping_Method {
 	 * @param int $instance_id Instance dans une zone WooCommerce.
 	 */
 	public function __construct( $instance_id = 0 ) {
-		$this->id                 = 'bb_livraison';
-		$this->instance_id        = absint( $instance_id );
-		$this->method_title       = 'Livraison Buche & bois';
-		$this->method_description = 'Tarifs par zone (codes postaux et départements), offerte dès 3 palettes, forfait soufflage du vrac. Règles : data/livraison.json du thème.';
-		$this->supports           = array( 'shipping-zones', 'instance-settings' );
+		$this->id                   = 'bb_livraison';
+		$this->instance_id          = absint( $instance_id );
+		$this->method_title         = 'Livraison Buche & bois';
+		$this->method_description   = 'Tarif unique 20 € partout (France métropolitaine hors Corse & Belgique), livré en 3 à 5 jours max.';
+		$this->supports             = array( 'shipping-zones', 'instance-settings' );
 		$this->instance_form_fields = array(
 			'title' => array(
 				'title'   => 'Libellé',
 				'type'    => 'text',
-				'default' => 'Livraison',
+				'default' => 'Livraison (3 à 5 jours max)',
 			),
 		);
 		$this->init_settings();
-		$this->title = $this->get_option( 'title', 'Livraison' );
+		$this->title = $this->get_option( 'title', 'Livraison (3 à 5 jours max)' );
 		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
 
@@ -44,6 +45,9 @@ class BB_Methode_Livraison extends WC_Shipping_Method {
 	public function calculate_shipping( $package = array() ): void {
 		$destination = $package['destination'] ?? array();
 		$pays        = (string) ( $destination['country'] ?? '' );
+		if ( '' === $pays ) {
+			$pays = 'FR';
+		}
 		if ( ! in_array( $pays, array( 'FR', 'BE' ), true ) ) {
 			return;
 		}
@@ -56,24 +60,15 @@ class BB_Methode_Livraison extends WC_Shipping_Method {
 			)
 		);
 		if ( null === $res['zone'] ) {
-			return; // Corse, outre-mer ou code postal manquant : aucun tarif, message dédié.
+			return; // Corse ou outre-mer : aucun tarif, message dédié.
 		}
 
-		$cout     = (float) $res['postes']['livraison'] + (float) $res['postes']['soufflage'];
-		$libelle  = $res['palettes'] >= 3 ? 'Livraison offerte' : $this->title;
-		$meta     = array(
+		$cout    = (float) $res['postes']['livraison'] + (float) $res['postes']['soufflage'];
+		$libelle = 'Livraison (3 à 5 jours max)';
+		$meta    = array(
 			'Zone'  => $res['nom'],
 			'Délai' => $res['delai'],
 		);
-		if ( ! empty( $res['delai_vrac'] ) ) {
-			$meta['Délai vrac'] = $res['delai_vrac'];
-		}
-		foreach ( $res['detail'] as list( $poste, $montant ) ) {
-			if ( in_array( $poste, array( 'Option confort', 'Rangement', 'Express 24 h' ), true ) ) {
-				continue;
-			}
-			$meta[ $poste ] = $montant > 0 ? wc_format_decimal( $montant, 2 ) . ' €' : 'offert';
-		}
 
 		$this->add_rate(
 			array(

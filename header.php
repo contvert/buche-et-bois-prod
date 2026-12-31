@@ -29,6 +29,8 @@ $bb_messages = bb_messages_barre();
     analytics_storage: 'denied',
     wait_for_update: 500
   });
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
   (function(){
     var m = document.cookie.match(/(?:^|;\s*)bb_consent=([^;]+)/);
     if (m && /(?:^|&)v=1(?:&|$)/.test(m[1])) {

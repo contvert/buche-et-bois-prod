@@ -42,24 +42,26 @@ function bb_fiche( WC_Product $produit ): array {
 	$cle  = (string) $m( '_bb_id' );
 	$fam  = (string) $m( '_bb_famille' );
 
-	// Options sur 1 ou 2 niveaux, avec prix et stock réels.
+	// Options sur 1 ou 2 niveaux, avec prix, prix barré et stock réels.
 	$axes = array();
 	foreach ( (array) $m( '_bb_options', array() ) as $ai => $axe ) {
 		$opts = array();
 		foreach ( (array) $axe['opts'] as $o ) {
 			$v      = ! empty( $o['id'] ) ? wc_get_product( (int) $o['id'] ) : null;
 			$prix   = ( $v && $v->is_purchasable() && '' !== $v->get_price() ) ? (float) wc_get_price_including_tax( $v ) : null;
+			$barre  = ( $v && null !== $prix ) ? bb_prix_barre( $v ) : null;
 			$opts[] = array(
-				'id'     => $v ? $v->get_id() : 0,
-				'label'  => (string) $o['label'],
-				'note'   => (string) ( $v ? get_post_meta( $v->get_id(), '_bb_note', true ) : $o['note'] ),
-				'pal'    => $v ? bb_est_palette( $v ) : ! empty( $o['pal'] ),
-				'unit'   => (string) ( $v ? get_post_meta( $v->get_id(), '_bb_unite', true ) : $o['unit'] ),
-				'per'    => bb_prix_unitaire_propre( (string) ( $v ? get_post_meta( $v->get_id(), '_bb_prix_unitaire', true ) : $o['per'] ) ),
-				'price'     => $prix,
-				'stock'     => $v ? $v->is_in_stock() : true,
-				'stock_bas' => ( $v && function_exists( 'bb_variation_stock_bas' ) ) ? bb_variation_stock_bas( $v ) : false,
-				'tonnes'    => $v ? (float) get_post_meta( $v->get_id(), '_bb_tonnes', true ) : 0,
+				'id'            => $v ? $v->get_id() : 0,
+				'label'         => (string) $o['label'],
+				'note'          => (string) ( $v ? get_post_meta( $v->get_id(), '_bb_note', true ) : $o['note'] ),
+				'pal'           => $v ? bb_est_palette( $v ) : ! empty( $o['pal'] ),
+				'unit'          => (string) ( $v ? get_post_meta( $v->get_id(), '_bb_unite', true ) : $o['unit'] ),
+				'per'           => bb_prix_unitaire_propre( (string) ( $v ? get_post_meta( $v->get_id(), '_bb_prix_unitaire', true ) : $o['per'] ) ),
+				'price'         => $prix,
+				'regular_price' => $barre,
+				'stock'         => $v ? $v->is_in_stock() : true,
+				'stock_bas'     => ( $v && function_exists( 'bb_variation_stock_bas' ) ) ? bb_variation_stock_bas( $v ) : false,
+				'tonnes'        => $v ? (float) get_post_meta( $v->get_id(), '_bb_tonnes', true ) : 0,
 			);
 		}
 		$axes[] = array( 'k' => $axe['k'], 'label' => (string) $axe['label'], 'note' => (string) $axe['note'], 'opts' => $opts );
@@ -126,8 +128,9 @@ function bb_fiche( WC_Product $produit ): array {
 		$fx   = (array) get_post_meta( $px->get_id(), '_bb_options', true );
 		$a0   = $fx[0] ?? array( 'label' => '', 'opts' => array() );
 		$o0   = $a0['opts'][0] ?? array();
-		$v0   = ! empty( $o0['id'] ) ? wc_get_product( (int) $o0['id'] ) : null;
-		$prix = ( $v0 && $v0->is_purchasable() && '' !== $v0->get_price() ) ? (float) wc_get_price_including_tax( $v0 ) : null;
+		$v0    = ! empty( $o0['id'] ) ? wc_get_product( (int) $o0['id'] ) : null;
+		$prix  = ( $v0 && $v0->is_purchasable() && '' !== $v0->get_price() ) ? (float) wc_get_price_including_tax( $v0 ) : null;
+		$barre = ( $v0 && null !== $prix ) ? bb_prix_barre( $v0 ) : null;
 		$f['xs'][] = array(
 			'n'     => bb_nom_court( $px ),
 			'cle'   => $x,
@@ -135,9 +138,10 @@ function bb_fiche( WC_Product $produit ): array {
 			'tx'    => 'bb-' . bb_texture( $px ),
 			'image' => bb_image_produit( $x, 'carte' ),
 			'p'     => null !== $prix ? bb_eur( $prix ) : 'Sur devis',
-			'f'   => ( $a0['label'] ? $a0['label'] . ' · ' : '' ) . ( $o0['label'] ?? '' ),
-			'id'  => $v0 ? $v0->get_id() : 0,
-			'can' => null !== $prix,
+			'pb'    => null !== $barre ? bb_eur( $barre ) : '',
+			'f'     => ( $a0['label'] ? $a0['label'] . ' · ' : '' ) . ( $o0['label'] ?? '' ),
+			'id'    => $v0 ? $v0->get_id() : 0,
+			'can'   => null !== $prix,
 		);
 	}
 
@@ -165,7 +169,15 @@ function bb_fiche_grille( array $f, array $grille ): ?array {
 	}
 	$heads = (array) ( $grille['heads'] ?? array() );
 	$rows  = array();
-	$prix  = static fn( $o ) => null !== $o['price'] ? bb_eur( $o['price'] ) : '[PRIX]';
+	$prix  = static function ( $o ) {
+		if ( null === $o['price'] ) {
+			return '[PRIX]';
+		}
+		if ( ! empty( $o['regular_price'] ) && (float) $o['regular_price'] > (float) $o['price'] ) {
+			return array( 'barre' => bb_eur( (float) $o['regular_price'] ), 'prix' => bb_eur( (float) $o['price'] ) );
+		}
+		return bb_eur( (float) $o['price'] );
+	};
 
 	if ( 'bes' === $f['cle'] ) {
 		// Longueur | 1,3 m³ | 2 m³ | Économie au m³
@@ -182,11 +194,10 @@ function bb_fiche_grille( array $f, array $grille ): ?array {
 			}
 		}
 	} elseif ( $f['vrac'] ) {
-		// Quantité | Granulés | Soufflage | Total TTC
+		// Quantité | Prix TTC | Prix / tonne | Livraison
+		$heads = array( 'Quantité', 'Prix TTC', 'Prix / tonne', 'Livraison' );
 		foreach ( $f['a1'][0]['opts'] as $o ) {
-			$t       = (int) $o['tonnes'];
-			$souffle = $t >= 3 ? 0 : 35;
-			$rows[]  = array( $t . ' t', $prix( $o ), $souffle ? '35 €' : 'Offert', null !== $o['price'] ? bb_eur( $o['price'] + $souffle ) : '[PRIX]' );
+			$rows[] = array( $o['label'], $prix( $o ), $o['per'] ? $o['per'] : '—', '20 €' );
 		}
 	} else {
 		// Format | Prix TTC | Prix unitaire | Envoi

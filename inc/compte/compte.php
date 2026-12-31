@@ -32,7 +32,7 @@ add_action(
 	20
 );
 
-add_filter( 'woocommerce_create_account_default_checked', '__return_true' );
+add_filter( 'woocommerce_create_account_default_checked', '__return_false' );
 
 add_filter(
 	'woocommerce_registration_error_email_exists',

@@ -55,7 +55,7 @@ $bb_suivi  = is_user_logged_in() ? $order->get_view_order_url() : bb_url( 'aide'
 			?>
 			<ol class="tu-suite">
 				<?php
-				$bb_suite = array( 'Confirmation par e-mail', 'Préparation de la palette', 'Appel 48 h avant', 'Livraison' );
+				$bb_suite = array( 'Confirmation par e-mail', 'Préparation de votre commande', 'Prise de RDV téléphonique', 'Livraison (3 à 5 jours max)' );
 				foreach ( $bb_suite as $bb_i => $bb_t ) :
 					?>
 					<li class="<?php echo 0 === $bb_i ? 'est-faite' : ''; ?>"><span class="tu-mono"><?php echo esc_html( sprintf( '%02d', $bb_i + 1 ) ); ?></span><strong><?php echo esc_html( $bb_t ); ?></strong></li>

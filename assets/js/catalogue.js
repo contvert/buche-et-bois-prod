@@ -128,7 +128,13 @@ if (racine) {
     const i = choix.get(c.id) ?? 0;
     const f = c.formats[i];
     const prix = $('[data-bb-prix]', el);
+    const prixBarre = $('[data-bb-prix-barre]', el);
     prix.textContent = f ? eur(f.prix) : '[PRIX]';
+    if (prixBarre) {
+      const aBarre = f && f.prix_barre != null && Number(f.prix_barre) > Number(f.prix);
+      prixBarre.textContent = aBarre ? eur(f.prix_barre) : '';
+      prixBarre.hidden = !aBarre;
+    }
     $('[data-bb-sub]', el).textContent = f ? 'TTC · ' + f.libelle : 'Prix à compléter';
     if (animer) { prix.classList.remove('est-change'); void prix.offsetWidth; prix.classList.add('est-change'); }
     $$('[role="radio"]', el).forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
@@ -166,6 +172,12 @@ if (racine) {
     const i = choix.get(c.id) ?? 0;
     const f = c.formats[i];
     $('[data-bb-apercu-prix]', dialogue).textContent = f ? eur(f.prix) : '[PRIX]';
+    const pb = $('[data-bb-apercu-prix-barre]', dialogue);
+    if (pb) {
+      const aBarre = f && f.prix_barre != null && Number(f.prix_barre) > Number(f.prix);
+      pb.textContent = aBarre ? eur(f.prix_barre) : '';
+      pb.hidden = !aBarre;
+    }
     const zone = $('[data-bb-apercu-fmts]', dialogue);
     zone.textContent = '';
     if (c.formats.length > 1) {

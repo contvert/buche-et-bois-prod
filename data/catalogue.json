@@ -28,42 +28,50 @@
       "fmts": [
         {
           "l": "25 cm · 2 m³",
-          "p": 239,
+          "p": 178,
+          "pb": 299,
           "pal": true
         },
         {
           "l": "25 cm · 1,3 m³",
-          "p": 167,
+          "p": 128,
+          "pb": 209,
           "pal": true
         },
         {
           "l": "30 cm · 2 m³",
-          "p": 228,
+          "p": 168,
+          "pb": 285,
           "pal": true
         },
         {
           "l": "30 cm · 1,3 m³",
-          "p": 159,
+          "p": 118,
+          "pb": 199,
           "pal": true
         },
         {
           "l": "40 cm · 2 m³",
-          "p": 215,
+          "p": 158,
+          "pb": 269,
           "pal": true
         },
         {
           "l": "40 cm · 1,3 m³",
-          "p": 151,
+          "p": 114,
+          "pb": 189,
           "pal": true
         },
         {
           "l": "50 cm · 2 m³",
-          "p": 207,
+          "p": 148,
+          "pb": 259,
           "pal": true
         },
         {
           "l": "50 cm · 1,3 m³",
-          "p": 148,
+          "p": 108,
+          "pb": 185,
           "pal": true
         }
       ]
@@ -94,27 +102,32 @@
       "fmts": [
         {
           "l": "33 cm · ballot 1,7 m³",
-          "p": 175,
+          "p": 98,
+          "pb": 219,
           "pal": true
         },
         {
           "l": "25 cm · 2 m³",
-          "p": 220,
+          "p": 138,
+          "pb": 275,
           "pal": true
         },
         {
           "l": "33 cm · 2 m³",
-          "p": 204,
+          "p": 128,
+          "pb": 255,
           "pal": true
         },
         {
           "l": "40 cm · 2 m³",
-          "p": 191,
+          "p": 118,
+          "pb": 239,
           "pal": true
         },
         {
           "l": "50 cm · 2 m³",
-          "p": 183,
+          "p": 108,
+          "pb": 229,
           "pal": true
         }
       ]
@@ -151,17 +164,17 @@
         },
         {
           "l": "24 packs",
-          "p": 76,
+          "p": 79,
           "pal": false
         },
         {
           "l": "48 packs",
-          "p": 148,
+          "p": 155,
           "pal": false
         },
         {
           "l": "Palette 96 packs",
-          "p": 287,
+          "p": 329,
           "pal": true
         }
       ]
@@ -191,7 +204,7 @@
       "fmts": [
         {
           "l": "10 paquets",
-          "p": 24,
+          "p": 25,
           "pal": false
         }
       ]
@@ -222,7 +235,7 @@
       "fmts": [
         {
           "l": "10 cartons",
-          "p": 64,
+          "p": 65,
           "pal": false
         }
       ]
@@ -252,27 +265,32 @@
       "fmts": [
         {
           "l": "10 sacs",
-          "p": 44,
+          "p": 47,
+          "pb": 55,
           "pal": false
         },
         {
           "l": "20 sacs",
-          "p": 87,
+          "p": 93,
+          "pb": 109,
           "pal": false
         },
         {
           "l": "30 sacs",
-          "p": 130,
+          "p": 138,
+          "pb": 162,
           "pal": false
         },
         {
           "l": "40 sacs",
-          "p": 172,
+          "p": 183,
+          "pb": 215,
           "pal": false
         },
         {
           "l": "Palette 66 sacs",
-          "p": 287,
+          "p": 250,
+          "pb": 359,
           "pal": true
         }
       ]
@@ -302,27 +320,32 @@
       "fmts": [
         {
           "l": "10 sacs",
-          "p": 42,
+          "p": 44,
+          "pb": 52,
           "pal": false
         },
         {
           "l": "20 sacs",
-          "p": 82,
+          "p": 88,
+          "pb": 103,
           "pal": false
         },
         {
           "l": "30 sacs",
-          "p": 122,
+          "p": 130,
+          "pb": 153,
           "pal": false
         },
         {
           "l": "40 sacs",
-          "p": 162,
+          "p": 173,
+          "pb": 203,
           "pal": false
         },
         {
           "l": "Palette 70 sacs",
-          "p": 279,
+          "p": 250,
+          "pb": 349,
           "pal": true
         }
       ]
@@ -342,16 +365,29 @@
       "cond": [
         "vrac"
       ],
-      "desc": "Soufflés directement dans votre silo. Minimum 2 tonnes, soufflage offert dès 3 t.",
+      "desc": "Soufflés directement dans votre silo par camion souffleur. Livraison unique 20 €, délai garanti 3 à 5 jours max.",
       "specs": [
-        "MIN. 2 T",
-        "SOUFFLAGE"
+        "1 À 3 TONNES",
+        "CAMION SOUFFLEUR"
       ],
       "rel": 8,
       "fmts": [
         {
-          "l": "1 tonne (min. 2 t)",
-          "p": 303,
+          "l": "1 tonne",
+          "p": 300,
+          "pb": 379,
+          "pal": false
+        },
+        {
+          "l": "2 tonnes",
+          "p": 500,
+          "pb": 758,
+          "pal": false
+        },
+        {
+          "l": "3 tonnes",
+          "p": 800,
+          "pb": 1137,
           "pal": false
         }
       ]

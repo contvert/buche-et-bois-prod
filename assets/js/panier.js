@@ -1,6 +1,6 @@
-// Tunnel, étape 1 — Panier (ChantierCCommande, « 1 PANIER ») : quantités, suppression, « +1 palette »,
-// code postal / Belgique, options de livraison. Tout passe par la Store API ; le récapitulatif
-// (extension bb.recap, calculé par le serveur) est redessiné après chaque réponse.
+// Tunnel, étape 1 — Panier : quantités, suppression, code postal (facultatif) / Belgique, options.
+// Tout passe par la Store API ; le Total TTC (produits + livraison 20 €) se met à jour immédiatement
+// à chaque changement de quantité ou de code postal. Le bouton « Passer commande → » reste débloqué par défaut.
 import { esc } from './lib/config.js';
 import { modifier, retirer, majDestination, majExtension, appliquerCodePromo, retirerCodePromo, lirePanier } from './lib/panier.js';
 
@@ -50,26 +50,23 @@ if (racine) {
     });
     existantes.forEach(el => el.remove());
 
-    // Proposition « +1 palette »
-    const pal = recap.palettes;
-    $('[data-bb-upsell]', racine).hidden = !(pal > 0 && pal < 3);
-    if (pal < 3) $('[data-bb-upsell-t]', racine).textContent = `Plus que ${3 - pal} palette${3 - pal > 1 ? 's' : ''} pour la livraison offerte`;
-
-    // Zone, refus, options (rangement et express : zones 1 et 2 seulement)
-    $('[data-bb-zone]', racine).hidden = !recap.zone;
-    $('[data-bb-zone-nom]', racine).textContent = recap.nom_zone || '';
-    $('[data-bb-zone-delai]', racine).textContent = recap.delai || '';
+    // Zone (tarif unique 20 €) et refus éventuel (Corse / outre-mer uniquement)
+    const zoneEl = $('[data-bb-zone]', racine);
+    if (zoneEl) zoneEl.hidden = !!recap.message;
+    const zoneNom = $('[data-bb-zone-nom]', racine);
+    if (zoneNom && recap.nom_zone) zoneNom.textContent = recap.nom_zone;
+    const zoneDelai = $('[data-bb-zone-delai]', racine);
+    if (zoneDelai && recap.delai) zoneDelai.textContent = recap.delai;
     const refus = $('[data-bb-refus]', racine);
-    refus.hidden = !recap.message;
-    refus.textContent = recap.message || '';
+    if (refus) {
+      refus.hidden = !recap.message;
+      refus.textContent = recap.message || '';
+    }
+
     $$('[data-bb-option]', racine).forEach(cb => {
       const k = cb.dataset.bbOption;
-      const indispo = k !== 'confort' && !recap.proche;
-      cb.disabled = indispo;
-      cb.checked = !!recap.options?.[k] && !indispo;
-      const label = cb.closest('.tu-option');
-      label.classList.toggle('est-indisponible', indispo);
-      label.classList.toggle('est-choisie', cb.checked);
+      cb.checked = !!recap.options?.[k];
+      cb.closest('.tu-option')?.classList.toggle('est-choisie', cb.checked);
     });
 
     // Codes promo appliqués
@@ -80,25 +77,24 @@ if (racine) {
       promoTags.innerHTML = coupons.map(c => `<span class="tu-promo__tag"><span class="tu-mono">${esc(c.code)}</span> <span>(${esc(c.remise_l)})</span><button type="button" class="tu-promo__retirer" data-bb-promo-retirer="${esc(c.code_brut)}" aria-label="Retirer le code promo ${esc(c.code)}">×</button></span>`).join('');
     }
 
-    // Récapitulatif
+    // Récapitulatif : mise à jour immédiate des lignes, frais (20 €) et Total TTC.
     const r = $('[data-bb-recap]');
-    $('[data-bb-recap-lignes]', r).innerHTML = recap.lignes.map(l => `<div class="tu-recap__ligne"><span>${esc(l.q)} × ${esc(l.name)}<span class="tu-recap__fmt">${esc(l.fmt)}</span></span><strong>${esc(l.total_l)}</strong></div>`).join('');
-    $('[data-bb-recap-palmsg]', r).textContent = pal >= 3 ? 'Livraison offerte !' : `Encore ${3 - pal} palette${3 - pal > 1 ? 's' : ''} pour la livraison offerte`;
-    $('[data-bb-recap-paln]', r).textContent = Math.min(pal, 3);
-    $('[data-bb-recap-jauge]', r).style.width = Math.min(100, Math.round(pal / 3 * 100)) + '%';
-    $('[data-bb-recap-rows]', r).innerHTML = recap.rows.map(x => `<div class="tu-recap__row"><span>${esc(x.a)}</span><span class="${x.st ? 'est-' + esc(x.st) : ''}">${esc(x.b)}</span></div>`).join('');
-    $('[data-bb-recap-total]', r).textContent = recap.total_l;
+    if (r) {
+      $('[data-bb-recap-lignes]', r).innerHTML = recap.lignes.map(l => `<div class="tu-recap__ligne"><span>${esc(l.q)} × ${esc(l.name)}<span class="tu-recap__fmt">${esc(l.fmt)}</span></span><strong>${esc(l.total_l)}</strong></div>`).join('');
+      $('[data-bb-recap-rows]', r).innerHTML = recap.rows.map(x => `<div class="tu-recap__row"><span>${esc(x.a)}</span><span class="${x.st ? 'est-' + esc(x.st) : ''}">${esc(x.b)}</span></div>`).join('');
+      $('[data-bb-recap-total]', r).textContent = recap.total_l;
+    }
 
-    // « Passer commande » : il faut des articles et une zone livrée.
-    const pret = !vide && !!recap.zone;
-    if (pret) { passer.removeAttribute('aria-disabled'); bloque.hidden = true; } else passer.setAttribute('aria-disabled', 'true');
+    // « Passer commande → » : actif dès qu'il y a au moins un article (sauf Corse / outre-mer).
+    const pret = !vide && !recap.message;
+    if (pret) { passer.removeAttribute('aria-disabled'); bloque.hidden = true; }
+    else passer.setAttribute('aria-disabled', 'true');
   }
 
   async function action(promesse, ligne) {
     if (ligne) ligne.classList.add('est-occupee');
     try { rendre(await promesse); }
     catch (e) {
-      // Ligne déjà retirée (double clic, autre onglet) : on relit simplement le panier, sans alerte.
       if (!/invalid_key/.test(e.donnees?.code || '')) {
         console.error(e);
         bloque.textContent = 'La mise à jour n\'a pas abouti. Réessayez ou appelez-nous.';
@@ -119,30 +115,30 @@ if (racine) {
     else if (e.target.closest('[data-bb-l-suppr]')) action(retirer(cle), el);
   });
 
-  // +1 palette : on ajoute une unité à la première ligne palette (maquette).
-  $('[data-bb-upsell-ajout]', racine).addEventListener('click', () => {
-    const l = recap?.lignes.find(x => x.pal);
-    if (l) action(modifier(l.cle, l.q + 1));
-  });
-
-  /* ---------- Où livrer ? ---------- */
+  /* ---------- Code postal (facultatif) / Belgique ---------- */
   let minuteur = null;
-  const pays = () => (btnBe.getAttribute('aria-pressed') === 'true' ? 'BE' : 'FR');
+  const pays = () => (btnBe?.getAttribute('aria-pressed') === 'true' ? 'BE' : 'FR');
   function envoyerCp() {
-    const cp = champCp.value;
+    const cp = champCp ? champCp.value.trim().toUpperCase() : '';
+    const estRefus = pays() === 'FR' && (/^(20|97|98)/.test(cp) || /^2[AB]/.test(cp));
     const complet = pays() === 'BE' ? /^\d{4}$/.test(cp) : /^\d{5}$/.test(cp);
-    if (!complet && !/^20/.test(cp)) return;
-    try { if (pays() === 'FR' && cp.length === 5) { localStorage.setItem('bb_cp', cp); document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp } })); } } catch { /* rien */ }
+    if (cp && !complet && !estRefus) return;
+    try {
+      if (pays() === 'FR' && /^\d{5}$/.test(cp)) {
+        localStorage.setItem('bb_cp', cp);
+        document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp } }));
+      }
+    } catch { /* rien */ }
     action(majDestination(cp, pays()));
   }
-  champCp.addEventListener('input', () => {
-    champCp.value = champCp.value.replace(/\D/g, '').slice(0, 5);
+  champCp?.addEventListener('input', () => {
+    champCp.value = champCp.value.toUpperCase().replace(/[^0-9AB]/g, '').slice(0, 5);
     clearTimeout(minuteur);
-    minuteur = setTimeout(envoyerCp, 350);
+    minuteur = setTimeout(envoyerCp, 250);
   });
-  btnBe.addEventListener('click', () => {
+  btnBe?.addEventListener('click', () => {
     btnBe.setAttribute('aria-pressed', String(pays() !== 'BE'));
-    if (champCp.value) envoyerCp();
+    envoyerCp();
   });
   $$('[data-bb-option]', racine).forEach(cb => cb.addEventListener('change', () => {
     const donnees = {};
@@ -153,9 +149,11 @@ if (racine) {
   passer.addEventListener('click', e => {
     if (passer.getAttribute('aria-disabled') !== 'true') return;
     e.preventDefault();
-    bloque.textContent = !recap || recap.lignes.length === 0 ? 'Le bûcher est vide : ajoutez un produit pour commander.' : (recap.message || 'Indiquez votre code postal pour connaître votre livraison.');
+    bloque.textContent = !recap || recap.lignes.length === 0
+      ? 'Le bûcher est vide : ajoutez un produit pour commander.'
+      : (recap.message || 'Cette destination n’est pas desservie.');
     bloque.hidden = false;
-    if (recap && recap.lignes.length) champCp.focus();
+    if (recap && recap.lignes.length && champCp) champCp.focus();
   });
 
   // Code promo (appliquer / retirer)
@@ -211,9 +209,16 @@ if (racine) {
     });
   }
 
-  // Code postal déjà saisi ailleurs sur le site (accueil, fiche) : repris s'il manque ici.
+  // Synchronisation initiale (en cas de page mise en cache) + reprise éventuelle du code postal mémorisé.
   try {
     const memo = localStorage.getItem('bb_cp');
-    if (!champCp.value && memo) { champCp.value = memo; envoyerCp(); }
-  } catch { /* rien */ }
+    if (champCp && !champCp.value && memo) {
+      champCp.value = memo;
+      envoyerCp();
+    } else {
+      lirePanier().then(rendre).catch(() => {});
+    }
+  } catch {
+    lirePanier().then(rendre).catch(() => {});
+  }
 }

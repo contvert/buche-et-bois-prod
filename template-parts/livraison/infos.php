@@ -1,6 +1,6 @@
 <?php
 /**
- * Livraison : délais par produit, granulés en vrac, déroulé, FAQ, offre 3 palettes.
+ * Livraison : délais garantis, granulés en vrac, déroulé, FAQ, garantie Satisfait ou remboursé.
  *
  * @package buche-et-bois
  */
@@ -9,45 +9,45 @@ defined( 'ABSPATH' ) || exit;
 
 $bb_r = bb_livraison_page_regles();
 
-// Délais par produit : textes de la maquette (absents de livraison.json) ; vrac : délai du calcul partagé.
 $bb_delais = array(
-	array( 'Bois et bûches compressées', '5 à 10 jours ouvrés' ),
-	array( 'Granulés en sacs', '7 à 12 jours ouvrés' ),
-	array( 'Granulés en vrac', bb_livraison_page_ucfirst( $bb_r['delai_vrac'] ) ),
+	array( 'Bois de chauffage (sec & extra sec)', '3 à 5 jours max' ),
+	array( 'Bûches compressées', '3 à 5 jours max' ),
+	array( 'Granulés en sacs ou palettes', '3 à 5 jours max' ),
+	array( 'Granulés en vrac (camion souffleur)', '3 à 5 jours max' ),
 );
 $bb_vrac = array(
-	'Minimum de commande : ' . $bb_r['vrac_min'] . ' tonnes',
-	( null !== $bb_r['prix_tonne'] ? bb_eur( $bb_r['prix_tonne'] ) : '[PRIX]' ) . ' la tonne',
-	'Soufflage ' . ( null !== $bb_r['soufflage'] ? bb_eur( $bb_r['soufflage'] ) : '[PRIX]' ) . ', offert dès ' . $bb_r['soufflage_offert'] . ' tonnes',
-	'Délai : ' . $bb_r['delai_vrac'],
-	'Accès du camion au silo vérifié avec vous avant livraison',
+	'1 tonne : 300 € · 2 tonnes : 500 € · 3 tonnes : 800 €',
+	'Livraison unique : 20 € partout',
+	'Délai garanti : 3 à 5 jours maximum',
+	'Jusqu’à 30 m de tuyau entre le camion souffleur et le silo',
+	'Accès du camion vérifié par téléphone avant livraison',
 );
 $bb_etapes = array(
-	array( '01', 'Vous commandez', 'En ligne, par téléphone ou sur WhatsApp. Confirmation par e-mail.' ),
-	array( '02', 'On vous appelle', "48 h avant, pour fixer le créneau et vérifier l'accès." ),
-	array( '03', 'On livre', "Palette déposée devant chez vous, ou posée au chariot avec l'option confort." ),
-	array( '04', 'Vous vérifiez', 'Contrôlez la palette avant de signer. Une réserve ? Notez-la et prenez des photos.' ),
+	array( '01', 'Vous commandez', 'En ligne (paiement 3D Secure), par téléphone au ' . bb_contact( 'telephone_affiche' ) . ' ou sur WhatsApp.' ),
+	array( '02', 'Prise de RDV téléphonique', "Nous vous appelons avant la livraison pour fixer votre créneau et vérifier l'accès." ),
+	array( '03', 'Livraison en 3 à 5 jours max', "Palette ou commande déposée devant chez vous (ou au chariot avec l'option confort +20 €)." ),
+	array( '04', 'Satisfait ou remboursé', 'Vous contrôlez votre commande à réception : garantie Satisfait ou remboursé.' ),
 );
 $bb_faq = array(
-	array( 'Où livrez-vous ?', 'Toute la France métropolitaine, hors Corse, et la Belgique.' ),
-	array( 'Le livreur peut-il entrer chez moi ?', "La livraison standard se fait en bordure de propriété. Pour une dépose à un endroit précis, choisissez l'option confort ; pour un rangement du bois, l'option rangement (" . mb_strtolower( $bb_r['proches'] ) . ').' ),
-	array( 'Les colis ajoutés à une palette sont-ils payants ?', 'Non : les sacs et colis ajoutés à une commande palette voyagent sans frais.' ),
-	array( 'Puis-je choisir mon jour ?', "Nous vous appelons 48 h avant pour convenir d'un créneau avec vous." ),
-	array( 'Que faire si la palette est abîmée ?', "Notez des réserves précises sur le bon de livraison avant de signer, prenez des photos datées, puis signalez-le sous 48 h depuis la page d'aide." ),
+	array( 'Combien coûte la livraison ?', 'Le tarif est unique : 20 € TTC partout en France métropolitaine (hors Corse) et en Belgique, quel que soit votre code postal ou le nombre de palettes.' ),
+	array( 'Quel est le délai de livraison ?', 'Toutes les commandes sont livrées en 3 à 5 jours maximum, avec prise de rendez-vous téléphonique avant la livraison.' ),
+	array( 'Où livrez-vous ?', 'Toute la France métropolitaine (hors Corse) et la Belgique.' ),
+	array( 'Le livreur peut-il entrer chez moi ?', "La livraison standard se fait en bordure de propriété. Pour une dépose jusqu'à ~15 m (allée, cour, pente), ajoutez l'option confort (+20 €)." ),
+	array( 'Quelle est votre garantie ?', 'Toutes nos commandes bénéficient de la garantie Satisfait ou remboursé. En cas de souci à réception, notez vos réserves, prenez des photos et contactez-nous au ' . bb_contact( 'telephone_affiche' ) . '.' ),
 );
 ?>
 <section class="lv-sec lv-sec--blanc">
 	<div class="lv-duo">
 		<div class="lv-delais bb-rv">
-			<h2 class="bb-h2">Délais par produit</h2>
+			<h2 class="bb-h2">Délai garanti</h2>
 			<table class="lv-delais__table">
 				<tbody>
 					<?php foreach ( $bb_delais as list( $bb_k, $bb_v ) ) : ?>
-						<tr><th scope="row"><?php echo esc_html( $bb_k ); ?></th><td><?php echo esc_html( $bb_v ); ?></td></tr>
+						<tr><th scope="row"><?php echo esc_html( $bb_k ); ?></th><td><strong><?php echo esc_html( $bb_v ); ?></strong></td></tr>
 					<?php endforeach; ?>
 				</tbody>
 			</table>
-			<p class="lv-note">Délais indicatifs à compter de la confirmation de commande. Nous vous appelons toujours 48 h avant pour fixer le créneau.</p>
+			<p class="lv-note">Tarif unique de 20 € partout en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison.</p>
 		</div>
 		<div class="lv-vrac bb-rv bb-sur-sombre">
 			<span class="lv-vrac__k">Granulés en vrac</span>
@@ -75,7 +75,7 @@ $bb_faq = array(
 			<?php endforeach; ?>
 		</ol>
 		<div class="lv-reserve">
-			<p>Palette abîmée ou non conforme ? Notez vos réserves sur le bon avant de signer, prenez des photos datées, puis signalez-le sous 48 h.</p>
+			<p>Garantie <strong>Satisfait ou remboursé</strong> · Une question ? Appelez notre conseiller au <a href="tel:<?php echo esc_attr( bb_contact( 'telephone' ) ); ?>"><?php echo esc_html( bb_contact( 'telephone_affiche' ) ); ?></a>.</p>
 			<a href="<?php echo esc_url( bb_url( 'aide', 'reclamation' ) ); ?>">Signaler un problème →</a>
 		</div>
 	</div>
@@ -100,7 +100,7 @@ $bb_faq = array(
 
 <section class="lv-sec lv-offre">
 	<div class="lv-offre__in">
-		<h2 class="lv-offre__t"><?php echo (int) $bb_r['offerte']; ?> palettes =<br>livraison offerte.</h2>
+		<h2 class="lv-offre__t">Livraison 20 € ·<br>3 à 5 jours max.</h2>
 		<a href="<?php echo esc_url( bb_url( 'catalogue' ) ); ?>" class="bb-hb lv-offre__cta">Commander</a>
 	</div>
 </section>

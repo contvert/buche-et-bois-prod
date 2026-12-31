@@ -30,7 +30,7 @@ $bb_rang   = (int) ( $args['rang'] ?? 0 );
 	</div>
 	<div class="cat-carte__corps">
 		<p class="cat-carte__desc"><?php echo esc_html( $bb_c['desc'] ); ?></p>
-		<?php if ( ! empty( $bb_c['nouveau'] ) || ! empty( $bb_c['stock_bas'] ) || ! empty( $bb_c['palette'] ) ) : ?>
+		<?php if ( ! empty( $bb_c['nouveau'] ) || ! empty( $bb_c['stock_bas'] ) ) : ?>
 			<div class="cat-carte__marques">
 				<?php
 				if ( ! empty( $bb_c['nouveau'] ) ) {
@@ -38,9 +38,6 @@ $bb_rang   = (int) ( $args['rang'] ?? 0 );
 				}
 				if ( ! empty( $bb_c['stock_bas'] ) ) {
 					echo bb_marque( 'dernieres' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				}
-				if ( ! empty( $bb_c['palette'] ) ) {
-					echo bb_marque( 'offerte' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 				?>
 			</div>
@@ -55,7 +52,11 @@ $bb_rang   = (int) ( $args['rang'] ?? 0 );
 		<?php endif; ?>
 		<div class="cat-carte__achat">
 			<div>
-				<span class="cat-carte__prix" data-bb-prix><?php echo esc_html( $bb_devis ? '[PRIX]' : bb_eur( $bb_f0['prix'] ) ); ?></span>
+				<?php $bb_f0_barre = ( ! $bb_devis && ! empty( $bb_f0['prix_barre'] ) && (float) $bb_f0['prix_barre'] > (float) $bb_f0['prix'] ) ? (float) $bb_f0['prix_barre'] : null; ?>
+				<div class="cat-carte__prix-wrap">
+					<del class="cat-carte__prix-barre" data-bb-prix-barre<?php echo null !== $bb_f0_barre ? '' : ' hidden'; ?>><?php echo null !== $bb_f0_barre ? esc_html( bb_eur( $bb_f0_barre ) ) : ''; ?></del>
+					<span class="cat-carte__prix" data-bb-prix><?php echo esc_html( $bb_devis ? '[PRIX]' : bb_eur( $bb_f0['prix'] ) ); ?></span>
+				</div>
 				<span class="cat-carte__sub" data-bb-sub><?php echo esc_html( $bb_devis ? 'Prix à compléter' : 'TTC · ' . $bb_f0['libelle'] ); ?></span>
 			</div>
 			<?php if ( $bb_devis ) : ?>

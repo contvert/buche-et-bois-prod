@@ -166,9 +166,9 @@ function bb_mega_menu(): array {
  */
 function bb_messages_barre(): array {
 	return array(
-		'3 palettes achetées = livraison offerte + 1 boîte d\'allume-feux offerte',
-		'Livraison France métropolitaine & Belgique · jamais plus de 35 €',
-		'Paiement sécurisé 3D Secure · CB ou virement',
+		'Livraison unique : 20 € partout en France métropolitaine (hors Corse) & Belgique',
+		'Délai garanti : livré en 3 à 5 jours maximum · Prise de RDV téléphonique avant livraison',
+		'Garantie Satisfait ou remboursé · Paiement sécurisé 3D Secure',
 	);
 }
 

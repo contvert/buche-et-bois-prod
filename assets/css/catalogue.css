@@ -81,7 +81,10 @@
 .cat-carte__fmts button { min-height: var(--bb-tactile); padding: 0 12px; border: var(--bb-filet); background: var(--bb-papier); color: var(--bb-encre); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s ease; }
 .cat-carte__fmts button[aria-checked="true"] { background: var(--bb-encre); color: var(--bb-creme); }
 .cat-carte__achat { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: auto; border-top: var(--bb-filet); padding-top: 14px; }
-.cat-carte__prix { display: inline-block; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(25px, 3.47vw, 50px); line-height: .98; }
+.cat-carte__prix-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.cat-carte__prix-barre { font-family: var(--bb-font-display); font-weight: 800; font-size: clamp(18px, 2.2vw, 28px); line-height: 1; color: var(--bb-brun-doux); text-decoration: line-through; }
+.cat-carte__prix-barre[hidden] { display: none; }
+.cat-carte__prix { display: inline-block; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(25px, 3.47vw, 50px); line-height: .98; color: var(--bb-rouge); }
 .cat-carte__prix.est-change { animation: cat-prix .35s both; }
 .cat-carte__sub { display: block; font-size: 12px; font-weight: 600; }
 .cat-btn { height: 54px; padding: 0 20px; border: var(--bb-filet); font-family: var(--bb-font-display); font-weight: 800; font-size: 25px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
@@ -108,7 +111,10 @@
 .cat-apercu__fmts { display: flex; gap: 6px; flex-wrap: wrap; }
 .cat-apercu__fmts button { min-height: var(--bb-tactile); padding: 0 12px; border: var(--bb-filet); background: var(--bb-papier); color: var(--bb-encre); font-size: 13px; font-weight: 700; cursor: pointer; }
 .cat-apercu__fmts button[aria-pressed="true"] { background: var(--bb-encre); color: var(--bb-creme); }
-.cat-apercu__prix { font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(29px, 3.89vw, 56px); line-height: 1; }
+.cat-apercu__prix-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.cat-apercu__prix-barre { font-family: var(--bb-font-display); font-weight: 800; font-size: clamp(20px, 2.4vw, 32px); line-height: 1; color: var(--bb-brun-doux); text-decoration: line-through; }
+.cat-apercu__prix-barre[hidden] { display: none; }
+.cat-apercu__prix { font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(29px, 3.89vw, 56px); line-height: 1; color: var(--bb-rouge); }
 .cat-apercu__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .cat-apercu__fiche { height: 56px; padding: 0 18px; border: var(--bb-filet); color: var(--bb-encre); display: inline-flex; align-items: center; font-weight: 800; text-decoration: none; }
 .cat-apercu__fiche:hover { color: var(--bb-encre); background: var(--bb-papier); }

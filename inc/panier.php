@@ -40,20 +40,18 @@ function bb_panier_articles(): int {
  * @return array{pct:int,deg:string,txt:string,label:string,palettes:int}
  */
 function bb_thermometre( int $palettes, int $articles ): array {
-	$degres  = array( '−3 °C', '5 °C', '13 °C', '21 °C' );
-	$reste   = 3 - $palettes;
-	if ( $palettes >= 3 ) {
-		$txt = 'Livraison offerte, et les allume-feux avec';
-	} elseif ( 0 === $palettes ) {
-		$txt = $articles ? 'Ajoutez une palette pour réchauffer la livraison' : 'Panier vide : il fait froid ici';
+	$degres = array( '−3 °C', '5 °C', '13 °C', '21 °C' );
+	$niveau = min( max( $palettes, $articles > 0 ? 1 : 0 ), 3 );
+	if ( 0 === $articles ) {
+		$txt = 'Livraison unique 20 € partout · Livré en 3 à 5 jours max · Satisfait ou remboursé';
 	} else {
-		$txt = 'Plus que ' . $reste . ' palette' . ( $reste > 1 ? 's' : '' ) . ' pour la livraison offerte';
+		$txt = 'Livraison unique 20 € · Livré en 3 à 5 jours max · Garantie Satisfait ou remboursé';
 	}
 	return array(
 		'palettes' => $palettes,
-		'pct'      => (int) max( 4, min( 100, round( $palettes / 3 * 100 ) ) ),
-		'deg'      => $degres[ min( $palettes, 3 ) ],
+		'pct'      => $articles > 0 ? (int) max( 33, min( 100, round( $niveau / 3 * 100 ) ) ) : 4,
+		'deg'      => $degres[ $niveau ],
 		'txt'      => $txt,
-		'label'    => 'Votre commande compte ' . $palettes . ' palette' . ( $palettes > 1 ? 's' : '' ) . ' sur les 3 qui donnent la livraison offerte',
+		'label'    => 'Livraison unique 20 € partout, livré en 3 à 5 jours max, garantie Satisfait ou remboursé',
 	);
 }

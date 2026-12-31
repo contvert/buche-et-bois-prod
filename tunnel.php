@@ -1,20 +1,21 @@
 <?php
 /**
- * Tunnel de commande (ChantierCCommande.dc.html) : en-tête dépouillé, étapes, contenu, récapitulatif, pied minimal.
- * Utilisé pour le panier (étape 1), la commande (étapes 2 à 4) et la confirmation (étape 5).
+ * Tunnel de commande simplifié (3 étapes : Panier → Commande & paiement → Confirmation).
  *
  * @package buche-et-bois
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$bb_etape = bb_tunnel_etape();
+$bb_etape     = bb_tunnel_etape();
+$bb_nb_etapes = count( BB_ETAPES );
+$bb_prog_pct  = $bb_nb_etapes > 1 ? (int) round( ( $bb_etape / ( $bb_nb_etapes - 1 ) ) * 100 ) : 100;
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google Consent Mode v2 (avant gtag.js) -->
+<!-- Google Consent Mode v2 (avant gtag.js / GTM) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -25,6 +26,8 @@ $bb_etape = bb_tunnel_etape();
     analytics_storage: 'denied',
     wait_for_update: 500
   });
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
   (function(){
     var m = document.cookie.match(/(?:^|;\s*)bb_consent=([^;]+)/);
     if (m && /(?:^|&)v=1(?:&|$)/.test(m[1])) {
@@ -54,7 +57,7 @@ $bb_etape = bb_tunnel_etape();
 	<div class="tu-entete__in">
 		<a href="<?php echo esc_url( bb_url( 'accueil' ) ); ?>" aria-label="Retour à l'accueil Buche &amp; bois"><?php echo bb_logo_html( 'jour', array( 'classe' => 'tu-logo bb-logo-jour' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<div class="tu-entete__droite">
-			<span class="tu-securise"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="10" width="16" height="11"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Paiement sécurisé</span>
+			<span class="tu-securise"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="10" width="16" height="11"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Paiement 3D Secure · Satisfait ou remboursé</span>
 			<a href="tel:<?php echo esc_attr( bb_contact( 'telephone' ) ); ?>" class="tu-aide">Besoin d'aide ? <?php echo esc_html( bb_contact( 'telephone_affiche' ) ); ?></a>
 		</div>
 	</div>
@@ -68,13 +71,12 @@ $bb_etape = bb_tunnel_etape();
 					<?php
 					$bb_fait    = $bb_i < $bb_etape;
 					$bb_courant = $bb_i === $bb_etape;
-					// Retour au panier possible depuis la commande ; les autres étapes passées sont gérées par commande.js.
-					$bb_lien = ( 0 === $bb_i && $bb_etape > 0 && $bb_etape < 4 ) ? bb_url( 'panier' ) : '';
+					$bb_lien    = ( 0 === $bb_i && 1 === $bb_etape ) ? bb_url( 'panier' ) : '';
 					?>
 					<?php if ( $bb_lien ) : ?>
 						<a href="<?php echo esc_url( $bb_lien ); ?>" class="tu-etape est-faite" data-bb-etape-nav="<?php echo (int) $bb_i; ?>">
 					<?php else : ?>
-						<button type="button" class="tu-etape<?php echo $bb_fait ? ' est-faite' : ''; ?>" data-bb-etape-nav="<?php echo (int) $bb_i; ?>"<?php echo $bb_courant ? ' aria-current="step"' : ''; ?><?php echo ( ! $bb_fait || 4 === $bb_etape ) ? ' disabled' : ''; ?>>
+						<button type="button" class="tu-etape<?php echo $bb_fait ? ' est-faite' : ''; ?>" data-bb-etape-nav="<?php echo (int) $bb_i; ?>"<?php echo $bb_courant ? ' aria-current="step"' : ''; ?> disabled>
 					<?php endif; ?>
 						<span class="tu-etape__n" aria-hidden="true"><?php echo $bb_fait ? '✓' : (int) ( $bb_i + 1 ); ?></span>
 						<span class="tu-etape__l bb-m-hide"><?php echo esc_html( $bb_l ); ?></span>
@@ -83,8 +85,8 @@ $bb_etape = bb_tunnel_etape();
 				</li>
 			<?php endforeach; ?>
 		</ol>
-		<div class="tu-etapes-nav__mobile bb-m-show" aria-live="polite" data-bb-etape-texte><?php echo esc_html( sprintf( 'Étape %d / 5 — %s', $bb_etape + 1, BB_ETAPES[ $bb_etape ] ) ); ?></div>
-		<div aria-hidden="true" class="tu-prog"><div data-bb-prog style="width: <?php echo (int) ( $bb_etape * 25 ); ?>%"></div></div>
+		<div class="tu-etapes-nav__mobile bb-m-show" aria-live="polite" data-bb-etape-texte><?php echo esc_html( sprintf( 'Étape %d / %d — %s', $bb_etape + 1, $bb_nb_etapes, BB_ETAPES[ $bb_etape ] ?? '' ) ); ?></div>
+		<div aria-hidden="true" class="tu-prog"><div data-bb-prog style="width: <?php echo (int) $bb_prog_pct; ?>%"></div></div>
 	</div>
 </nav>
 

@@ -879,3 +879,256 @@ function bb_catalogue_sync_telephone_v1(): void {
 	}
 }
 add_action( 'init', 'bb_catalogue_sync_telephone_v1', 27 );
+
+const BB_PLAN_CORRECTIONS_SYNC_VER = '2026-12-31-plan-corrections-v1';
+
+/**
+ * Applique le plan d'action Site & Tarifs (plan-corrections-et-prix-buche-et-bois.md) en base WooCommerce :
+ * - Nouveaux prix avec prix barrés (regular_price + sale_price) pour BB-BS, BB-BES, BB-GC, BB-GP, BB-GV.
+ * - Création de la variation BB-GV-1T (1 tonne = 300 €, barré 379 €) et mise à jour de BB-GV-2T (500 €) / BB-GV-3T (800 €).
+ * - Mise à jour des métas produit (livraison unique 20 €, délai 3 à 5 jours max, comparatifs, grilles).
+ * - Activation explicite du paiement invité (case « Créer mon espace client » facultative et décochée par défaut).
+ * Idempotent : s'exécute une seule fois par version BB_PLAN_CORRECTIONS_SYNC_VER.
+ */
+function bb_catalogue_sync_plan_corrections_2026(): void {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+	if ( BB_PLAN_CORRECTIONS_SYNC_VER === get_option( 'bb_plan_corrections_sync_ver', '' ) ) {
+		return;
+	}
+	if ( get_transient( 'bb_plan_corrections_sync_lock' ) ) {
+		return;
+	}
+	set_transient( 'bb_plan_corrections_sync_lock', 1, 90 );
+
+	try {
+		// Autoriser la commande sans création de compte obligatoire.
+		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+
+		// [ prix_barre (regular_price), nouveau_prix (sale_price), prix_unitaire, note ]
+		$tarifs = array(
+			// Bois sec (BB-BS)
+			'BB-BS-33-17'  => array( 219, 98, '57,65 € / m³', 'Le plus petit budget' ),
+			'BB-BS-50-20'  => array( 229, 108, '54 € / m³', 'Le meilleur prix au m³' ),
+			'BB-BS-40-20'  => array( 239, 118, '59 € / m³', 'Livré sur palette filmée' ),
+			'BB-BS-33-20'  => array( 255, 128, '64 € / m³', 'Livré sur palette filmée' ),
+			'BB-BS-25-20'  => array( 275, 138, '69 € / m³', 'Livré sur palette filmée' ),
+			// Bois extra sec (BB-BES)
+			'BB-BES-50-13' => array( 185, 108, '83 € / m³', 'Appoint, petit stockage' ),
+			'BB-BES-40-13' => array( 189, 114, '88 € / m³', 'Appoint, petit stockage' ),
+			'BB-BES-30-13' => array( 199, 118, '91 € / m³', 'Appoint, petit stockage' ),
+			'BB-BES-25-13' => array( 209, 128, '98 € / m³', 'Appoint, petit stockage' ),
+			'BB-BES-50-20' => array( 259, 148, '74 € / m³', 'Le plus avantageux : −11 % au m³' ),
+			'BB-BES-40-20' => array( 269, 158, '79 € / m³', 'Le plus avantageux : −10 % au m³' ),
+			'BB-BES-30-20' => array( 285, 168, '84 € / m³', 'Le plus avantageux : −7 % au m³' ),
+			'BB-BES-25-20' => array( 299, 178, '89 € / m³', 'Le plus avantageux : −10 % au m³' ),
+			// Granulés Confort (BB-GC)
+			'BB-GC-1'      => array( 52, 44, '4,40 € / sac', '150 kg · sacs de 15 kg' ),
+			'BB-GC-2'      => array( 103, 88, '4,40 € / sac', '300 kg · sacs de 15 kg' ),
+			'BB-GC-3'      => array( 153, 130, '4,33 € / sac', '450 kg · sacs de 15 kg' ),
+			'BB-GC-4'      => array( 203, 173, '4,33 € / sac', '600 kg · sacs de 15 kg' ),
+			'BB-GC-5'      => array( 349, 250, '3,57 € / sac', '1 050 kg · meilleur prix au sac' ),
+			// Granulés Premium (BB-GP)
+			'BB-GP-1'      => array( 55, 47, '4,70 € / sac', '150 kg · sacs de 15 kg' ),
+			'BB-GP-2'      => array( 109, 93, '4,65 € / sac', '300 kg · sacs de 15 kg' ),
+			'BB-GP-3'      => array( 162, 138, '4,60 € / sac', '450 kg · sacs de 15 kg' ),
+			'BB-GP-4'      => array( 215, 183, '4,58 € / sac', '600 kg · sacs de 15 kg' ),
+			'BB-GP-5'      => array( 359, 250, '3,79 € / sac', '990 kg · meilleur prix au sac' ),
+		);
+
+		$maj_options = array();
+
+		foreach ( $tarifs as $sku => $info ) {
+			$id = wc_get_product_id_by_sku( $sku );
+			if ( ! $id ) {
+				continue;
+			}
+			$item = wc_get_product( $id );
+			if ( ! $item instanceof WC_Product ) {
+				continue;
+			}
+			list( $barre, $prix, $per, $note ) = $info;
+			$item->set_regular_price( (string) $barre );
+			$item->set_sale_price( (string) $prix );
+			$item->set_price( (string) $prix );
+			$item->update_meta_data( '_bb_prix_unitaire', $per );
+			$item->update_meta_data( '_bb_note', $note );
+			$item->save();
+
+			$maj_options[ (int) $id ] = array(
+				'price'         => (int) $prix,
+				'regular_price' => (int) $barre,
+				'per'           => $per,
+				'note'          => $note,
+			);
+		}
+
+		// Granulés en vrac (BB-GV) : 1 tonne (300 € / 379 €), 2 tonnes (500 € / 758 €), 3 tonnes (800 € / 1 137 €).
+		$gv_id = (int) wc_get_product_id_by_sku( 'BB-GV' );
+		if ( $gv_id ) {
+			$tax = wc_attribute_taxonomy_name( 'quantite' );
+			if ( ! taxonomy_exists( $tax ) ) {
+				register_taxonomy( $tax, array( 'product', 'product_variation' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => false, 'rewrite' => false ) );
+			}
+			$gv_defs = array(
+				array( 'sku' => 'BB-GV-1T', 'label' => '1 tonne', 'tonnes' => 1, 'barre' => 379, 'prix' => 300, 'unit' => '1 tonne', 'per' => '300 € / t', 'note' => 'Camion souffleur · 300 € / t' ),
+				array( 'sku' => 'BB-GV-2T', 'label' => '2 tonnes', 'tonnes' => 2, 'barre' => 758, 'prix' => 500, 'unit' => 'les 2 t', 'per' => '250 € / t', 'note' => 'Le meilleur prix à la tonne' ),
+				array( 'sku' => 'BB-GV-3T', 'label' => '3 tonnes', 'tonnes' => 3, 'barre' => 1137, 'prix' => 800, 'unit' => 'les 3 t', 'per' => '266,67 € / t', 'note' => 'Idéal saison complète' ),
+			);
+			$gv_termes_ids = array();
+			$gv_opts       = array();
+			$gv_fmts       = array();
+			$gv_gardes     = array();
+			$gv_defaut     = array();
+
+			foreach ( $gv_defs as $idx => $gd ) {
+				$t = get_term_by( 'name', $gd['label'], $tax );
+				if ( ! $t ) {
+					$ins = wp_insert_term( $gd['label'], $tax );
+					if ( ! is_wp_error( $ins ) ) {
+						$t = get_term( $ins['term_id'], $tax );
+						update_term_meta( $t->term_id, 'order', $idx );
+					}
+				}
+				if ( $t && ! is_wp_error( $t ) ) {
+					$gv_termes_ids[] = (int) $t->term_id;
+				}
+				$vid = (int) wc_get_product_id_by_sku( $gd['sku'] );
+				$var = $vid ? new WC_Product_Variation( $vid ) : new WC_Product_Variation();
+				$var->set_parent_id( $gv_id );
+				if ( ! $vid ) {
+					$var->set_sku( $gd['sku'] );
+				}
+				if ( $t && ! is_wp_error( $t ) ) {
+					$var->set_attributes( array( $tax => $t->slug ) );
+					if ( 0 === $idx ) {
+						$gv_defaut = array( $tax => $t->slug );
+					}
+				}
+				$var->set_regular_price( (string) $gd['barre'] );
+				$var->set_sale_price( (string) $gd['prix'] );
+				$var->set_price( (string) $gd['prix'] );
+				$var->set_status( 'publish' );
+				$var->set_stock_status( 'instock' );
+				$var->set_menu_order( $idx );
+				$var->update_meta_data( '_bb_type_livraison', 'vrac' );
+				$var->update_meta_data( '_bb_palette', 'non' );
+				$var->update_meta_data( '_bb_unite', $gd['unit'] );
+				$var->update_meta_data( '_bb_prix_unitaire', $gd['per'] );
+				$var->update_meta_data( '_bb_note', $gd['note'] );
+				$var->update_meta_data( '_bb_tonnes', $gd['tonnes'] );
+				$saved_id = (int) $var->save();
+
+				$gv_gardes[] = $saved_id;
+				$gv_opts[]   = array(
+					'id'            => $saved_id,
+					'label'         => $gd['label'],
+					'price'         => $gd['prix'],
+					'regular_price' => $gd['barre'],
+					'note'          => $gd['note'],
+					'pal'           => false,
+					'unit'          => $gd['unit'],
+					'per'           => $gd['per'],
+				);
+				$gv_fmts[]   = array( 'id' => $saved_id, 'libelle' => $gd['label'] );
+			}
+
+			// Masquer les anciennes variations 4t / 5t / 6t (remplacées par 1t / 2t / 3t).
+			foreach ( array( 'BB-GV-4T', 'BB-GV-5T', 'BB-GV-6T' ) as $ancien_sku ) {
+				$aid = (int) wc_get_product_id_by_sku( $ancien_sku );
+				if ( $aid && ! in_array( $aid, $gv_gardes, true ) ) {
+					$ap = wc_get_product( $aid );
+					if ( $ap instanceof WC_Product ) {
+						$ap->set_status( 'private' );
+						$ap->save();
+					}
+				}
+			}
+
+			$gv_parent = new WC_Product_Variable( $gv_id );
+			if ( $gv_termes_ids ) {
+				$attrs = $gv_parent->get_attributes();
+				if ( isset( $attrs[ $tax ] ) && $attrs[ $tax ] instanceof WC_Product_Attribute ) {
+					$attrs[ $tax ]->set_options( $gv_termes_ids );
+					$gv_parent->set_attributes( $attrs );
+				}
+			}
+			if ( $gv_defaut ) {
+				$gv_parent->set_default_attributes( $gv_defaut );
+			}
+			$gv_parent->set_short_description( 'Soufflés directement dans votre silo par camion souffleur. Livraison unique 20 €, délai garanti 3 à 5 jours max.' );
+			$gv_parent->save();
+
+			update_post_meta( $gv_id, '_bb_options', array( array( 'k' => 0, 'label' => '', 'note' => '', 'opts' => $gv_opts ) ) );
+			update_post_meta( $gv_id, '_bb_defaut', array( 0, 0 ) );
+			update_post_meta( $gv_id, '_bb_a_partir', 'dès 300 €' );
+			update_post_meta( $gv_id, '_bb_grille', array( 'heads' => array( 'Quantité', 'Prix TTC', 'Prix / tonne', 'Livraison' ), 'rows' => array() ) );
+			update_post_meta( $gv_id, '_bb_grille_sel', array( '0:0' => 0, '0:1' => 1, '0:2' => 2 ) );
+			$gv_carte = (array) get_post_meta( $gv_id, '_bb_carte', true );
+			if ( $gv_carte ) {
+				$gv_carte['desc']    = 'Soufflés directement dans votre silo par camion souffleur. Livraison unique 20 €, délai 3 à 5 jours max.';
+				$gv_carte['specs']   = array( '1 À 3 TONNES', 'CAMION SOUFFLEUR' );
+				$gv_carte['formats'] = $gv_fmts;
+				update_post_meta( $gv_id, '_bb_carte', $gv_carte );
+			}
+			WC_Product_Variable::sync( $gv_id );
+		}
+
+		// Synchroniser les métas de fiches (textes, comparatifs, livraison unique 20 € / 3 à 5 jours max) depuis fiches.json.
+		$fiches_json = bb_donnees( 'fiches' )['fiches'] ?? array();
+		foreach ( $fiches_json as $fiche ) {
+			$pid = (int) wc_get_product_id_by_sku( (string) ( $fiche['sku'] ?? '' ) );
+			if ( ! $pid ) {
+				continue;
+			}
+			if ( ! empty( $fiche['liv'] ) ) {
+				update_post_meta( $pid, '_bb_livraison', $fiche['liv'] );
+			}
+			if ( in_array( $fiche['sku'], array( 'BB-BS', 'BB-BES', 'BB-GC', 'BB-GP', 'BB-GV' ), true ) ) {
+				foreach ( array(
+					'_bb_etiquettes' => 'tags',
+					'_bb_points'     => 'points',
+					'_bb_specs'      => 'specs',
+					'_bb_comparatif' => 'cmp',
+					'_bb_faq'        => 'faq',
+				) as $cle_meta => $cle_json ) {
+					if ( isset( $fiche[ $cle_json ] ) ) {
+						update_post_meta( $pid, $cle_meta, $fiche[ $cle_json ] );
+					}
+				}
+			}
+
+			$options = get_post_meta( $pid, '_bb_options', true );
+			if ( is_array( $options ) && 'BB-GV' !== $fiche['sku'] ) {
+				$modifie = false;
+				foreach ( $options as $ai => $axe ) {
+					if ( empty( $axe['opts'] ) || ! is_array( $axe['opts'] ) ) {
+						continue;
+					}
+					foreach ( $axe['opts'] as $oi => $opt ) {
+						$oid = isset( $opt['id'] ) ? (int) $opt['id'] : 0;
+						if ( $oid && isset( $maj_options[ $oid ] ) ) {
+							$options[ $ai ]['opts'][ $oi ]['price']         = $maj_options[ $oid ]['price'];
+							$options[ $ai ]['opts'][ $oi ]['regular_price'] = $maj_options[ $oid ]['regular_price'];
+							$options[ $ai ]['opts'][ $oi ]['per']           = $maj_options[ $oid ]['per'];
+							$options[ $ai ]['opts'][ $oi ]['note']          = $maj_options[ $oid ]['note'];
+							$modifie = true;
+						}
+					}
+				}
+				if ( $modifie ) {
+					update_post_meta( $pid, '_bb_options', $options );
+				}
+			}
+
+			WC_Product_Variable::sync( $pid );
+		}
+
+		wc_delete_product_transients();
+		update_option( 'bb_plan_corrections_sync_ver', BB_PLAN_CORRECTIONS_SYNC_VER, true );
+	} finally {
+		delete_transient( 'bb_plan_corrections_sync_lock' );
+	}
+}
+add_action( 'init', 'bb_catalogue_sync_plan_corrections_2026', 29 );

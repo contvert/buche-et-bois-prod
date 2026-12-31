@@ -112,11 +112,23 @@ function bb_prix_sku( string $sku ): ?float {
 }
 
 /**
- * Option achetable pour le front : variation, libellé affiché, prix, palette.
+ * Prix barré (regular_price TTC) d'un produit ou d'une variation en promotion, ou null sinon.
+ */
+function bb_prix_barre( WC_Product $produit ): ?float {
+	if ( '' === $produit->get_price() || '' === $produit->get_regular_price() ) {
+		return null;
+	}
+	$courant = (float) wc_get_price_including_tax( $produit );
+	$reg     = (float) wc_get_price_including_tax( $produit, array( 'price' => (float) $produit->get_regular_price() ) );
+	return ( $reg > $courant ) ? $reg : null;
+}
+
+/**
+ * Option achetable pour le front : variation, libellé affiché, prix, prix barré, palette.
  *
  * @param string $sku     SKU de la variation.
  * @param string $libelle Libellé affiché (texte de la maquette).
- * @return array{id:int,libelle:string,prix:?float,palette:bool}|null
+ * @return array{id:int,libelle:string,prix:?float,prix_barre:?float,palette:bool}|null
  */
 function bb_option_sku( string $sku, string $libelle ): ?array {
 	$produit = bb_produit_par_sku( $sku );
@@ -124,10 +136,11 @@ function bb_option_sku( string $sku, string $libelle ): ?array {
 		return null;
 	}
 	return array(
-		'id'      => $produit->get_id(),
-		'libelle' => $libelle,
-		'prix'    => bb_prix_sku( $sku ),
-		'palette' => bb_est_palette( $produit ),
+		'id'         => $produit->get_id(),
+		'libelle'    => $libelle,
+		'prix'       => bb_prix_sku( $sku ),
+		'prix_barre' => bb_prix_barre( $produit ),
+		'palette'    => bb_est_palette( $produit ),
 	);
 }
 

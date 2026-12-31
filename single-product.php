@@ -17,13 +17,11 @@ $bb_f    = bb_fiche( $product );
 $bb_ai   = min( $bb_f['def'][0] ?? 0, max( 0, count( $bb_f['a1'] ) - 1 ) );
 $bb_axe  = $bb_f['a1'][ $bb_ai ] ?? array( 'label' => '', 'opts' => array() );
 $bb_oi   = min( $bb_f['def'][1] ?? 0, max( 0, count( $bb_axe['opts'] ) - 1 ) );
-$bb_o    = $bb_axe['opts'][ $bb_oi ] ?? array( 'label' => '', 'price' => null, 'unit' => '', 'per' => '', 'pal' => false, 'id' => 0, 'note' => '' );
+$bb_o    = $bb_axe['opts'][ $bb_oi ] ?? array( 'label' => '', 'price' => null, 'regular_price' => null, 'unit' => '', 'per' => '', 'pal' => false, 'id' => 0, 'note' => '' );
 $bb_achat = null !== $bb_o['price'];
+$bb_barre = ! empty( $bb_o['regular_price'] ) && (float) $bb_o['regular_price'] > (float) $bb_o['price'] ? (float) $bb_o['regular_price'] : null;
 $bb_fmt  = ( $bb_axe['label'] ? $bb_axe['label'] . ' · ' : '' ) . $bb_o['label'];
 $bb_qw   = $bb_o['pal'] ? array( 'palette', 'palettes' ) : $bb_f['qw'];
-$bb_pal  = bb_panier_palettes();
-$bb_tot  = $bb_pal + ( $bb_o['pal'] ? 1 : 0 );
-$bb_rest = max( 0, 3 - $bb_tot );
 $bb_gs   = $bb_f['gridSel'][ $bb_ai . ':' . $bb_oi ] ?? -1;
 $bb_deux = count( $bb_f['a1'] ) > 1;
 $bb_tel  = bb_contact( 'telephone' );
@@ -132,8 +130,8 @@ get_header();
 								<?php else : ?>
 									<svg class="fp-camion" aria-hidden="true" width="260" height="124" viewBox="0 0 160 76"><rect x="4" y="6" width="96" height="48" fill="#FFFFFF" stroke="#1E0F08" stroke-width="3"></rect><rect x="100" y="22" width="40" height="32" fill="#D2232A" stroke="#1E0F08" stroke-width="3"></rect><g fill="#5A2A14" stroke="#1E0F08" stroke-width="2"><circle cx="24" cy="30" r="12"></circle><circle cx="50" cy="30" r="12"></circle><circle cx="76" cy="30" r="12"></circle></g><circle cx="30" cy="60" r="10" fill="#1E0F08"></circle><circle cx="120" cy="60" r="10" fill="#1E0F08"></circle></svg>
 								<?php endif; ?>
-								<span class="fp-livvue__t" data-bb-livvue-t><?php echo esc_html( $bb_f['vrac'] ? 'Camion souffleur. Silo rempli.' : ( $bb_o['pal'] ? 'Appel 48 h avant. Palette devant chez vous.' : 'Appel 48 h avant. Colis devant chez vous.' ) ); ?></span>
-								<span class="fp-livvue__d"><?php echo esc_html( $bb_f['vrac'] ? 'Minimum 2 tonnes · soufflage offert dès 3 tonnes · environ 3 à 4 semaines.' : 'Option confort au chariot élévateur pour les accès difficiles (+20 €, offerte dès 5 palettes).' ); ?></span>
+								<span class="fp-livvue__t" data-bb-livvue-t><?php echo esc_html( $bb_f['vrac'] ? 'Camion souffleur. Silo rempli.' : ( $bb_o['pal'] ? 'Prise de RDV téléphonique. Palette devant chez vous.' : 'Prise de RDV téléphonique. Colis devant chez vous.' ) ); ?></span>
+								<span class="fp-livvue__d"><?php echo esc_html( 'Livraison unique 20 € partout en France métropolitaine (hors Corse) et Belgique · Délai garanti : 3 à 5 jours maximum.' ); ?></span>
 							</div>
 						<?php endif; ?>
 					</div>
@@ -175,6 +173,7 @@ get_header();
 			</div>
 
 			<div class="fp-prix">
+				<del class="fp-prix__barre" data-bb-prix-barre<?php echo null !== $bb_barre ? '' : ' hidden'; ?>><?php echo null !== $bb_barre ? esc_html( bb_eur( $bb_barre ) ) : ''; ?></del>
 				<span class="fp-prix__v" data-bb-prix><?php echo esc_html( $bb_achat ? bb_eur( $bb_o['price'] ) : 'Sur devis' ); ?></span>
 				<span class="fp-prix__u">TTC<br><span data-bb-unite><?php echo esc_html( $bb_achat ? $bb_o['unit'] : 'prix sur demande' ); ?></span></span>
 				<span class="fp-prix__per" data-bb-per<?php echo $bb_o['per'] ? '' : ' hidden'; ?>><?php echo esc_html( $bb_o['per'] ); ?></span>
@@ -194,7 +193,8 @@ get_header();
 				<span class="fp-axe__k" id="fp-axe2"><?php echo esc_html( ( $bb_deux ? '2 · ' : '' ) . $bb_f['ax2'] ); ?></span>
 				<div role="radiogroup" aria-labelledby="fp-axe2" class="fp-opts" data-bb-axe2>
 					<?php foreach ( $bb_axe['opts'] as $bb_i => $bb_op ) : ?>
-						<button type="button" role="radio" class="fp-opt" aria-checked="<?php echo $bb_i === $bb_oi ? 'true' : 'false'; ?>" tabindex="<?php echo $bb_i === $bb_oi ? '0' : '-1'; ?>" data-i="<?php echo (int) $bb_i; ?>"><span class="fp-opt__l"><strong><?php echo esc_html( $bb_op['label'] ); ?></strong><strong class="fp-opt__p"><?php echo esc_html( null !== $bb_op['price'] ? bb_eur( $bb_op['price'] ) : '[PRIX]' ); ?></strong></span><span class="fp-opt__n"><?php echo esc_html( $bb_op['note'] ); ?></span></button>
+						<?php $bb_op_b = ! empty( $bb_op['regular_price'] ) && (float) $bb_op['regular_price'] > (float) $bb_op['price'] ? (float) $bb_op['regular_price'] : null; ?>
+						<button type="button" role="radio" class="fp-opt" aria-checked="<?php echo $bb_i === $bb_oi ? 'true' : 'false'; ?>" tabindex="<?php echo $bb_i === $bb_oi ? '0' : '-1'; ?>" data-i="<?php echo (int) $bb_i; ?>"><span class="fp-opt__l"><strong><?php echo esc_html( $bb_op['label'] ); ?></strong><span class="fp-opt__prix"><?php if ( null !== $bb_op_b ) : ?><del class="fp-opt__barre"><?php echo esc_html( bb_eur( $bb_op_b ) ); ?></del> <?php endif; ?><strong class="fp-opt__p"><?php echo esc_html( null !== $bb_op['price'] ? bb_eur( $bb_op['price'] ) : '[PRIX]' ); ?></strong></span></span><span class="fp-opt__n"><?php echo esc_html( $bb_op['note'] ); ?></span></button>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -214,26 +214,28 @@ get_header();
 				<a href="tel:<?php echo esc_attr( $bb_tel ); ?>" class="fp-devis__tel"><?php echo esc_html( bb_contact( 'telephone_affiche' ) ); ?></a>
 			</div>
 
-			<div class="fp-objectif" data-bb-objectif data-palettes="<?php echo (int) $bb_pal; ?>">
-				<div class="fp-objectif__haut">
-					<?php echo bb_marque( 'offerte', array( 'classe' => 'fp-objectif__marque', 'hidden' => empty( $bb_o['pal'] ), 'data' => array( 'bb-marque-pal' => true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<div class="fp-objectif__l"><span data-bb-but><?php echo esc_html( $bb_rest ? 'Plus que ' . $bb_rest . ' palette' . ( $bb_rest > 1 ? 's' : '' ) . ' pour la livraison offerte' : 'Livraison offerte + allume-feux offerts' ); ?></span><span class="fp-mono"><span data-bb-but-n><?php echo (int) min( $bb_tot, 3 ); ?></span> / 3</span></div>
-					<div class="fp-jauge"><div data-bb-but-jauge style="width: <?php echo (int) min( 100, round( $bb_tot / 3 * 100 ) ); ?>%"></div></div>
-				</div>
-				<label class="fp-cp">Livraison chez moi
-					<input type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" pattern="[0-9]*" data-bb-cp aria-describedby="fp-cp-res">
+			<?php get_template_part( 'template-parts/composants/compte-a-rebours' ); ?>
+
+			<div class="fp-garantie-bloc">
+				<strong>✓ Garantie Satisfait ou remboursé</strong>
+				<span>Livraison unique <strong>20 €</strong> partout (France métropolitaine hors Corse &amp; Belgique) · Délai garanti <strong>3 à 5 jours max</strong> · Prise de RDV téléphonique avant livraison.</span>
+			</div>
+
+			<div class="fp-objectif" data-bb-objectif>
+				<label class="fp-cp">Vérifier mon code postal
+					<input type="text" inputmode="text" autocomplete="postal-code" maxlength="5" placeholder="Ex. 75001" data-bb-cp aria-describedby="fp-cp-res">
 				</label>
 				<div id="fp-cp-res" aria-live="polite">
-					<div class="bb-givre fp-cp__refus" data-bb-refus hidden>Désolé, nous ne livrons pas la Corse.</div>
-					<div class="fp-cp__zone" data-bb-zone hidden><span data-bb-zone-nom></span><strong data-bb-envoi></strong></div>
+					<div class="bb-givre fp-cp__refus" data-bb-refus hidden>Désolé, nous ne livrons pas la Corse ni l’outre-mer.</div>
+					<div class="fp-cp__zone" data-bb-zone><span data-bb-zone-nom>France métropolitaine (hors Corse) &amp; Belgique · 3 à 5 jours max</span><strong data-bb-envoi>Livraison unique 20 €</strong></div>
 				</div>
 			</div>
 
 			<ul class="fp-rassure">
+				<li><span aria-hidden="true">✓</span><strong>Satisfait ou remboursé</strong></li>
 				<li><span aria-hidden="true">✓</span>Paiement 3D Secure</li>
-				<li><span aria-hidden="true">✓</span>Garantie conformité 48 h</li>
-				<li><span aria-hidden="true">✓</span>France &amp; Belgique</li>
-				<li><span aria-hidden="true">✓</span><a href="tel:<?php echo esc_attr( $bb_tel ); ?>">Commander par téléphone</a></li>
+				<li><span aria-hidden="true">✓</span>Prise de RDV téléphonique</li>
+				<li><span aria-hidden="true">✓</span><a href="tel:<?php echo esc_attr( $bb_tel ); ?>">Conseiller : <?php echo esc_html( bb_contact( 'telephone_affiche' ) ); ?></a></li>
 			</ul>
 		</div>
 	</section>
@@ -275,7 +277,13 @@ get_header();
 								<?php foreach ( $bb_f['grid']['rows'] as $bb_r => $bb_row ) : ?>
 									<tr<?php echo $bb_r === $bb_gs ? ' class="est-choisi" aria-current="true"' : ''; ?> data-bb-ligne-prix="<?php echo (int) $bb_r; ?>">
 										<?php foreach ( $bb_row as $bb_c => $bb_cell ) : ?>
-											<?php if ( 0 === $bb_c ) : ?><th scope="row"><?php echo esc_html( $bb_cell ); ?></th><?php else : ?><td><?php echo esc_html( $bb_cell ); ?></td><?php endif; ?>
+											<?php if ( 0 === $bb_c ) : ?>
+												<th scope="row"><?php echo esc_html( is_array( $bb_cell ) ? (string) ( $bb_cell['prix'] ?? '' ) : (string) $bb_cell ); ?></th>
+											<?php elseif ( is_array( $bb_cell ) ) : ?>
+												<td><del class="fp-grille__barre"><?php echo esc_html( (string) ( $bb_cell['barre'] ?? '' ) ); ?></del> <strong><?php echo esc_html( (string) ( $bb_cell['prix'] ?? '' ) ); ?></strong></td>
+											<?php else : ?>
+												<td><?php echo esc_html( (string) $bb_cell ); ?></td>
+											<?php endif; ?>
 										<?php endforeach; ?>
 									</tr>
 								<?php endforeach; ?>
@@ -296,9 +304,9 @@ get_header();
 
 	<section id="livraison" class="fp-liv">
 		<div class="fp-liv__in">
-			<div class="bb-rv bb-hb fp-carte-info"><span class="fp-carte-info__k">LIVRAISON</span><strong><?php echo esc_html( $bb_f['liv']['t'] ?? '' ); ?></strong><span><?php echo esc_html( $bb_f['liv']['d'] ?? '' ); ?> <a href="<?php echo esc_url( bb_url( 'livraison' ) ); ?>">Tout sur la livraison →</a></span></div>
-			<div id="garantie" class="bb-rv bb-hb fp-carte-info"><span class="fp-carte-info__k">GARANTIE</span><strong>48 h pour signaler un défaut</strong><span>Non-conformité, bois humide, volume ou dommage de transport : échange, avoir ou remboursement partiel.</span></div>
-			<div class="bb-rv bb-hb fp-carte-info fp-carte-info--orange"><span class="fp-carte-info__k">À LA RÉCEPTION</span><strong>Vérifiez avant de signer</strong><span>Une réserve ? Notez-la sur le bon de livraison et prenez des photos datées.</span></div>
+			<div class="bb-rv bb-hb fp-carte-info"><span class="fp-carte-info__k">LIVRAISON</span><strong>Livraison unique : 20 € partout</strong><span>Livré en 3 à 5 jours maximum en France métropolitaine (hors Corse) et Belgique. Prise de RDV téléphonique avant livraison. <a href="<?php echo esc_url( bb_url( 'livraison' ) ); ?>">Tout sur la livraison →</a></span></div>
+			<div id="garantie" class="bb-rv bb-hb fp-carte-info"><span class="fp-carte-info__k">GARANTIE</span><strong>Satisfait ou remboursé</strong><span>Conformité contrôlée avant expédition et garantie à la réception : échange, avoir ou remboursement.</span></div>
+			<div class="bb-rv bb-hb fp-carte-info fp-carte-info--orange"><span class="fp-carte-info__k">À LA RÉCEPTION</span><strong>Prise de RDV &amp; vérification</strong><span>Nous vous appelons avant la livraison pour fixer votre créneau. Contrôlez votre commande à réception.</span></div>
 		</div>
 	</section>
 
@@ -328,7 +336,7 @@ get_header();
 							<div class="fp-xs__img <?php echo esc_attr( $bb_x['tx'] ); ?>"><?php echo bb_image_produit_balise( $bb_x['cle'], '', array( 'aria_hidden' => true, 'sizes' => '360px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $bb_x['n'] ); ?></span></div>
 							<a href="<?php echo esc_url( $bb_x['href'] ); ?>" class="fp-xs__voir">Voir la fiche →</a>
 							<div class="fp-xs__achat">
-								<div><span class="fp-xs__p"><?php echo esc_html( $bb_x['p'] ); ?></span><span class="fp-xs__f"><?php echo esc_html( $bb_x['f'] ); ?></span></div>
+								<div><?php if ( ! empty( $bb_x['pb'] ) ) : ?><del class="fp-xs__barre"><?php echo esc_html( $bb_x['pb'] ); ?></del> <?php endif; ?><span class="fp-xs__p"><?php echo esc_html( $bb_x['p'] ); ?></span><span class="fp-xs__f"><?php echo esc_html( $bb_x['f'] ); ?></span></div>
 								<?php if ( $bb_x['can'] ) : ?>
 									<button type="button" class="bb-hb fp-xs__ajout" data-bb-xs="<?php echo (int) $bb_x['id']; ?>" data-nom="<?php echo esc_attr( $bb_x['n'] ); ?>" aria-label="<?php echo esc_attr( 'Ajouter ' . $bb_x['n'] . ' au panier' ); ?>">+ Panier</button>
 								<?php endif; ?>
@@ -345,6 +353,7 @@ get_header();
 		<div class="fp-barre__in">
 			<span class="fp-barre__nom bb-m-hide"><?php echo esc_html( $bb_f['nom'] ); ?></span>
 			<span class="fp-barre__sel bb-m-hide" data-bb-barre-sel><?php echo esc_html( $bb_fmt . ( $bb_achat && ! $bb_f['noQty'] ? ' · 1 ' . $bb_qw[0] : '' ) ); ?></span>
+			<del class="fp-barre__barre" data-bb-barre-barre<?php echo null !== $bb_barre ? '' : ' hidden'; ?>><?php echo null !== $bb_barre ? esc_html( bb_eur( $bb_barre ) ) : ''; ?></del>
 			<span class="fp-barre__prix" data-bb-barre-prix><?php echo esc_html( $bb_achat ? bb_eur( $bb_o['price'] ) : 'Sur devis' ); ?></span>
 			<button type="button" class="fp-barre__btn" data-bb-ajouter data-bb-barre-ajout<?php echo $bb_achat ? '' : ' hidden'; ?>>Ajouter au panier</button>
 			<a href="<?php echo esc_url( $bb_contact_url ); ?>" class="fp-barre__btn" data-bb-barre-devis<?php echo $bb_achat ? ' hidden' : ''; ?>>Demander le prix</a>

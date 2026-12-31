@@ -31,7 +31,7 @@ get_header();
 				</nav>
 				<span class="zl-mono zl-surtitre">Zones, délais &amp; tarifs TTC</span>
 				<h1 class="zl-h1">Livraison de bois de chauffage <span>en France &amp; Belgique</span></h1>
-				<p class="zl-chapo">Nous livrons du bois de chauffage sec (&lt; 23 %) et extra sec (&lt; 15 %), des bûches compressées, des granulés ENplus A1 et des poêles sur palette en France métropolitaine (hors Corse) et en Belgique. Livraison offerte dès 3 palettes.</p>
+				<p class="zl-chapo">Nous livrons du bois de chauffage sec (&lt; 23 %) et extra sec (&lt; 15 %), des bûches compressées, des granulés ENplus A1 et des poêles sur palette en France métropolitaine (hors Corse) et en Belgique. Livraison unique 20 €, délai garanti 3 à 5 jours max.</p>
 				<div class="zl-ctas">
 					<a class="zl-btn zl-btn--rouge" href="<?php echo esc_url( bb_url( 'livraison' ) ); ?>">Calculer pour mon code postal</a>
 					<a class="zl-btn zl-btn--contour" href="<?php echo esc_url( bb_url( 'catalogue' ) ); ?>">Voir le catalogue</a>
@@ -48,10 +48,10 @@ get_header();
 							<?php foreach ( $bb_zones_reg as $bb_slug => $bb_t ) : ?>
 								<?php $bb_tf = bb_zone_locale_tarifs( $bb_t ); ?>
 								<a class="zl-carte" href="<?php echo esc_url( home_url( '/' . BB_ZONES_PREFIXE . '/' . $bb_slug . '/' ) ); ?>">
-									<span class="zl-mono zl-carte__code"><?php echo esc_html( $bb_t['code'] ); ?> · Zone <?php echo (int) $bb_tf['zone']; ?></span>
+									<span class="zl-mono zl-carte__code"><?php echo esc_html( $bb_t['code'] ); ?> · Tarif unique</span>
 									<strong class="zl-carte__nom"><?php echo esc_html( $bb_t['nom'] ); ?></strong>
-									<span class="zl-carte__meta"><?php echo esc_html( $bb_tf['delai'] ); ?></span>
-									<span class="zl-carte__prix">1 palette : <?php echo esc_html( bb_eur( $bb_tf['p1'] ) ); ?> · Offerte dès 3</span>
+									<span class="zl-carte__meta">3 à 5 jours max</span>
+									<span class="zl-carte__prix">Livraison unique : 20 €</span>
 								</a>
 							<?php endforeach; ?>
 						</div>
@@ -89,20 +89,20 @@ get_header();
 
 				<div class="zl-kpis">
 					<div class="zl-kpi">
-						<span class="zl-mono">Zone tarifaire</span>
-						<strong>Zone <?php echo (int) $bb_tarifs['zone']; ?></strong>
+						<span class="zl-mono">Tarif unique</span>
+						<strong>20 € TTC</strong>
 					</div>
 					<div class="zl-kpi">
-						<span class="zl-mono">Délai estimé</span>
-						<strong><?php echo esc_html( $bb_tarifs['delai'] ); ?></strong>
+						<span class="zl-mono">Délai garanti</span>
+						<strong>3 à 5 jours max</strong>
 					</div>
 					<div class="zl-kpi">
-						<span class="zl-mono">1 palette livrée</span>
-						<strong><?php echo esc_html( bb_eur( $bb_tarifs['p1'] ) ); ?> TTC</strong>
+						<span class="zl-mono">Paiement</span>
+						<strong>3D Secure</strong>
 					</div>
 					<div class="zl-kpi zl-kpi--vert">
-						<span class="zl-mono">Dès 3 palettes</span>
-						<strong>Livraison offerte + cadeau</strong>
+						<span class="zl-mono">Garantie</span>
+						<strong>Satisfait ou remboursé</strong>
 					</div>
 				</div>
 
@@ -126,28 +126,24 @@ get_header();
 						</thead>
 						<tbody>
 							<tr>
-								<td>1 palette</td>
-								<td><strong><?php echo esc_html( bb_eur( $bb_tarifs['p1'] ) ); ?></strong></td>
+								<td>Tarif unique (palettes, sacs, vrac, poêles)</td>
+								<td><strong>20 € TTC</strong></td>
 							</tr>
 							<tr>
-								<td>2 palettes</td>
-								<td><strong><?php echo esc_html( bb_eur( $bb_tarifs['p2'] ) ); ?></strong></td>
+								<td>Délai garanti</td>
+								<td><strong>3 à 5 jours max</strong></td>
 							</tr>
 							<tr class="zl-table__offre">
-								<td>3 palettes et plus (+ 1 boîte d’allume-feux offerte)</td>
-								<td><strong>Offerte (0 €)</strong></td>
+								<td>Prise de rendez-vous</td>
+								<td><strong>Par téléphone avant livraison</strong></td>
 							</tr>
 							<tr>
-								<td>Colis ou sacs seuls</td>
-								<td><strong><?php echo esc_html( bb_eur( $bb_tarifs['colis'] ) ); ?></strong></td>
-							</tr>
-							<tr>
-								<td>Sacs / colis ajoutés à une palette</td>
-								<td><strong>Sans frais</strong></td>
+								<td>Garantie</td>
+								<td><strong>Satisfait ou remboursé</strong></td>
 							</tr>
 						</tbody>
 					</table>
-					<p class="zl-note">Option confort (chariot élévateur ~15 m) : +20 €, offerte dès 5 palettes. <?php if ( $bb_tarifs['proche'] ) : ?>Zone proche éligible aux options <strong>Rangement (+20 €/palette de bois)</strong> et <strong>Express 24 h (+20 €)</strong>.<?php else : ?>Prise de rendez-vous téléphonique 48 h avant la livraison.<?php endif; ?></p>
+					<p class="zl-note">Option confort facultative (chariot élévateur ~15 m) : +20 €. Prise de rendez-vous téléphonique avant la livraison.</p>
 				</div>
 
 				<div class="zl-panneau">
@@ -158,7 +154,7 @@ get_header();
 							<li><span><?php echo esc_html( $bb_ville ); ?></span></li>
 						<?php endforeach; ?>
 					</ul>
-					<p class="zl-note">Tarif maximum plafonné à <?php echo esc_html( isset( $bb_regles['max'] ) ? bb_eur( (float) $bb_regles['max'] ) : '35 €' ); ?> TTC partout en France métropolitaine (hors Corse) et en Belgique.</p>
+					<p class="zl-note">Tarif unique fixe de 20 € TTC partout en France métropolitaine (hors Corse) et en Belgique.</p>
 				</div>
 			</div>
 		</section>
@@ -186,12 +182,12 @@ get_header();
 				<h2 class="zl-h2">Questions fréquentes — <?php echo esc_html( $bb_t['nom'] ); ?></h2>
 				<div class="zl-faq">
 					<details open>
-						<summary>Quel est le prix de livraison d’une palette <?php echo esc_html( $bb_t['dans'] ); ?> ?</summary>
-						<p>La livraison coûte <strong><?php echo esc_html( bb_eur( $bb_tarifs['p1'] ) ); ?></strong> pour 1 palette et <strong><?php echo esc_html( bb_eur( $bb_tarifs['p2'] ) ); ?></strong> pour 2 palettes (<?php echo esc_html( $bb_tarifs['nom'] ); ?>). Dès 3 palettes commandées, elle devient gratuite avec 1 boîte d’allume-feux offerte.</p>
+						<summary>Quel est le prix de livraison <?php echo esc_html( $bb_t['dans'] ); ?> ?</summary>
+						<p>La livraison est au <strong>tarif unique de 20 € TTC</strong> partout en France métropolitaine (hors Corse) et en Belgique, quelle que soit la quantité commandée.</p>
 					</details>
 					<details>
 						<summary>Sous quel délai livrez-vous <?php echo esc_html( $bb_t['dans'] ); ?> ?</summary>
-						<p>Le délai indicatif est : <strong><?php echo esc_html( $bb_tarifs['delai'] ); ?></strong> (hors granulés en vrac : environ 3 à 4 semaines). Nous vous appelons 48 h avant pour convenir du créneau définitif.</p>
+						<p>Délai garanti : <strong>livré en 3 à 5 jours maximum</strong>. Nous vous appelons avant la livraison pour convenir du créneau définitif.</p>
 					</details>
 					<details>
 						<summary>Comment se passe le déchargement chez moi ?</summary>

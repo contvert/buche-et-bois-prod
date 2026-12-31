@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 			<h2 id="cat-apercu-nom" class="cat-apercu__nom" data-bb-apercu-nom></h2>
 			<p class="cat-apercu__desc" data-bb-apercu-desc></p>
 			<div class="cat-apercu__fmts" data-bb-apercu-fmts></div>
-			<span class="cat-apercu__prix" data-bb-apercu-prix></span>
+			<div class="cat-apercu__prix-wrap"><del class="cat-apercu__prix-barre" data-bb-apercu-prix-barre hidden></del><span class="cat-apercu__prix" data-bb-apercu-prix></span></div>
 			<div class="cat-apercu__actions">
 				<button type="button" class="bb-hb cat-btn cat-btn--rouge cat-btn--56" data-bb-apercu-ajout>Ajouter au panier</button>
 				<a href="#" class="cat-apercu__fiche" data-bb-apercu-lien>Fiche complète →</a>

@@ -84,9 +84,9 @@ function bb_gshopping_description( WC_Product $item, WC_Product $parent, string 
 		$parts[] = implode( ' | ', array_slice( $specs, 0, 8 ) );
 	}
 	if ( 'poeles' === $famille ) {
-		$parts[] = 'Vendu et livré appareil seul, hors installation (pose à confier à un installateur RGE Qualibois).';
+		$parts[] = 'Vendu et livré appareil seul, hors installation (pose à confier à un installateur RGE Qualibois). Livraison unique 20 € en 3 à 5 jours maximum, garantie Satisfait ou remboursé.';
 	} else {
-		$parts[] = 'Livraison offerte dès 3 palettes (avec 1 boîte d’allume-feux offerte).';
+		$parts[] = 'Livraison unique 20 € en 3 à 5 jours maximum, garantie Satisfait ou remboursé.';
 	}
 	return implode( ' ', $parts );
 }
@@ -112,6 +112,9 @@ function bb_gshopping_emettre_item( WC_Product $item, WC_Product $parent ): void
 	if ( $prix_ttc <= 0 ) {
 		return;
 	}
+	$reg_raw  = $item->get_regular_price();
+	$reg_ttc  = ( '' !== $reg_raw && is_numeric( $reg_raw ) ) ? (float) wc_get_price_including_tax( $item, array( 'price' => (float) $reg_raw ) ) : 0.0;
+	$en_promo = $item->is_on_sale() && $reg_ttc > $prix_ttc;
 	$parent_id = $parent->get_id();
 	$famille   = (string) get_post_meta( $parent_id, '_bb_famille', true );
 	$id_sku    = trim( (string) $item->get_sku() );
@@ -139,7 +142,7 @@ function bb_gshopping_emettre_item( WC_Product $item, WC_Product $parent ): void
 		$gtin = trim( (string) $item->get_global_unique_id() );
 	}
 	$est_pal = function_exists( 'bb_est_palette' ) && bb_est_palette( $item );
-	$label_0 = $est_pal ? 'livraison-offerte-3-palettes' : 'colis-ou-appareil';
+	$label_0 = $en_promo ? 'promo-nouvelle-grille' : ( $est_pal ? 'palette-tarif-unique-20' : 'colis-ou-appareil' );
 	$label_1 = '' !== $famille ? $famille : 'catalogue';
 
 	echo "\t\t<item>\n";
@@ -154,7 +157,12 @@ function bb_gshopping_emettre_item( WC_Product $item, WC_Product $parent ): void
 		echo "\t\t\t<g:image_link>" . htmlspecialchars( $image, ENT_XML1 | ENT_QUOTES, 'UTF-8' ) . "</g:image_link>\n";
 	}
 	echo "\t\t\t<g:availability>" . $dispo . "</g:availability>\n";
-	echo "\t\t\t<g:price>" . $prix . "</g:price>\n";
+	if ( $en_promo ) {
+		echo "\t\t\t<g:price>" . number_format( $reg_ttc, 2, '.', '' ) . " EUR</g:price>\n";
+		echo "\t\t\t<g:sale_price>" . $prix . "</g:sale_price>\n";
+	} else {
+		echo "\t\t\t<g:price>" . $prix . "</g:price>\n";
+	}
 	echo "\t\t\t<g:brand>Buche &amp; bois</g:brand>\n";
 	echo "\t\t\t<g:condition>new</g:condition>\n";
 	if ( '' !== $gtin ) {
@@ -170,7 +178,7 @@ function bb_gshopping_emettre_item( WC_Product $item, WC_Product $parent ): void
 		echo "\t\t\t<g:shipping>\n";
 		echo "\t\t\t\t<g:country>" . $pays . "</g:country>\n";
 		echo "\t\t\t\t<g:service>Livraison standard</g:service>\n";
-		echo "\t\t\t\t<g:price>35.00 EUR</g:price>\n";
+		echo "\t\t\t\t<g:price>20.00 EUR</g:price>\n";
 		echo "\t\t\t</g:shipping>\n";
 	}
 	echo "\t\t\t<g:custom_label_0>" . bb_gshopping_xml( $label_0, 100 ) . "</g:custom_label_0>\n";

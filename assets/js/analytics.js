@@ -72,16 +72,19 @@
   function suivreEvenement(nom, ecommerceParams = null, extra = {}) {
     pousserDataLayer(nom, ecommerceParams, extra);
 
-    if (!charge) return;
     const props = ecommerceParams || extra;
+    // Google Ads / GA4 gtag.js (chargé globalement avec Consent Mode v2) : transmettre les événements e-commerce.
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', nom, props);
+    }
+
+    if (!charge) return;
     if (cfg.fournisseur === 'plausible' && typeof window.plausible === 'function') {
       window.plausible(nom, { props });
     } else if (cfg.fournisseur === 'umami' && window.umami && typeof window.umami.track === 'function') {
       window.umami.track(nom, props);
     } else if (cfg.fournisseur === 'matomo' && Array.isArray(window._paq)) {
       window._paq.push(['trackEvent', 'ecommerce', nom, String(props.transaction_id || props.item_name || ''), Number(props.value || 0)]);
-    } else if (cfg.fournisseur === 'ga4' && typeof window.gtag === 'function') {
-      window.gtag('event', nom, props);
     }
   }
 

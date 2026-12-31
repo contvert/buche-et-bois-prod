@@ -126,7 +126,7 @@ function bb_pa_envoyer_rappel( object $row, int $num ): bool {
 		$objet = 'Dernier rappel : vos articles Buche & bois sont toujours disponibles';
 		$titre = 'Votre stock de chauffage reste prêt';
 		$intro = '<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#1E0F08;">' . $salut . '</p>'
-			. '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1E0F08;">Les articles de votre panier sont toujours en stock. Bon à savoir : <strong>la livraison est offerte dès 3 palettes</strong> avec une boîte d’allume-feux offerte.</p>';
+			. '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1E0F08;">Les articles de votre panier sont toujours en stock. Bon à savoir : <strong>livraison unique 20 € partout</strong>, délai garanti 3 à 5 jours max et garantie Satisfait ou remboursé.</p>';
 	}
 
 	$pied = '<p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5E4A3E;">Une question ? Appelez-nous au <strong>' . esc_html( $tel ) . '</strong>.<br>'

@@ -1,30 +1,39 @@
-// Tunnel, étapes 2 à 4 (Coordonnées, Livraison, Paiement) sur le formulaire WooCommerce classique.
+// Tunnel simplifié — Page commande en une seule vue (conserve les modules prod validation/erreurs/bascule virement).
 import { $, $$, nettoyerTexte } from './commande/dom.js';
-import { creerNavigation, lireEtapeSauvee } from './commande/etapes.js';
 import { lierCorrectionSaisie, verifierCoordonnees } from './commande/validation.js';
 import { creerGestionErreurs } from './commande/erreurs.js';
+import { reduireAnimations } from './lib/config.js';
 
 const form = $('[data-bb-commande]');
 
 if (form) {
   const panneaux = $$('[data-bb-panneau]', form);
-  const btnSuivant = $('[data-bb-suivant]', form);
-  const btnRetour = $('[data-bb-retour]', form);
-  const nav = $('[data-bb-etapes]');
+  const panneauCoord = panneaux[0];
+  const panneauPaiement = panneaux[panneaux.length - 1];
 
-  form.classList.add('est-par-etapes');
+  // Mode page unique : tous les panneaux restent toujours visibles.
+  panneaux.forEach(p => { p.hidden = false; });
 
-  lierCorrectionSaisie(panneaux[0]);
-  if (panneaux[2]) lierCorrectionSaisie(panneaux[2]);
+  if (panneauCoord) lierCorrectionSaisie(panneauCoord);
+  if (panneauPaiement && panneauPaiement !== panneauCoord) lierCorrectionSaisie(panneauPaiement);
 
-  const { aller, getEtape } = creerNavigation({
-    form,
-    panneaux,
-    nav,
-    btnSuivant,
-    btnRetour,
-    onAvantSuivant: etape => (etape === 1 ? verifierCoordonnees(form, panneaux[0]) : true),
-  });
+  // Case « Créer mon espace client » décochée par défaut : afficher/masquer les champs éventuels.
+  const chkCompte = $('#createaccount', form);
+  const blocCompte = $('.create-account', form);
+  if (chkCompte && blocCompte) {
+    const syncCompte = () => { blocCompte.hidden = !chkCompte.checked; };
+    chkCompte.addEventListener('change', syncCompte);
+    syncCompte();
+  }
+
+  // En page unique, aller(cible) ne masque jamais de panneau : il scrolle simplement vers la section concernée.
+  const aller = (cible, { focus = false } = {}) => {
+    const cibleEl = panneaux[(cible || 1) - 1] || panneauCoord || form;
+    if (cibleEl && focus) {
+      const haut = Math.max(0, cibleEl.getBoundingClientRect().top + window.scrollY - 24);
+      window.scrollTo({ top: haut, behavior: reduireAnimations() ? 'auto' : 'smooth' });
+    }
+  };
 
   const { afficherChargement, effacerEchecPaiement, traiterErreurCheckout } = creerGestionErreurs({
     form,
@@ -44,14 +53,15 @@ if (form) {
     });
   });
 
-  /* ---------- Récapitulatif remis à jour par WooCommerce : zone, délai ---------- */
+  /* ---------- Récapitulatif remis à jour par WooCommerce ---------- */
   function lireZone() {
     const t = $('.woocommerce-checkout-review-order-table', form);
     if (!t) return;
-    $('[data-bb-liv-zone]', form).textContent = t.dataset.bbZoneNom || 'Zone à déterminer';
-    $('[data-bb-liv-delai]', form).textContent = t.dataset.bbZoneDelai || '—';
+    const delaiEl = $('[data-bb-liv-delai]', form);
+    if (delaiEl) delaiEl.textContent = t.dataset.bbZoneDelai || '3 à 5 jours max';
   }
-  new MutationObserver(lireZone).observe($('#order_review', form), { childList: true, subtree: true });
+  const orderReview = $('#order_review', form);
+  if (orderReview) new MutationObserver(lireZone).observe(orderReview, { childList: true, subtree: true });
 
   /* ---------- Choix du moyen de paiement ---------- */
   form.addEventListener('click', e => {
@@ -64,12 +74,19 @@ if (form) {
     $('label[for="payment_method_bacs"]', form)?.focus();
   });
 
-  /* ---------- Validation des CGV avant soumission finale ---------- */
+  /* ---------- Validation coordonnées + CGV avant soumission ---------- */
   form.addEventListener('click', e => {
     const btn = e.target.closest('#place_order');
-    if (!btn || getEtape() !== 3) return;
+    if (!btn) return;
+    if (panneauCoord && !verifierCoordonnees(form, panneauCoord)) {
+      e.preventDefault();
+      return;
+    }
     const cgv = $('#terms', form);
-    if (cgv && !cgv.checked) return;
+    if (cgv && !cgv.checked) {
+      $('.tu-case--cgv', form)?.classList.add('est-invalide');
+      return;
+    }
     effacerEchecPaiement();
     afficherChargement();
   });
@@ -85,7 +102,5 @@ if (form) {
     .find(el => !el.closest('.tu-paiement-echec') && nettoyerTexte(el.textContent));
   if (erreurInitiale) {
     traiterErreurCheckout({ conteneur: erreurInitiale });
-  } else {
-    aller(lireEtapeSauvee(), { focus: false });
   }
 }

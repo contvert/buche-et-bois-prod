@@ -48,59 +48,45 @@ function bb_aide_nombre( float $n ): string {
  * @return array<int, array{cat:string,q:string,r:string}>
  */
 function bb_aide_faq(): array {
-	$min = null;
-	$max = null;
-	for ( $i = 1; $i <= 4; $i++ ) {
-		$z = bb_livraison()->zone( $i );
-		if ( $z ) {
-			$min = null === $min ? $z['p1'] : min( $min, $z['p1'] );
-			$max = null === $max ? max( $z['p1'], $z['p2'], $z['colis'] ) : max( $max, $z['p1'], $z['p2'], $z['colis'] );
-		}
-	}
-	$cout = ( null !== $min && null !== $max )
-		? sprintf( "De %s à %s\u{00A0}€ selon votre zone, jamais plus de %s\u{00A0}€. Offerte dès 3 palettes, avec une boîte d'allume-feux offerte.", bb_aide_nombre( $min ), bb_aide_nombre( $max ), bb_aide_nombre( $max ) )
-		: 'Offerte dès 3 palettes, avec une boîte d\'allume-feux offerte.';
-
 	$faq = array(
-		array( 'liv', 'Quels sont les délais de livraison ?', "Bois de chauffage et bûches compressées : 5 à 10 jours ouvrés.\nGranulés en sacs : 7 à 12 jours ouvrés.\nLivraison en vrac : environ 3 à 4 semaines.\nVous êtes contacté 48 h avant pour fixer un créneau horaire précis." ),
-		array( 'liv', 'Où puis-je être livré ?', 'Dans toute la France métropolitaine (hors Corse) et en Belgique, en bordure de propriété, au plus près du lieu de stockage accessible au camion.' ),
-		array( 'liv', 'Quelles conditions d\'accès pour le camion ?', 'Un accès dégagé, stable et plat, d\'une largeur minimale de 3 m et hauteur libre de 3,80 m. En cas d\'accès difficile, choisissez la livraison confort au chariot élévateur.' ),
-		array( 'liv', 'Combien coûte la livraison ?', $cout ),
-		array( 'pay', 'Quels moyens de paiement acceptez-vous ?', 'Carte bancaire (Visa, Mastercard, Maestro, American Express) et virement SEPA.' ),
+		array( 'liv', 'Quels sont les délais de livraison ?', "Délai garanti : livré en 3 à 5 jours maximum pour toutes vos commandes (bois de chauffage, bûches compressées, granulés en sacs ou en vrac).\nPrise de rendez-vous téléphonique avant livraison pour fixer votre créneau." ),
+		array( 'liv', 'Où puis-je être livré ?', 'Dans toute la France métropolitaine (hors Corse) et en Belgique, au tarif unique de 20 €.' ),
+		array( 'liv', 'Quelles conditions d\'accès pour le camion ?', 'Un accès dégagé, stable et plat, d\'une largeur minimale de 3 m et hauteur libre de 3,80 m. En cas d\'accès difficile, choisissez l\'option livraison confort au chariot élévateur (+20 €).' ),
+		array( 'liv', 'Combien coûte la livraison ?', 'Tarif unique : 20 € TTC partout en France métropolitaine (hors Corse) et Belgique (tarif fixe, sans livraison gratuite).' ),
+		array( 'pay', 'Quels moyens de paiement acceptez-vous ?', 'Carte bancaire 3D Secure (Visa, Mastercard, Amex), Apple Pay / Google Pay, PayPal, paiement en 3x / 4x sans frais (selon disponibilité) et virement SEPA.' ),
 		array( 'pay', 'Mon paiement est-il sécurisé ?', 'Oui : SSL 256 bits et 3D Secure 2.0. Aucune donnée bancaire n\'est conservée sur nos serveurs.' ),
 		array( 'pay', 'Puis-je recevoir une facture ?', 'Oui, une facture électronique est disponible dans votre espace client dès validation du paiement. Facture professionnelle (SIRET, TVA) sur demande.' ),
 		array( 'prod', 'Quelle différence entre bois sec et extra sec ?', "Bois sec : humidité inférieure à 23 %, idéal pour tous les foyers.\nBois extra sec : inférieure à 15 %, allumage instantané et rendement maximal." ),
-		array( 'prod', 'Vos produits sont-ils écologiques ?', 'Oui : sciures et copeaux non traités, sans additif chimique, colle ni pétrole. Bois issus de forêts gérées durablement.' ),
+		array( 'prod', 'Vos produits sont-ils écologiques ?', 'Oui : sciures et copeaux non traités, sans additif chimique, colle ni pétrole. Bois issus de forêts gérées durablement (PEFC / FSC).' ),
 		array( 'stock', 'Comment stocker mon bois ou mes bûches compressées ?', 'À l\'abri de la pluie et de l\'humidité, surélevé du sol (palette, support), dans un endroit ventilé et sec.' ),
 		array( 'stock', 'Comment allumer efficacement le feu ?', "1. Disposez 2 allume-feux naturels.\n2. Ajoutez quelques petits morceaux de bois ou copeaux.\n3. Posez 2 à 3 bûches compressées par-dessus.\n4. Laissez tirer l'air pendant quelques minutes." ),
-		array( 'sav', 'Que faire si ma palette est abîmée ?', 'Prenez des photos immédiatement, notez vos réserves sur le bon de livraison avant de signer, puis signalez-le via le formulaire ci-dessous sous 48 h.' ),
-		array( 'sav', 'Combien de temps dure la garantie ?', 'La garantie porte sur la conformité à la livraison : 48 heures après réception. Réponse de notre SAV sous 48 h ouvrées.' ),
+		array( 'sav', 'Que faire si ma palette est abîmée ?', 'Prenez des photos immédiatement, notez vos réserves sur le bon de livraison avant de signer, puis contactez notre SAV : garantie Satisfait ou remboursé.' ),
+		array( 'sav', 'Quelle garantie proposez-vous ?', 'Garantie Satisfait ou remboursé. En cas de non-conformité à la réception, notre équipe vous répond sous 48 h ouvrées pour un échange, avoir ou remboursement.' ),
 		array( 'ret', 'Dans quels cas un retour est-il possible ?', 'Palette ou sac endommagé ou non conforme, volume ou produit différent, marchandise humide à cause d\'un défaut de stockage avant livraison.' ),
-		array( 'ret', 'Comment suis-je remboursé ?', 'Échange, avoir ou remboursement partiel selon le cas. Remboursement sous 7 à 10 jours ouvrés sur le moyen de paiement d\'origine.' ),
+		array( 'ret', 'Comment suis-je remboursé ?', 'Échange, avoir ou remboursement sur le moyen de paiement d\'origine sous 7 à 10 jours ouvrés.' ),
 	);
 	return array_map( static fn( $f ) => array( 'cat' => $f[0], 'q' => $f[1], 'r' => $f[2] ), $faq );
 }
 
 /**
- * Grille « Livraison & délais » : libellés et délais de la maquette, tarifs lus dans data/livraison.json.
+ * Grille « Livraison & délais » : tarif unique 20 €, délai garanti 3 à 5 jours max.
  *
  * @return array<int, array{n:string,p1:float,p2:float,c:float,d:string}>
  */
 function bb_aide_zones(): array {
-	$libelles = array(
-		1 => array( 'Zone 1 · moins de 20 km', 'sous 48 h' ),
-		2 => array( 'Zone 2 · 20 à 35 km', '48 à 72 h' ),
-		3 => array( 'Zone 3 · départements voisins', '3 à 7 jours' ),
-		4 => array( 'Autres départements', '7 à 15 jours' ),
-	);
-	$zones = array();
-	foreach ( $libelles as $num => list( $nom, $delai ) ) {
-		$z = bb_livraison()->zone( $num );
-		if ( $z ) {
-			$zones[] = array( 'n' => $nom, 'p1' => $z['p1'], 'p2' => $z['p2'], 'c' => $z['colis'], 'd' => $delai );
-		}
+	$z = bb_livraison()->zone( 1 );
+	if ( ! $z ) {
+		return array();
 	}
-	return $zones;
+	return array(
+		array(
+			'n'  => 'France métropolitaine (hors Corse) & Belgique',
+			'p1' => $z['p1'],
+			'p2' => $z['p2'],
+			'c'  => $z['colis'],
+			'd'  => $z['delai'],
+		),
+	);
 }
 
 /* ---------------------------------------------------------------------------

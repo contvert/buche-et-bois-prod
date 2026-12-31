@@ -98,7 +98,7 @@ function bb_zones_locales_liste(): array {
 			'belgique'     => false,
 			'villes'       => array( 'Compiègne', 'Beauvais', 'Creil', 'Senlis', 'Noyon', 'Chantilly', 'Clermont' ),
 			'voisins'      => array( 'aisne-02', 'somme-80', 'val-doise-95', 'seine-et-marne-77' ),
-			'intro_locale' => 'Partout dans l’Oise, recevez vos palettes de bois sec, extra sec ou granulés certifiés avec un tarif clair et la livraison offerte dès 3 palettes.',
+			'intro_locale' => 'Partout dans l’Oise, recevez vos palettes de bois sec, extra sec ou granulés certifiés au tarif unique de 20 €, livrées en 3 à 5 jours max.',
 		),
 		'nord-59' => array(
 			'slug'         => 'nord-59',
@@ -110,7 +110,7 @@ function bb_zones_locales_liste(): array {
 			'belgique'     => false,
 			'villes'       => array( 'Lille', 'Dunkerque', 'Valenciennes', 'Douai', 'Cambrai', 'Maubeuge', 'Villeneuve-d’Ascq' ),
 			'voisins'      => array( 'pas-de-calais-62', 'aisne-02', 'somme-80', 'belgique' ),
-			'intro_locale' => 'De la métropole lilloise à l’Avesnois, nos livraisons groupées couvrent tout le Nord avec un prix plafonné et une boîte d’allume-feux offerte dès 3 palettes.',
+			'intro_locale' => 'De la métropole lilloise à l’Avesnois, nos livraisons couvrent tout le Nord au tarif unique de 20 €, livrées en 3 à 5 jours max.',
 		),
 		'pas-de-calais-62' => array(
 			'slug'         => 'pas-de-calais-62',
@@ -194,7 +194,7 @@ function bb_zones_locales_liste(): array {
 			'belgique'     => false,
 			'villes'       => array( 'Reims', 'Châlons-en-Champagne', 'Épernay', 'Vitry-le-François', 'Sézanne' ),
 			'voisins'      => array( 'aisne-02', 'ardennes-08', 'seine-et-marne-77', 'cote-dor-21' ),
-			'intro_locale' => 'Autour de Reims, Épernay et Châlons, profitez de nos livraisons groupées à tarif fixe jusqu’à 35 € maximum, gratuites dès 3 palettes.',
+			'intro_locale' => 'Autour de Reims, Épernay et Châlons, profitez de notre livraison unique à 20 € partout, délai garanti 3 à 5 jours max.',
 		),
 		'ardennes-08' => array(
 			'slug'         => 'ardennes-08',
@@ -544,11 +544,12 @@ add_filter(
 			'title'       => wp_get_document_title(),
 			'description' => bb_seo_texte(
 				sprintf(
-					'Livraison de bois de chauffage, bûches compressées et granulés %s (%s) : %s, dès %s la palette, offerte dès 3 palettes. %s…',
+					'Livraison de bois de chauffage, bûches compressées et granulés %s (%s) : %s, tarif unique %s, dès %s la palette. %s…',
 					$t['dans'],
 					$t['code'],
 					$tarifs['delai'],
 					bb_eur( $tarifs['p1'] ),
+					'98 €',
 					implode( ', ', array_slice( $t['villes'], 0, 4 ) )
 				)
 			),
@@ -603,7 +604,7 @@ add_action(
 					'@type'         => 'Offer',
 					'price'         => number_format( $tarifs['p1'], 2, '.', '' ),
 					'priceCurrency' => 'EUR',
-					'description'   => sprintf( '1 palette livrée %s (%s). Offerte dès 3 palettes.', $t['dans'], $tarifs['delai'] ),
+					'description'   => sprintf( 'Livraison unique %s %s (%s). Satisfait ou remboursé.', bb_eur( $tarifs['p1'] ), $t['dans'], $tarifs['delai'] ),
 				),
 			);
 			$graphe[] = array(
@@ -615,10 +616,9 @@ add_action(
 						'acceptedAnswer' => array(
 							'@type' => 'Answer',
 							'text'  => sprintf(
-								'Le tarif est de %s pour 1 palette et %s pour 2 palettes (%s). Dès 3 palettes commandées, la livraison est offerte avec 1 boîte d’allume-feux.',
+								'La livraison est au tarif unique de %s partout (%s), sans minimum de palettes. Garantie Satisfait ou remboursé.',
 								bb_eur( $tarifs['p1'] ),
-								bb_eur( $tarifs['p2'] ),
-								$tarifs['nom']
+								$tarifs['delai']
 							),
 						),
 					),

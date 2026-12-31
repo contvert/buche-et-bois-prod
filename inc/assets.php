@@ -158,7 +158,7 @@ function bb_config_js(): array {
 			'extras' => array(
 				array( 'name' => 'Guide : bien chauffer au bois', 'cat' => 'Guides', 'from' => 'Conseils', 'tx' => 'bb-tx-acc', 'image' => bb_image_guide( 'bien-chauffer', 'carte' ), 'href' => bb_url_guide( 'bien-chauffer' ) ),
 				array( 'name' => 'Guide : stocker son bois', 'cat' => 'Guides', 'from' => 'Conseils', 'tx' => 'bb-tx-acc', 'image' => bb_image_guide( 'stocker', 'carte' ), 'href' => bb_url_guide( 'stocker' ) ),
-				array( 'name' => 'Livraison et tarifs', 'cat' => 'Services', 'from' => 'Dès 10 €', 'tx' => 'bb-tx-acc', 'image' => bb_image_scene( 'livraison-camion', 'carte' ), 'href' => bb_url( 'livraison' ) ),
+				array( 'name' => 'Livraison et tarifs', 'cat' => 'Services', 'from' => '20 € partout', 'tx' => 'bb-tx-acc', 'image' => bb_image_scene( 'livraison-camion', 'carte' ), 'href' => bb_url( 'livraison' ) ),
 			),
 		),
 		// Règles de livraison pour le calcul instantané (assets/js/lib/livraison.js).

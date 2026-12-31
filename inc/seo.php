@@ -38,7 +38,7 @@ function bb_seo_meta(): array {
 	if ( is_404() ) {
 		$desc = 'Page introuvable sur Buche & bois. Retrouvez tout notre bois de chauffage, bûches compressées et granulés livrés chez vous.';
 	} elseif ( is_front_page() ) {
-		$desc = 'Bois de chauffage sec et extra sec, bûches compressées, granulés et poêles à bois livrés en France métropolitaine et Belgique. Offert dès 3 palettes.';
+		$desc = 'Bois de chauffage sec et extra sec, bûches compressées, granulés et poêles livrés partout en France métropolitaine et Belgique : tarif unique 20 €, délai garanti 3 à 5 jours max.';
 	} elseif ( function_exists( 'is_product' ) && is_product() ) {
 		$produit = wc_get_product( get_queried_object_id() );
 		if ( $produit instanceof WC_Product ) {
@@ -81,7 +81,7 @@ function bb_seo_meta(): array {
 		$desc = 'Guides pratiques Buche & bois : choisir son bois de chauffage, optimiser le rendement de son poêle et stocker ses bûches et granulés.';
 	} elseif ( is_page( 'livraison' ) ) {
 		$url  = bb_url( 'livraison' );
-		$desc = 'Zones, délais et tarifs de livraison Buche & bois en France métropolitaine et Belgique. Simulateur par code postal, offerte dès 3 palettes.';
+		$desc = 'Livraison unique à 20 € partout en France métropolitaine (hors Corse) et Belgique. Délai garanti 3 à 5 jours maximum, prise de RDV téléphonique et garantie Satisfait ou remboursé.';
 	} elseif ( is_page( 'aide' ) ) {
 		$url  = bb_url( 'aide' );
 		$desc = 'Questions fréquentes, essences, séchage, livraison et suivi de commande en ligne sur Buche & bois.';
@@ -93,7 +93,7 @@ function bb_seo_meta(): array {
 		$desc = 'Conditions générales de vente, mentions légales, politique de confidentialité et gestion des cookies de Buche & bois.';
 	} elseif ( function_exists( 'is_cart' ) && is_cart() ) {
 		$url  = bb_url( 'panier' );
-		$desc = 'Votre panier Buche & bois : vérifiez vos palettes, votre zone de livraison et l’objectif livraison offerte.';
+		$desc = 'Votre panier Buche & bois : livraison unique 20 € partout, délai garanti 3 à 5 jours max et garantie Satisfait ou remboursé.';
 	} elseif ( function_exists( 'is_checkout' ) && is_checkout() ) {
 		$url  = bb_url( 'commande' );
 		$desc = 'Finalisez votre commande Buche & bois en paiement sécurisé 3D Secure ou par virement.';
@@ -274,11 +274,8 @@ function bb_seo_ariane(): array {
  * Détails d'expédition et politique de retour Schema.org pour les fiches WooCommerce.
  */
 function bb_seo_schema_livraison_retour( WC_Product $produit ): array {
-	$fam     = (string) get_post_meta( $produit->get_id(), '_bb_famille', true );
-	$est_vrac = 'vrac' === $fam || 'BB-GV' === (string) $produit->get_sku();
-	$est_poele = 'poeles' === $fam;
-	$jmin    = $est_vrac ? 15 : ( 'granule' === $fam ? 7 : 5 );
-	$jmax    = $est_vrac ? 28 : ( 'granule' === $fam ? 12 : 10 );
+	$jmin = 3;
+	$jmax = 5;
 
 	$zones = array();
 	foreach ( array( 'FR', 'BE' ) as $pays ) {
@@ -288,15 +285,20 @@ function bb_seo_schema_livraison_retour( WC_Product $produit ): array {
 				'@type'          => 'DefinedRegion',
 				'addressCountry' => $pays,
 			),
+			'shippingRate'        => array(
+				'@type'    => 'MonetaryAmount',
+				'value'    => '20.00',
+				'currency' => 'EUR',
+			),
 			'deliveryTime'        => array(
-				'@type'       => 'ShippingDeliveryTime',
+				'@type'        => 'ShippingDeliveryTime',
 				'handlingTime' => array(
 					'@type'    => 'QuantitativeValue',
-					'minValue' => 1,
-					'maxValue' => 2,
+					'minValue' => 0,
+					'maxValue' => 1,
 					'unitCode' => 'DAY',
 				),
-				'transitTime' => array(
+				'transitTime'  => array(
 					'@type'    => 'QuantitativeValue',
 					'minValue' => $jmin,
 					'maxValue' => $jmax,
@@ -304,13 +306,6 @@ function bb_seo_schema_livraison_retour( WC_Product $produit ): array {
 				),
 			),
 		);
-		if ( ! $est_poele && ! $est_vrac ) {
-			$zones[ count( $zones ) - 1 ]['shippingRate'] = array(
-				'@type'    => 'MonetaryAmount',
-				'value'    => '35.00',
-				'currency' => 'EUR',
-			);
-		}
 	}
 
 	$retour = array(
@@ -711,8 +706,9 @@ add_action(
 			'',
 			'## Livraison & conditions commerciales',
 			'- Zones desservies : France métropolitaine (hors Corse) et Belgique.',
-			'- Tarifs livraison palettes : 10 € à 35 € TTC selon la zone, **livraison offerte dès 3 palettes** (avec une boîte d’allume-feux offerte).',
-			'- Délais : 5 à 10 jours ouvrés (bois et bûches compressées), 7 à 12 jours ouvrés (granulés en sacs), 3 à 4 semaines (granulés en vrac soufflés jusqu’à 30 m). Prise de rendez-vous 48 h avant.',
+			'- Tarif unique : **20 € TTC partout** (tarif fixe, sans livraison gratuite).',
+			'- Délai garanti : **livré en 3 à 5 jours maximum**, avec prise de rendez-vous téléphonique avant livraison.',
+			'- Garantie : **Satisfait ou remboursé**.',
 			'- Poêles & inserts : tous les appareils sont vendus et livrés neufs sur palette **appareil seul, hors installation** (pose et raccordement à confier à un installateur RGE Qualibois).',
 			'- Droit de rétractation : 14 jours (art. L221-23 du Code de la consommation, hors granulés soufflés en vrac).',
 			'',

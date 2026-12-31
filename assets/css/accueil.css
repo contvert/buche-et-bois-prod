@@ -150,7 +150,10 @@
 .ac-carte__corps { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .ac-carte__specs, .ac-carte__fmts { display: flex; gap: 8px; flex-wrap: wrap; }
 .ac-carte__achat { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: var(--bb-filet); padding-top: 16px; }
-.ac-carte__prix { display: inline-block; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(29px, 3.89vw, 56px); line-height: .98; }
+.ac-carte__prix-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ac-carte__prix-barre { font-family: var(--bb-font-display); font-weight: 800; font-size: clamp(20px, 2.5vw, 32px); line-height: 1; color: var(--bb-brun-doux); text-decoration: line-through; }
+.ac-carte__prix-barre[hidden] { display: none; }
+.ac-carte__prix { display: inline-block; font-family: var(--bb-font-display); font-weight: 900; font-size: clamp(29px, 3.89vw, 56px); line-height: .98; color: var(--bb-rouge); }
 .ac-carte__prix.est-change { animation: ac-prix .4s both; }
 .ac-carte__fmt { display: block; font-size: 13px; font-weight: 600; }
 

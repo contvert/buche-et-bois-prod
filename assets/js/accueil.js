@@ -180,10 +180,16 @@ initialiserAccordeons();
 $$('[data-bb-carte]').forEach(carte => {
   const pastilles = $$('[role="radio"]', carte);
   const prix = $('[data-bb-prix]', carte);
+  const prixBarre = $('[data-bb-prix-barre]', carte);
   const fmt = $('[data-bb-fmt]', carte);
   const choisir = (p, focus) => {
     pastilles.forEach(x => { x.setAttribute('aria-checked', String(x === p)); x.tabIndex = x === p ? 0 : -1; });
     prix.textContent = p.dataset.prix;
+    if (prixBarre) {
+      const pb = p.dataset.prixBarre || '';
+      prixBarre.textContent = pb;
+      prixBarre.hidden = !pb;
+    }
     fmt.textContent = p.dataset.libelle;
     rejouer(prix, 'est-change');
     if (focus) p.focus();
@@ -217,21 +223,22 @@ $$('[data-bb-carte]').forEach(carte => {
   const prix = v => eur(Number(v));
 
   function maj() {
-    champ.value = champ.value.replace(/\D/g, '').slice(0, 5);
+    champ.value = champ.value.toUpperCase().replace(/[^0-9AB]/g, '').slice(0, 5);
     const cp = champ.value;
-    const motif = cp.length >= 2 ? motifRefus(cp) : 'cp';
+    const motif = cp.length >= 2 ? motifRefus(cp) : '';
     const z = cp.length >= 2 && !motif ? zonePour(cp) : null;
     boite.hidden = !z;
     refus.hidden = !(motif === 'corse' || motif === 'outre-mer');
-    refus.textContent = motif === 'outre-mer' ? 'Désolé, nous livrons la France métropolitaine (hors Corse) et la Belgique.' : 'Désolé, nous ne livrons pas la Corse.';
+    refus.textContent = motif === 'outre-mer'
+      ? 'Désolé, nous livrons la France métropolitaine (hors Corse) et la Belgique.'
+      : 'Désolé, nous ne livrons pas la Corse.';
     cases.forEach(c => c.classList.toggle('est-active', Number(c.dataset.bbZoneCase) === z));
     if (z && zones[z]) {
       const Z = zones[z];
       $('[data-bb-zone-nom]', boite).textContent = Z.name;
-      $('[data-bb-zone-tarifs]', boite).textContent = `1 pal. ${prix(Z.p1)} · 2 pal. ${prix(Z.p2)} · 3+ offerte · ${Z.delay}`;
+      $('[data-bb-zone-tarifs]', boite).textContent = `Tarif unique ${prix(Z.p1)} · Livré en ${Z.delay}`;
     }
-    // Code postal mémorisé sur cet appareil (fiche produit, bonjour météo) — jamais envoyé sans action.
-    try { if (cp.length === 5) { localStorage.setItem('bb_cp', cp); document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp } })); } } catch { /* stockage indisponible */ }
+    try { if (/^\d{5}$/.test(cp)) { localStorage.setItem('bb_cp', cp); document.dispatchEvent(new CustomEvent('bb:cp', { detail: { cp } })); } } catch { /* stockage indisponible */ }
   }
   champ.addEventListener('input', maj);
   try { const memo = localStorage.getItem('bb_cp'); if (memo) { champ.value = memo; maj(); } } catch { /* rien */ }
