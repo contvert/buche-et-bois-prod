@@ -100,6 +100,12 @@
 .bb-tel__statut[data-etat="erreur"] { padding: 8px 10px; border: 2px solid var(--bb-givre-filet); background: var(--bb-givre-fond); color: var(--bb-givre-encre); }
 .bb-tel__statut[data-etat="succes"] { padding: 8px 10px; border: 2px solid #2B8A3E; background: #E8F5E9; color: #14532D; }
 
+/* ---------- Compte à rebours de départ prioritaire ---------- */
+.bb-countdown { width: 100%; box-sizing: border-box; margin: 0; padding: 12px 16px; border: var(--bb-filet); border-radius: var(--bb-rayon); background: var(--bb-peche); color: var(--bb-encre); display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-size: 14px; line-height: 1.45; }
+.bb-countdown__badge { background: var(--bb-encre); color: var(--bb-creme); padding: 4px 8px; font-family: var(--bb-font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.bb-countdown__texte { flex: 1 1 220px; }
+.bb-countdown__timer { display: inline-block; padding: 1px 6px; border: var(--bb-filet); background: var(--bb-papier); color: var(--bb-rouge); font-family: var(--bb-font-mono); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 /* ---------- Anti-bot Cloudflare Turnstile ---------- */
 .bb-turnstile { margin: 4px 0; max-width: 100%; overflow: hidden; }
 .bb-turnstile--pied { flex: 1 1 100%; margin: 2px 0; }

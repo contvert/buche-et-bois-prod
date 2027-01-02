@@ -8,8 +8,9 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div id="bb-countdown" class="bb-countdown" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;font-size:14px;color:#92400e;margin:12px 0;">
-	⚡ Commandez dans les <strong id="bb-timer" data-bb-timer>--h --m --s</strong> pour un départ prioritaire — <strong>Livré en 3 à 5 jours max (20 €)</strong>
+<div id="bb-countdown" class="bb-countdown">
+	<span class="bb-countdown__badge" aria-hidden="true">Départ prioritaire</span>
+	<span class="bb-countdown__texte">Commandez dans les <strong id="bb-timer" class="bb-countdown__timer" data-bb-timer>--h --m --s</strong> — <strong>Livré en 3 à 5 jours max (20 €)</strong></span>
 </div>
 <script>
 (function () {

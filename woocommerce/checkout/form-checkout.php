@@ -126,17 +126,7 @@ $bb_creer = ! empty( $_POST['createaccount'] ); // phpcs:ignore WordPress.Securi
 
 		<!-- 2 PAIEMENT (TOUJOURS VISIBLE DÈS L'ARRIVÉE) -->
 		<section class="tu-etape-panneau" data-bb-panneau="2" aria-labelledby="tu-h-2">
-			<div class="tu-paiement-tete">
-				<h2 class="tu-h3" id="tu-h-2">2 · Paiement sécurisé</h2>
-				<ul class="tu-moyens-badges" aria-label="Moyens de paiement">
-					<li>CB 3D Secure</li>
-					<li>Apple Pay</li>
-					<li>Google Pay</li>
-					<li>PayPal</li>
-					<li>3x / 4x</li>
-					<li>SEPA</li>
-				</ul>
-			</div>
+			<h2 class="tu-h3" id="tu-h-2">2 · Paiement sécurisé</h2>
 			<div class="tu-paiement">
 				<?php
 				if ( function_exists( 'bb_simulation_carte' ) ) {

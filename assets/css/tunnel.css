@@ -285,9 +285,6 @@ form.checkout.est-validation-en-cours .blockUI.blockOverlay { opacity: 0 !import
 .tu-reassurance a { color: var(--bb-encre); font-weight: 800; }
 .tu-recap__garanties { list-style: none; margin: 0; padding: 14px 20px; border-top: var(--bb-filet); background: var(--bb-papier); display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .tu-recap__garanties a { color: var(--bb-encre); font-weight: 800; }
-.tu-paiement-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.tu-moyens-badges { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
-.tu-moyens-badges li { border: var(--bb-filet); background: var(--bb-papier); padding: 4px 8px; font-family: var(--bb-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .tu-compte .create-account[hidden] { display: none; }
 
 /* Pied minimal */
